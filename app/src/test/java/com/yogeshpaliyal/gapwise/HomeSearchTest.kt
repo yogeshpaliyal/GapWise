@@ -47,8 +47,9 @@ class HomeSearchTest {
     @Test
     fun searchBarFiltersHome() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitOrDump("both events") { shown("Haircut") && shown("Oil change") }
+            waitOrDump("home") { shown("Haircut") }
             compose.onNodeWithContentDescription("Search").assertExistsAndInput("oil")
+            // Oil change can sit below the fold until the search leaves it alone on screen.
             waitOrDump("only the match") { shown("Oil change") && !shown("Haircut") }
         }
     }

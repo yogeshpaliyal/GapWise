@@ -18,7 +18,7 @@ class AppLockTest {
     private val app get() = ApplicationProvider.getApplicationContext<GapwiseApp>()
 
     private fun secure(on: Boolean) {
-        shadowOf(app.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).setIsDeviceSecure(on)
+        AppLock.availableCheck = { on }
     }
 
     @Test

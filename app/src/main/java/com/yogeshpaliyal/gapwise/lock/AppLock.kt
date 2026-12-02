@@ -36,9 +36,13 @@ object AppLock {
     val lockAfterChoices = listOf(0L, 60_000L, 5 * 60_000L)
 
     /** The phone has a screen lock or a fingerprint or face to check against. */
-    fun available(context: Context): Boolean =
+    fun available(context: Context): Boolean = availableCheck(context)
+
+    /** Replaceable in tests, where the system's answer depends on emulator details. */
+    internal var availableCheck: (Context) -> Boolean = { context ->
         BiometricManager.from(context).canAuthenticate(AUTHENTICATORS) == BiometricManager.BIOMETRIC_SUCCESS ||
             ContextCompat.getSystemService(context, KeyguardManager::class.java)?.isDeviceSecure == true
+    }
 
     private fun active(context: Context) = context.app.prefs.appLock && available(context)
 
