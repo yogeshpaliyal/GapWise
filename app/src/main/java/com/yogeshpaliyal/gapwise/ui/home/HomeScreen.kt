@@ -1,5 +1,14 @@
 package com.yogeshpaliyal.gapwise.ui.home
 
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.graphics.Color
 import com.yogeshpaliyal.gapwise.L10n
 import com.yogeshpaliyal.gapwise.R
 
@@ -83,7 +92,6 @@ fun HomeScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    var searching by rememberSaveable { mutableStateOf(false) }
     var options by remember { mutableStateOf(false) }
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
@@ -133,12 +141,6 @@ fun HomeScreen(
                 },
                 colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
             ) {
-                IconButton(onClick = {
-                    searching = !searching
-                    if (!searching) vm.setQuery("")
-                }) {
-                    Icon(if (searching) Icons.Filled.Close else Icons.Outlined.Search, if (searching) L10n.s(R.string.close_search) else L10n.s(R.string.search))
-                }
                 IconButton(onClick = { options = true }) { Icon(Icons.Outlined.Tune, L10n.s(R.string.sort_and_layout)) }
                 IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, L10n.s(R.string.settings)) }
             }
@@ -147,15 +149,9 @@ fun HomeScreen(
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            if (searching) {
-                OutlinedTextField(
-                    value = state.filters.query,
-                    onValueChange = vm::setQuery,
-                    placeholder = { Text(L10n.s(R.string.search_hint)) },
-                    singleLine = true,
-                    shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                )
+            // Always there once there's something to search.
+            if (state.totalCount > 0) {
+                SearchField(state.filters.query, vm::setQuery)
             }
             // The Milestones chip only helps when there are other things to filter out.
             val milestoneChip = state.milestoneCount in 1 until state.totalCount
@@ -332,4 +328,36 @@ private fun EmptyState(title: String, body: String) {
             )
         }
     }
+}
+
+@Composable
+private fun SearchField(query: String, onQuery: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    TextField(
+        value = query,
+        onValueChange = onQuery,
+        placeholder = { Text(L10n.s(R.string.search_hint)) },
+        leadingIcon = { Icon(Icons.Outlined.Search, null) },
+        trailingIcon = {
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQuery(""); focus.clearFocus() }) {
+                    Icon(Icons.Filled.Close, L10n.s(R.string.close_search))
+                }
+            }
+        },
+        singleLine = true,
+        shape = CircleShape,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .semantics { contentDescription = L10n.s(R.string.search) },
+    )
 }

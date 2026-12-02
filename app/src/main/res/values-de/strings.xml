@@ -506,4 +506,18 @@
         <item quantity="one">Heute %d Jahr</item>
         <item quantity="other">Heute %d Jahre</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">GapWise entsperren</string>
+    <string name="lock_prompt_subtitle">Mit Fingerabdruck, Gesicht oder Displaysperre</string>
+    <string name="lock_title">GapWise ist gesperrt</string>
+    <string name="lock_body">Entsperre es mit Fingerabdruck, Gesicht oder Displaysperre.</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="lock_setting">App-Sperre</string>
+    <string name="lock_setting_hint">Fragt beim Öffnen nach Fingerabdruck, Gesicht oder Displaysperre. Widgets und Benachrichtigungen funktionieren weiter.</string>
+    <string name="lock_setting_unavailable">Richte zuerst eine Displaysperre auf deinem Handy ein.</string>
+    <string name="lock_after">Nach dem Verlassen wieder sperren</string>
+    <string name="lock_after_now">Sofort</string>
+    <string name="lock_after_1m">1 Min.</string>
+    <string name="lock_after_5m">5 Min.</string>
 </resources>

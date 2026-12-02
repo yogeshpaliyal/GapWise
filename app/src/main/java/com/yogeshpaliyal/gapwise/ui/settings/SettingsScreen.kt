@@ -27,6 +27,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import com.yogeshpaliyal.gapwise.lock.AppLock
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -121,6 +125,8 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTour: () -> Unit) {
                 })
             }
             HorizontalDivider()
+            LockSection()
+            HorizontalDivider()
             if (BuildConfig.HAS_DRIVE) {
                 DriveSection()
                 HorizontalDivider()
@@ -140,6 +146,67 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTour: () -> Unit) {
             Item(L10n.s(R.string.privacy), L10n.s(if (BuildConfig.HAS_DRIVE) R.string.privacy_body else R.string.privacy_body_no_drive)) {}
             HorizontalDivider()
             com.yogeshpaliyal.gapwise.update.UpdateSettings(BuildConfigInfo.versionName(context))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun LockSection() {
+    val context = LocalContext.current
+    val prefs = context.app.prefs
+    val available = remember { AppLock.available(context) }
+    var on by remember { mutableStateOf(prefs.appLock && available) }
+    var after by remember { mutableStateOf(prefs.lockAfterMs) }
+    fun set(v: Boolean) {
+        on = v
+        prefs.appLock = v
+        (context as? android.app.Activity)?.let { AppLock.enabled(it) }
+    }
+    Column {
+        Row(
+            Modifier.fillMaxWidth().clickable(enabled = available) { set(!on) }.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(L10n.s(R.string.lock_setting), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    L10n.s(if (available) R.string.lock_setting_hint else R.string.lock_setting_unavailable),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = on, onCheckedChange = { set(it) }, enabled = available)
+        }
+        if (on) {
+            Text(
+                L10n.s(R.string.lock_after),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp),
+            )
+            Row(
+                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+            ) {
+                val labels = listOf(
+                    L10n.s(R.string.lock_after_now),
+                    L10n.s(R.string.lock_after_1m),
+                    L10n.s(R.string.lock_after_5m),
+                )
+                AppLock.lockAfterChoices.forEachIndexed { i, ms ->
+                    ToggleButton(
+                        checked = after == ms,
+                        onCheckedChange = { after = ms; prefs.lockAfterMs = ms },
+                        shapes = when (i) {
+                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                            AppLock.lockAfterChoices.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                        },
+                        modifier = Modifier.weight(1f),
+                    ) { Text(labels[i], maxLines = 1) }
+                }
+            }
         }
     }
 }

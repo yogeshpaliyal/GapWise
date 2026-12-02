@@ -538,4 +538,18 @@
         <item quantity="many">Hoje faz %d anos</item>
         <item quantity="other">Hoje faz %d anos</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">Desbloquear o GapWise</string>
+    <string name="lock_prompt_subtitle">Use sua digital, seu rosto ou o bloqueio de tela</string>
+    <string name="lock_title">O GapWise está bloqueado</string>
+    <string name="lock_body">Desbloqueie com sua digital, seu rosto ou o bloqueio de tela.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_setting">Bloqueio do app</string>
+    <string name="lock_setting_hint">Pede sua digital, seu rosto ou o bloqueio de tela para abrir o GapWise. Widgets e notificações continuam funcionando.</string>
+    <string name="lock_setting_unavailable">Primeiro configure um bloqueio de tela no celular.</string>
+    <string name="lock_after">Bloquear de novo ao sair do app</string>
+    <string name="lock_after_now">Na hora</string>
+    <string name="lock_after_1m">1 min</string>
+    <string name="lock_after_5m">5 min</string>
 </resources>

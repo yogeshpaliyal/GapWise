@@ -513,4 +513,18 @@
         <item quantity="one">%d year today</item>
         <item quantity="other">%d years today</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">Unlock GapWise</string>
+    <string name="lock_prompt_subtitle">Use your fingerprint, face or screen lock</string>
+    <string name="lock_title">GapWise is locked</string>
+    <string name="lock_body">Unlock with your fingerprint, face or screen lock.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_setting">App lock</string>
+    <string name="lock_setting_hint">Ask for your fingerprint, face or screen lock to open GapWise. Widgets and notifications keep working.</string>
+    <string name="lock_setting_unavailable">Set a screen lock on your phone first.</string>
+    <string name="lock_after">Lock again after leaving the app</string>
+    <string name="lock_after_now">Right away</string>
+    <string name="lock_after_1m">1 min</string>
+    <string name="lock_after_5m">5 min</string>
 </resources>

@@ -51,6 +51,16 @@ class Prefs(context: Context) {
         get() = sp.getLong("drive_last", 0L)
         set(v) = sp.edit().putLong("drive_last", v).apply()
 
+    /** Ask for the phone's fingerprint, face or screen lock to open the app. */
+    var appLock: Boolean
+        get() = sp.getBoolean("app_lock", false)
+        set(v) = sp.edit().putBoolean("app_lock", v).apply()
+
+    /** How long the app can be in the background before it locks again (ms). */
+    var lockAfterMs: Long
+        get() = sp.getLong("lock_after", 0L)
+        set(v) = sp.edit().putLong("lock_after", v).apply()
+
     var welcomeSeen: Boolean
         get() = sp.getBoolean("welcome_seen", false)
         set(v) = sp.edit().putBoolean("welcome_seen", v).apply()

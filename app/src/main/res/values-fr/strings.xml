@@ -538,4 +538,18 @@
         <item quantity="many">%d ans aujourd\'hui</item>
         <item quantity="other">%d ans aujourd\'hui</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">Déverrouiller GapWise</string>
+    <string name="lock_prompt_subtitle">Utilisez votre empreinte, votre visage ou le verrouillage de l\'écran</string>
+    <string name="lock_title">GapWise est verrouillé</string>
+    <string name="lock_body">Déverrouillez avec votre empreinte, votre visage ou le verrouillage de l\'écran.</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_setting">Verrouillage de l\'appli</string>
+    <string name="lock_setting_hint">Demande votre empreinte, votre visage ou le verrouillage de l\'écran pour ouvrir GapWise. Les widgets et les notifications continuent de fonctionner.</string>
+    <string name="lock_setting_unavailable">Configurez d\'abord un verrouillage de l\'écran sur votre téléphone.</string>
+    <string name="lock_after">Reverrouiller après avoir quitté l\'appli</string>
+    <string name="lock_after_now">Tout de suite</string>
+    <string name="lock_after_1m">1 min</string>
+    <string name="lock_after_5m">5 min</string>
 </resources>

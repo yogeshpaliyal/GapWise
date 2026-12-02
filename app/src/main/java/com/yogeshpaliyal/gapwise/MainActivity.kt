@@ -2,7 +2,12 @@ package com.yogeshpaliyal.gapwise
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.fragment.app.FragmentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.getValue
+import com.yogeshpaliyal.gapwise.lock.AppLock
+import com.yogeshpaliyal.gapwise.lock.LockScreen
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
@@ -24,7 +29,8 @@ import com.yogeshpaliyal.gapwise.update.LocalUpdater
 import com.yogeshpaliyal.gapwise.update.Updaters
 import androidx.compose.runtime.CompositionLocalProvider
 
-class MainActivity : ComponentActivity() {
+// A FragmentActivity because the system's fingerprint and PIN prompt (app lock) needs one.
+class MainActivity : FragmentActivity() {
 
     /** Store-specific updates: GitHub releases or Google Play, depending on the flavor. */
     private lateinit var updater: AppUpdater
@@ -43,6 +49,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CompositionLocalProvider(LocalUpdater provides updater) {
             GapwiseTheme {
+              Box {
                 val nav = rememberNavController()
                 LaunchedEffect(pendingRoute.value) {
                     pendingRoute.value?.let {
@@ -94,9 +101,31 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
+                val locked by AppLock.locked
+                if (locked) {
+                    // Back leaves the app rather than reaching what's behind the lock.
+                    BackHandler { finish() }
+                    LockScreen(onUnlock = { AppLock.prompt(this@MainActivity) })
+                }
+              }
             }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        AppLock.onStart(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        AppLock.prompt(this) // only asks when locked
+    }
+
+    override fun onStop() {
+        super.onStop()
+        AppLock.onStop(this)
     }
 
     override fun onNewIntent(intent: Intent) {

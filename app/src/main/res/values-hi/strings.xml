@@ -506,4 +506,18 @@
         <item quantity="one">आज %d साल</item>
         <item quantity="other">आज %d साल</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">GapWise अनलॉक करें</string>
+    <string name="lock_prompt_subtitle">फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक इस्तेमाल करें</string>
+    <string name="lock_title">GapWise लॉक है</string>
+    <string name="lock_body">अपने फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से अनलॉक करें।</string>
+    <string name="lock_unlock">अनलॉक करें</string>
+    <string name="lock_setting">ऐप लॉक</string>
+    <string name="lock_setting_hint">GapWise खोलने के लिए फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक माँगें। विजेट और सूचनाएँ चलती रहेंगी।</string>
+    <string name="lock_setting_unavailable">पहले फ़ोन पर स्क्रीन लॉक सेट करें।</string>
+    <string name="lock_after">ऐप छोड़ने के बाद फिर से लॉक करें</string>
+    <string name="lock_after_now">तुरंत</string>
+    <string name="lock_after_1m">1 मिनट</string>
+    <string name="lock_after_5m">5 मिनट</string>
 </resources>

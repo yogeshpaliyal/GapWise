@@ -474,4 +474,18 @@
     <plurals name="ms_years_today">
         <item quantity="other">%d tahun hari ini</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">Buka kunci GapWise</string>
+    <string name="lock_prompt_subtitle">Gunakan sidik jari, wajah, atau kunci layar</string>
+    <string name="lock_title">GapWise terkunci</string>
+    <string name="lock_body">Buka dengan sidik jari, wajah, atau kunci layar.</string>
+    <string name="lock_unlock">Buka kunci</string>
+    <string name="lock_setting">Kunci aplikasi</string>
+    <string name="lock_setting_hint">Minta sidik jari, wajah, atau kunci layar untuk membuka GapWise. Widget dan notifikasi tetap berjalan.</string>
+    <string name="lock_setting_unavailable">Atur kunci layar di ponselmu dulu.</string>
+    <string name="lock_after">Kunci lagi setelah keluar dari aplikasi</string>
+    <string name="lock_after_now">Langsung</string>
+    <string name="lock_after_1m">1 menit</string>
+    <string name="lock_after_5m">5 menit</string>
 </resources>

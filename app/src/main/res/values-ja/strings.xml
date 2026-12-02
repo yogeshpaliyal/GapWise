@@ -474,4 +474,18 @@
     <plurals name="ms_years_today">
         <item quantity="other">今日で%d年</item>
     </plurals>
+
+    <!-- App lock -->
+    <string name="lock_prompt_title">GapWise のロックを解除</string>
+    <string name="lock_prompt_subtitle">指紋、顔認証、または画面ロックを使用</string>
+    <string name="lock_title">GapWise はロックされています</string>
+    <string name="lock_body">指紋、顔認証、または画面ロックで解除してください。</string>
+    <string name="lock_unlock">ロックを解除</string>
+    <string name="lock_setting">アプリのロック</string>
+    <string name="lock_setting_hint">GapWise を開くときに指紋、顔認証、または画面ロックを求めます。ウィジェットと通知はそのまま使えます。</string>
+    <string name="lock_setting_unavailable">先にスマートフォンで画面ロックを設定してください。</string>
+    <string name="lock_after">アプリを離れてから再ロックするまで</string>
+    <string name="lock_after_now">すぐに</string>
+    <string name="lock_after_1m">1分</string>
+    <string name="lock_after_5m">5分</string>
 </resources>
