@@ -27,7 +27,25 @@ data class MilestoneInfo(
     val roundToday: Boolean get() = daysToRound == 0L
 }
 
+/** How long until a countdown's date. */
+data class CountdownInfo(
+    val target: LocalDate,
+    val daysLeft: Long,
+    val years: Int,
+    val months: Int,
+    val days: Int,
+)
+
 object Milestones {
+    fun countdown(target: LocalDate, today: LocalDate): CountdownInfo {
+        val p = if (target.isBefore(today)) Period.ZERO else Period.between(today, target)
+        return CountdownInfo(
+            target = target,
+            daysLeft = ChronoUnit.DAYS.between(today, target).coerceAtLeast(0),
+            years = p.years, months = p.months, days = p.days,
+        )
+    }
+
     /** 100, 500, then every 1,000 days. */
     fun roundAtOrAfter(days: Long): Long = when {
         days <= 100 -> 100

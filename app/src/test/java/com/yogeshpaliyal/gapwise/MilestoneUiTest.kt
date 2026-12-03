@@ -62,8 +62,8 @@ class MilestoneUiTest {
                 shadowOf(Looper.getMainLooper()).idle()
                 runBlocking { app.repository.getAll().any { it.event.name == "Moved in" && it.event.isMilestone && it.logs.size == 1 } }
             }
-            // The tile, not the editor's name field: its line counts down to the first anniversary.
-            waitOrDump("milestone on home") { compose.onAllNodesWithText("1 year in ", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            // The tile, not the editor's name field: added today, so its line says so.
+            waitOrDump("milestone on home") { compose.onAllNodesWithText("Today", substring = true).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Moved in").performClick()
             waitOrDump("milestone details") { compose.onAllNodesWithText("In total").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Coming up").performScrollTo().assertExists()

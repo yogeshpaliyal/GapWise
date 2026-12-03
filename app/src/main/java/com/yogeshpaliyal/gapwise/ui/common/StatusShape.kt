@@ -50,13 +50,14 @@ enum class GapStatus(@androidx.annotation.StringRes private val labelRes: Int) {
     PAST(R.string.status_past),
     ONGOING(R.string.status_ongoing),
     PAUSED(R.string.status_paused),
-    MILESTONE(R.string.status_milestone);
+    MILESTONE(R.string.status_milestone),
+    COUNTDOWN(R.string.status_countdown);
 
     val label: String get() = L10n.s(labelRes)
 }
 
 fun EventUi.status(now: Long): GapStatus = when {
-    event.isMilestone -> GapStatus.MILESTONE
+    event.isMilestone -> if (isCountdown(now)) GapStatus.COUNTDOWN else GapStatus.MILESTONE
     event.paused -> GapStatus.PAUSED
     ongoing -> GapStatus.ONGOING
     rhythm.logCount == 0 -> GapStatus.NEW
@@ -83,6 +84,7 @@ fun GapStatus.polygon(): RoundedPolygon = when (this) {
     GapStatus.ONGOING -> MaterialShapes.Pill
     GapStatus.PAUSED -> MaterialShapes.Square
     GapStatus.MILESTONE -> MaterialShapes.Flower
+    GapStatus.COUNTDOWN -> MaterialShapes.Arrow
 }
 
 /** A [Shape] drawn from a [Morph] between two normalised (0..1) polygons. */

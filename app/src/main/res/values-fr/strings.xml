@@ -552,4 +552,87 @@
     <string name="lock_after_now">Tout de suite</string>
     <string name="lock_after_1m">1 min</string>
     <string name="lock_after_5m">5 min</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">Tout</string>
+    <string name="kind_countdowns">Comptes à rebours</string>
+    <string name="kind_countdown">Compte à rebours</string>
+    <string name="kind_countdown_hint">Un jour que vous attendez, comme un voyage ou un mariage.</string>
+    <string name="status_countdown">Compte à rebours</string>
+    <string name="quick_pinned">Épinglés</string>
+    <string name="quick_recent">Récents</string>
+    <string name="cd_tomorrow">Demain</string>
+    <string name="cd_on">Le %1$s</string>
+    <string name="cd_today">Aujourd\'hui 🎉</string>
+    <string name="cd_share">Plus que %1$s, le %2$s</string>
+    <string name="cd_card_left">Temps restant</string>
+    <string name="cd_reminders_on">Vous recevrez une notification la veille.</string>
+    <string name="cd_date_label">C\'est quand ?</string>
+    <string name="cd_date_hint">Le jour attendu. Ce jour-là, il devient une étape clé.</string>
+    <string name="cd_reminders_toggle">Rappels</string>
+    <string name="cd_reminders_toggle_hint">Une notification la veille et le jour même</string>
+    <string name="unit_days">Jours</string>
+    <string name="unit_weeks">Semaines</string>
+    <string name="unit_months">Mois</string>
+    <string name="every_toggle">Définir la fréquence</string>
+    <string name="every_toggle_on">Les échéances et rappels suivent l\'intervalle choisi.</string>
+    <string name="every_toggle_off">Désactivé : GapWise l\'apprend de vos entrées.</string>
+    <string name="every_label">Tous les</string>
+    <string name="every_set">Vous avez défini cet intervalle.</string>
+    <string name="every_set_learned">Défini par vous. D\'après vos entrées : %1$s</string>
+    <string name="value_label">Noter un nombre à chaque fois</string>
+    <string name="value_none">Aucun</string>
+    <string name="value_amount">Montant</string>
+    <string name="value_reading">Relevé</string>
+    <string name="value_none_hint">Si vous voulez, ajoutez un coût ou un relevé à chaque entrée.</string>
+    <string name="value_amount_hint">Un coût ou une quantité à chaque fois, comme une coupe. S\'additionne sur l\'année.</string>
+    <string name="value_reading_hint">Un relevé à chaque fois, comme le compteur kilométrique. Montre l\'écart entre deux entrées.</string>
+    <string name="value_unit">Unité</string>
+    <string name="value_last">Dernier : %1$s</string>
+    <string name="value_ask_amount">Combien pour %1$s ?</string>
+    <string name="value_ask_reading">Relevé pour %1$s ?</string>
+    <string name="value_ask_hint">Facultatif. Vous pourrez l\'ajouter ou le modifier dans l\'historique.</string>
+    <string name="value_card_amount">Montants</string>
+    <string name="value_card_reading">Relevés</string>
+    <string name="value_stat_last_reading">Dernier relevé</string>
+    <string name="value_stat_per_gap">Entre deux entrées</string>
+    <string name="value_stat_per_month">Par mois</string>
+    <string name="value_stat_last_year">12 derniers mois</string>
+    <string name="value_stat_average">Moyenne par fois</string>
+    <string name="value_stat_total">Au total</string>
+    <string name="card_year">L\'année passée</string>
+    <string name="tile_name">Noter avec GapWise</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">Choisissez un élément dans l\'appli</string>
+    <string name="tile_use">Réglage rapide</string>
+    <string name="tile_set_manual">C\'est fait. Ajoutez maintenant le réglage GapWise en modifiant les réglages rapides.</string>
+    <string name="nfc_write">Écrire sur un tag NFC</string>
+    <string name="nfc_hold">Approchez un tag NFC du dos de votre téléphone.</string>
+    <string name="nfc_off">Le NFC est désactivé. Activez-le pour écrire un tag.</string>
+    <string name="nfc_open_settings">Ouvrir les paramètres</string>
+    <string name="nfc_written">C\'est fait. Touchez ce tag avec votre téléphone pour noter.</string>
+    <string name="nfc_read_only">Ce tag est verrouillé.</string>
+    <string name="nfc_too_small">Ce tag est trop petit. Essayez-en un autre.</string>
+    <string name="nfc_failed">Échec de l\'écriture. Tenez le tag immobile et réessayez.</string>
+    <string name="nfc_try_again">Réessayer</string>
+    <plurals name="cd_days_unit">
+        <item quantity="one">jour</item>
+        <item quantity="many">jours</item>
+        <item quantity="other">jours</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="one">an</item>
+        <item quantity="many">ans</item>
+        <item quantity="other">ans</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="one">Sur %d entrée</item>
+        <item quantity="many">Sur %d entrées</item>
+        <item quantity="other">Sur %d entrées</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="one">%d jour avec une entrée sur l\'année</item>
+        <item quantity="many">%d jours avec une entrée sur l\'année</item>
+        <item quantity="other">%d jours avec une entrée sur l\'année</item>
+    </plurals>
 </resources>

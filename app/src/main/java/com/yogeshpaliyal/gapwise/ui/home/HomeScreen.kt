@@ -1,5 +1,13 @@
 package com.yogeshpaliyal.gapwise.ui.home
 
+import com.yogeshpaliyal.gapwise.ui.common.ValueDialog
+import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.text.KeyboardActions
@@ -114,6 +122,9 @@ fun HomeScreen(
         }
     }
 
+    val ask by vm.valueAsk.collectAsStateWithLifecycle()
+    ask?.let { a -> ValueDialog(a, onDismiss = { vm.saveValue(null) }, onSave = { vm.saveValue(it) }) }
+
     val now = state.now
     val statuses = state.events.map { it.status(now) }
     val upNext = state.events
@@ -153,14 +164,14 @@ fun HomeScreen(
             if (state.totalCount > 0) {
                 SearchField(state.filters.query, vm::setQuery)
             }
-            // The Milestones chip only helps when there are other things to filter out.
-            val milestoneChip = state.milestoneCount in 1 until state.totalCount
-            if (state.categories.size > 1 || milestoneChip) {
-                CategoryToggles(
-                    state.categories, state.filters.category, vm::setCategory,
-                    milestones = if (milestoneChip) state.filters.milestones else null,
-                    onMilestones = vm::showMilestones,
-                )
+            if (state.kinds.isNotEmpty()) {
+                KindTabs(state.kinds, state.filters.kind, vm::setKind)
+            }
+            if (state.categories.size > 1) {
+                CategoryToggles(state.categories, state.filters.category, vm::setCategory)
+            }
+            if (state.quick.isNotEmpty()) {
+                QuickRow(state.quick, state.quickArePinned, onLog = vm::log, onOpen = { onOpen(it.event.id) })
             }
             when {
                 state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
@@ -239,20 +250,13 @@ private fun CategoryToggles(
     categories: List<String>,
     selected: String?,
     onSelect: (String?) -> Unit,
-    milestones: Boolean?,
-    onMilestones: () -> Unit,
 ) {
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            ToggleButton(checked = selected == null && milestones != true, onCheckedChange = { onSelect(null) }) { Text(L10n.s(R.string.filter_all)) }
-        }
-        if (milestones != null) {
-            item {
-                ToggleButton(checked = milestones, onCheckedChange = { onMilestones() }) { Text(L10n.s(R.string.filter_milestones)) }
-            }
+            ToggleButton(checked = selected == null, onCheckedChange = { onSelect(null) }) { Text(L10n.s(R.string.filter_all)) }
         }
         items(categories) { c ->
             ToggleButton(checked = selected == c, onCheckedChange = { onSelect(if (selected == c) null else c) }) { Text(c) }
@@ -360,4 +364,66 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .semantics { contentDescription = L10n.s(R.string.search) },
     )
+}
+
+/** All · Repeats · Milestones · Countdowns, for the kinds that have something in them. */
+@Composable
+private fun KindTabs(kinds: List<Kind>, selected: Kind, onSelect: (Kind) -> Unit) {
+    SecondaryScrollableTabRow(
+        selectedTabIndex = kinds.indexOf(selected).coerceAtLeast(0),
+        edgePadding = 16.dp,
+        containerColor = Color.Transparent,
+        divider = {},
+    ) {
+        kinds.forEach { k ->
+            Tab(
+                selected = k == selected,
+                onClick = { onSelect(k) },
+                text = { Text(k.label, maxLines = 1) },
+            )
+        }
+    }
+}
+
+/** Pinned repeats (or the latest logged) from every category, one tap to log. */
+@Composable
+private fun QuickRow(items: List<EventUi>, pinned: Boolean, onLog: (EventUi) -> Unit, onOpen: (EventUi) -> Unit) {
+    val haptics = LocalHapticFeedback.current
+    Column(Modifier.padding(top = 4.dp)) {
+        Text(
+            L10n.s(if (pinned) R.string.quick_pinned else R.string.quick_recent),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(items, key = { it.event.id }) { ui ->
+                Surface(
+                    shape = CircleShape,
+                    color = tint(eventColor(ui.event.color), 0.22f),
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .combinedClickable(
+                            onClickLabel = L10n.s(R.string.a11y_log_event, ui.event.name),
+                            onLongClickLabel = L10n.s(R.string.a11y_open_details),
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                                onLog(ui)
+                            },
+                            onLongClick = { onOpen(ui) },
+                        ),
+                ) {
+                    Text(
+                        "${ui.event.emoji}  ${ui.event.name}",
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    )
+                }
+            }
+        }
+    }
 }

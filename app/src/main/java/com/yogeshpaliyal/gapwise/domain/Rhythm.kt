@@ -27,6 +27,10 @@ data class Rhythm(
     val usualLengthDays: Double?,
     /** Multi-day only: start of the currently open period. */
     val ongoingSince: Long?,
+    /** The interval was set by hand ("every 90 days") rather than learned. */
+    val fixed: Boolean = false,
+    /** What the logs alone say, even when [fixed]. */
+    val learnedDays: Double? = usualDays,
 ) {
     val hasRhythm: Boolean get() = usualDays != null
 
@@ -48,9 +52,11 @@ object RhythmCalculator {
     /** A gap this many times longer than the median is treated as a one-off. */
     private const val OUTLIER_FACTOR = 2.5
 
-    fun compute(item: EventWithLogs): Rhythm = compute(item.logs, item.event.isMultiDay)
+    fun compute(item: EventWithLogs): Rhythm =
+        if (item.event.isMilestone) compute(emptyList(), false)
+        else compute(item.logs, item.event.isMultiDay, item.event.targetDays)
 
-    fun compute(logs: List<LogEntity>, multiDay: Boolean): Rhythm {
+    fun compute(logs: List<LogEntity>, multiDay: Boolean, targetDays: Int? = null): Rhythm {
         val sorted = logs.sortedBy { it.startAt }
         val rawGaps = sorted.zipWithNext { a, b -> (b.startAt - a.startAt).toDouble() / DAY_MS to b.startAt }
         val median = median(rawGaps.map { it.first })
@@ -60,7 +66,9 @@ object RhythmCalculator {
         }
 
         val usable = gaps.filterNot { it.outlier }.map { it.days }.takeLast(RECENT_GAPS)
-        val usual = if (sorted.size >= MIN_LOGS && usable.size >= 2) median(usable) else null
+        val learned = if (sorted.size >= MIN_LOGS && usable.size >= 2) median(usable) else null
+        // A set interval works from the first log; the learned one needs a few.
+        val usual = targetDays?.takeIf { it > 0 }?.toDouble() ?: learned
 
         val last = sorted.lastOrNull()
         val ongoing = if (multiDay) last?.takeIf { it.endAt == null } else null
@@ -86,6 +94,8 @@ object RhythmCalculator {
             nextExpectedAt = next,
             usualLengthDays = if (lengths.size >= 2) median(lengths) else null,
             ongoingSince = ongoing?.startAt,
+            fixed = targetDays != null && targetDays > 0,
+            learnedDays = learned,
         )
     }
 

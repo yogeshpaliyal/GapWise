@@ -488,4 +488,79 @@
     <string name="lock_after_now">すぐに</string>
     <string name="lock_after_1m">1分</string>
     <string name="lock_after_5m">5分</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">すべて</string>
+    <string name="kind_countdowns">カウントダウン</string>
+    <string name="kind_countdown">カウントダウン</string>
+    <string name="kind_countdown_hint">旅行や結婚式など、待ち遠しい日。</string>
+    <string name="status_countdown">カウントダウン</string>
+    <string name="quick_pinned">ピン留め</string>
+    <string name="quick_recent">最近</string>
+    <string name="cd_tomorrow">明日</string>
+    <string name="cd_on">%1$s</string>
+    <string name="cd_today">今日 🎉</string>
+    <string name="cd_share">あと%1$s（%2$s）</string>
+    <string name="cd_card_left">残り</string>
+    <string name="cd_reminders_on">前日に通知が届きます。</string>
+    <string name="cd_date_label">いつですか？</string>
+    <string name="cd_date_hint">カウントダウンする日。当日になると記念日に変わります。</string>
+    <string name="cd_reminders_toggle">通知</string>
+    <string name="cd_reminders_toggle_hint">前日と当日に通知します</string>
+    <string name="unit_days">日</string>
+    <string name="unit_weeks">週</string>
+    <string name="unit_months">か月</string>
+    <string name="every_toggle">間隔を自分で設定</string>
+    <string name="every_toggle_on">期限と通知は設定した間隔に従います。</string>
+    <string name="every_toggle_off">オフ：記録から GapWise が学習します。</string>
+    <string name="every_label">間隔</string>
+    <string name="every_set">この間隔は自分で設定したものです。</string>
+    <string name="every_set_learned">自分で設定。記録では：%1$s</string>
+    <string name="value_label">毎回数値を記録</string>
+    <string name="value_none">なし</string>
+    <string name="value_amount">金額</string>
+    <string name="value_reading">メーター値</string>
+    <string name="value_none_hint">必要なら、記録ごとに費用やメーター値を追加できます。</string>
+    <string name="value_amount_hint">散髪代など、毎回の費用や量。年間の合計を表示します。</string>
+    <string name="value_reading_hint">走行距離計などのメーター値。記録間の差を表示します。</string>
+    <string name="value_unit">単位</string>
+    <string name="value_last">前回：%1$s</string>
+    <string name="value_ask_amount">%1$sの金額は？</string>
+    <string name="value_ask_reading">%1$sのメーター値は？</string>
+    <string name="value_ask_hint">任意です。あとで履歴から追加・変更できます。</string>
+    <string name="value_card_amount">金額</string>
+    <string name="value_card_reading">メーター値</string>
+    <string name="value_stat_last_reading">前回の値</string>
+    <string name="value_stat_per_gap">記録の間隔</string>
+    <string name="value_stat_per_month">1か月あたり</string>
+    <string name="value_stat_last_year">過去12か月</string>
+    <string name="value_stat_average">1回あたりの平均</string>
+    <string name="value_stat_total">累計</string>
+    <string name="card_year">過去1年</string>
+    <string name="tile_name">GapWise で記録</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">アプリで項目を選択</string>
+    <string name="tile_use">クイック設定タイル</string>
+    <string name="tile_set_manual">設定しました。クイック設定の編集画面で GapWise タイルを追加してください。</string>
+    <string name="nfc_write">NFC タグに書き込む</string>
+    <string name="nfc_hold">NFC タグをスマートフォンの背面に近づけてください。</string>
+    <string name="nfc_off">NFC がオフです。オンにしてください。</string>
+    <string name="nfc_open_settings">設定を開く</string>
+    <string name="nfc_written">完了。このタグにスマートフォンをかざすと記録されます。</string>
+    <string name="nfc_read_only">このタグはロックされています。</string>
+    <string name="nfc_too_small">このタグは容量が足りません。別のタグを試してください。</string>
+    <string name="nfc_failed">書き込めませんでした。動かさずにもう一度試してください。</string>
+    <string name="nfc_try_again">もう一度</string>
+    <plurals name="cd_days_unit">
+        <item quantity="other">日</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="other">年</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="other">%d件の記録から</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="other">過去1年で記録した日：%d日</item>
+    </plurals>
 </resources>

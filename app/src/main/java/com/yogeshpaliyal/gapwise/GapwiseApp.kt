@@ -61,6 +61,11 @@ class Prefs(context: Context) {
         get() = sp.getLong("lock_after", 0L)
         set(v) = sp.edit().putLong("lock_after", v).apply()
 
+    /** The item the Quick Settings tile logs, 0 if none. */
+    var quickTileEventId: Long
+        get() = sp.getLong("qs_tile_event", 0L)
+        set(v) = sp.edit().putLong("qs_tile_event", v).apply()
+
     var welcomeSeen: Boolean
         get() = sp.getBoolean("welcome_seen", false)
         set(v) = sp.edit().putBoolean("welcome_seen", v).apply()

@@ -23,6 +23,9 @@ data class BackupEvent(
     val paused: Boolean = false,
     val nudgesEnabled: Boolean = true,
     val isMilestone: Boolean = false,
+    val targetDays: Int? = null,
+    val valueMode: String? = null,
+    val valueUnit: String? = null,
     val logs: List<BackupLog> = emptyList(),
 )
 
@@ -31,6 +34,7 @@ data class BackupLog(
     val startAt: Long,
     val endAt: Long? = null,
     val note: String? = null,
+    val value: Double? = null,
 )
 
 object BackupCodec {
@@ -50,7 +54,8 @@ object BackupCodec {
                     name = e.name, emoji = e.emoji, color = e.color, category = e.category,
                     isMultiDay = e.isMultiDay, pinned = e.pinned, hidden = e.hidden,
                     paused = e.paused, nudgesEnabled = e.nudgesEnabled, isMilestone = e.isMilestone,
-                    logs = item.sortedLogs.map { BackupLog(it.startAt, it.endAt, it.note) },
+                    targetDays = e.targetDays, valueMode = e.valueMode, valueUnit = e.valueUnit,
+                    logs = item.sortedLogs.map { BackupLog(it.startAt, it.endAt, it.note, it.value) },
                 )
             },
         ),

@@ -49,13 +49,29 @@ private object PastOrToday : SelectableDates {
         !fromUtcMidnight(utcTimeMillis).isAfter(LocalDate.now())
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+private object AfterToday : SelectableDates {
+    override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+        fromUtcMidnight(utcTimeMillis).isAfter(LocalDate.now())
+    override fun isSelectableYear(year: Int): Boolean = year >= LocalDate.now().year
+}
+
 /** Picks a date (never in the future), keeping the time-of-day of [initial]. */
+@Composable
+fun PastDatePickerDialog(initial: Long, onDismiss: () -> Unit, onPicked: (Long) -> Unit) =
+    DatePickerFor(initial, PastOrToday, onDismiss, onPicked)
+
+/** Picks a date after today, for countdowns. */
+@Composable
+fun FutureDatePickerDialog(initial: Long, onDismiss: () -> Unit, onPicked: (Long) -> Unit) =
+    DatePickerFor(initial, AfterToday, onDismiss, onPicked)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PastDatePickerDialog(initial: Long, onDismiss: () -> Unit, onPicked: (Long) -> Unit) {
+private fun DatePickerFor(initial: Long, selectable: SelectableDates, onDismiss: () -> Unit, onPicked: (Long) -> Unit) {
     val state = rememberDatePickerState(
-        initialSelectedDateMillis = utcMidnight(TimeText.localDate(initial)),
-        selectableDates = PastOrToday,
+        initialSelectedDateMillis = utcMidnight(TimeText.localDate(initial)).takeIf { selectable.isSelectableDate(it) },
+        selectableDates = selectable,
     )
     DatePickerDialog(
         onDismissRequest = onDismiss,

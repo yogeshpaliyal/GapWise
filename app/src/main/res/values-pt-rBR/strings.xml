@@ -552,4 +552,87 @@
     <string name="lock_after_now">Na hora</string>
     <string name="lock_after_1m">1 min</string>
     <string name="lock_after_5m">5 min</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">Tudo</string>
+    <string name="kind_countdowns">Contagens</string>
+    <string name="kind_countdown">Contagem</string>
+    <string name="kind_countdown_hint">Um dia que você espera, como uma viagem ou um casamento.</string>
+    <string name="status_countdown">Contagem</string>
+    <string name="quick_pinned">Fixados</string>
+    <string name="quick_recent">Recentes</string>
+    <string name="cd_tomorrow">Amanhã</string>
+    <string name="cd_on">Em %1$s</string>
+    <string name="cd_today">Hoje 🎉</string>
+    <string name="cd_share">Faltam %1$s, em %2$s</string>
+    <string name="cd_card_left">Tempo restante</string>
+    <string name="cd_reminders_on">Você vai receber uma notificação na véspera.</string>
+    <string name="cd_date_label">Quando é?</string>
+    <string name="cd_date_hint">O dia que você está esperando. No dia, vira um marco.</string>
+    <string name="cd_reminders_toggle">Lembretes</string>
+    <string name="cd_reminders_toggle_hint">Uma notificação na véspera e no dia</string>
+    <string name="unit_days">Dias</string>
+    <string name="unit_weeks">Semanas</string>
+    <string name="unit_months">Meses</string>
+    <string name="every_toggle">Definir a frequência</string>
+    <string name="every_toggle_on">Prazos e lembretes seguem o intervalo definido.</string>
+    <string name="every_toggle_off">Desligado: o GapWise aprende com seus registros.</string>
+    <string name="every_label">A cada</string>
+    <string name="every_set">Você definiu este intervalo.</string>
+    <string name="every_set_learned">Você definiu. Pelos registros: %1$s</string>
+    <string name="value_label">Anotar um número a cada vez</string>
+    <string name="value_none">Nada</string>
+    <string name="value_amount">Valor</string>
+    <string name="value_reading">Leitura</string>
+    <string name="value_none_hint">Se quiser, adicione um custo ou uma leitura a cada registro.</string>
+    <string name="value_amount_hint">Um custo ou quantidade a cada vez, como o preço do corte. Soma por ano.</string>
+    <string name="value_reading_hint">Uma leitura a cada vez, como o hodômetro. Mostra quanto avança entre registros.</string>
+    <string name="value_unit">Unidade</string>
+    <string name="value_last">Último: %1$s</string>
+    <string name="value_ask_amount">Quanto foi %1$s?</string>
+    <string name="value_ask_reading">Leitura de %1$s?</string>
+    <string name="value_ask_hint">Opcional. Dá para adicionar ou mudar depois no histórico.</string>
+    <string name="value_card_amount">Valores</string>
+    <string name="value_card_reading">Leituras</string>
+    <string name="value_stat_last_reading">Última leitura</string>
+    <string name="value_stat_per_gap">Entre registros</string>
+    <string name="value_stat_per_month">Por mês</string>
+    <string name="value_stat_last_year">Últimos 12 meses</string>
+    <string name="value_stat_average">Média por vez</string>
+    <string name="value_stat_total">Total</string>
+    <string name="card_year">Último ano</string>
+    <string name="tile_name">Registrar com o GapWise</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">Escolha um item no app</string>
+    <string name="tile_use">Bloco de Config. rápidas</string>
+    <string name="tile_set_manual">Pronto. Agora adicione o bloco do GapWise ao editar as Configurações rápidas.</string>
+    <string name="nfc_write">Gravar em etiqueta NFC</string>
+    <string name="nfc_hold">Encoste uma etiqueta NFC na parte de trás do celular.</string>
+    <string name="nfc_off">O NFC está desligado. Ligue para gravar a etiqueta.</string>
+    <string name="nfc_open_settings">Abrir configurações</string>
+    <string name="nfc_written">Pronto. Encoste o celular na etiqueta para registrar.</string>
+    <string name="nfc_read_only">Esta etiqueta está bloqueada.</string>
+    <string name="nfc_too_small">Esta etiqueta é pequena demais. Tente outra.</string>
+    <string name="nfc_failed">Não deu para gravar. Segure firme e tente de novo.</string>
+    <string name="nfc_try_again">Tentar de novo</string>
+    <plurals name="cd_days_unit">
+        <item quantity="one">dia</item>
+        <item quantity="many">dias</item>
+        <item quantity="other">dias</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="one">ano</item>
+        <item quantity="many">anos</item>
+        <item quantity="other">anos</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="one">De %d registro</item>
+        <item quantity="many">De %d registros</item>
+        <item quantity="other">De %d registros</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="one">%d dia com registro no último ano</item>
+        <item quantity="many">%d dias com registro no último ano</item>
+        <item quantity="other">%d dias com registro no último ano</item>
+    </plurals>
 </resources>

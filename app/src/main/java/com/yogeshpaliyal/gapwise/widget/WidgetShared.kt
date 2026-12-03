@@ -35,6 +35,7 @@ import com.yogeshpaliyal.gapwise.data.EventWithLogs
 import android.content.Intent
 import com.yogeshpaliyal.gapwise.MainActivity
 import com.yogeshpaliyal.gapwise.domain.HOUR_MS
+import com.yogeshpaliyal.gapwise.domain.CountdownInfo
 import com.yogeshpaliyal.gapwise.domain.MilestoneInfo
 import com.yogeshpaliyal.gapwise.domain.RhythmCalculator
 import com.yogeshpaliyal.gapwise.domain.TimeText
@@ -86,6 +87,10 @@ fun compactElapsed(from: Long?, now: Long): String {
     }
 }
 
+/** Compact countdown: 23d, or 3y when it's far off. */
+fun countdownCount(c: CountdownInfo): String =
+    if (c.daysLeft < 1000) L10n.s(R.string.days_short, c.daysLeft.toInt()) else L10n.s(R.string.years_short, c.years.toString())
+
 /** Compact milestone count: 4y, 7mo, 23d. */
 fun milestoneCount(m: MilestoneInfo): String = when {
     m.years >= 1 -> L10n.s(R.string.years_short, m.years.toString())
@@ -112,6 +117,7 @@ fun EventWithLogs.toWidgetEvent(now: Long): WidgetEvent {
     val ui = EventUi(this, RhythmCalculator.compute(this))
     val status = ui.status(now)
     val m = ui.milestone(now)
+    val c = ui.countdown(now)
     val c = Color(event.color.toInt())
     val accent = when (status) {
         GapStatus.DUE -> Rose
@@ -122,8 +128,9 @@ fun EventWithLogs.toWidgetEvent(now: Long): WidgetEvent {
         id = event.id,
         emoji = event.emoji,
         name = event.name,
-        count = if (m != null) milestoneCount(m) else if (ui.ongoing) L10n.s(R.string.day_n, (TimeText.daysBetween(ui.rhythm.ongoingSince!!, now) + 1).toInt()) else compactElapsed(ui.rhythm.lastAt, now),
+        count = if (c != null) countdownCount(c) else if (m != null) milestoneCount(m) else if (ui.ongoing) L10n.s(R.string.day_n, (TimeText.daysBetween(ui.rhythm.ongoingSince!!, now) + 1).toInt()) else compactElapsed(ui.rhythm.lastAt, now),
         due = when {
+            c != null -> TimeText.countdownLine(c)
             m != null -> TimeText.milestoneLine(m)
             event.paused -> L10n.s(R.string.status_paused)
             ui.ongoing -> L10n.s(R.string.status_ongoing)
@@ -134,7 +141,7 @@ fun EventWithLogs.toWidgetEvent(now: Long): WidgetEvent {
         nightTint = blend(c, Color(0xFF241E22), 0.32f),
         badge = badgeBitmap(status, accent.copy(alpha = 0.6f)),
         recent = recentActionAgo(now) != null,
-        milestone = m != null,
+        milestone = ui.isMilestone,
     )
 }
 

@@ -72,15 +72,25 @@ interface GapwiseDao {
     suspend fun getLog(id: Long): LogEntity?
 }
 
-@Database(entities = [EventEntity::class, LogEntity::class], version = 2, exportSchema = true)
+@Database(entities = [EventEntity::class, LogEntity::class], version = 3, exportSchema = true)
 abstract class GapwiseDatabase : RoomDatabase() {
     abstract fun dao(): GapwiseDao
 
     companion object {
         fun create(context: Context): GapwiseDatabase =
             Room.databaseBuilder(context, GapwiseDatabase::class.java, "gapwise.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
+
+        /** 3: a set interval, and a number noted with each log. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE events ADD COLUMN targetDays INTEGER")
+                db.execSQL("ALTER TABLE events ADD COLUMN valueMode TEXT")
+                db.execSQL("ALTER TABLE events ADD COLUMN valueUnit TEXT")
+                db.execSQL("ALTER TABLE logs ADD COLUMN value REAL")
+            }
+        }
 
         /** 2: milestones, events counted from a fixed date. */
         val MIGRATION_1_2 = object : Migration(1, 2) {

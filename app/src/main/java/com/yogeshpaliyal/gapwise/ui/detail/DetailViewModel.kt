@@ -1,5 +1,7 @@
 package com.yogeshpaliyal.gapwise.ui.detail
 
+import com.yogeshpaliyal.gapwise.ui.common.ValueAsk
+import com.yogeshpaliyal.gapwise.ui.common.valueAsk
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -42,12 +44,26 @@ class DetailViewModel(application: Application, handle: SavedStateHandle) : Andr
             confirm.value = prompt
             return@launch
         }
-        repo.logNow(eventId)?.let { _logged.emit(it) }
+        repo.logNow(eventId)?.let { logged(it) }
     }
 
     fun confirmRepeat() = viewModelScope.launch {
         confirm.value = null
-        repo.logNow(eventId)?.let { _logged.emit(it) }
+        repo.logNow(eventId)?.let { logged(it) }
+    }
+
+    /** Set after logging when the event tracks a number; the screen asks for it. */
+    val valueAsk = MutableStateFlow<ValueAsk?>(null)
+
+    private suspend fun logged(r: LogResult) {
+        _logged.emit(r)
+        if (r is LogResult.Added) valueAsk.value = repo.get(r.eventId)?.valueAsk(r.logId)
+    }
+
+    fun saveValue(v: Double?) = viewModelScope.launch {
+        val ask = valueAsk.value ?: return@launch
+        valueAsk.value = null
+        if (v != null) repo.setLogValue(ask.logId, v)
     }
 
     fun cancelRepeat() {
@@ -55,7 +71,7 @@ class DetailViewModel(application: Application, handle: SavedStateHandle) : Andr
     }
     fun undo(r: LogResult) = viewModelScope.launch { repo.undo(r) }
 
-    fun addLog(start: Long, end: Long?, note: String?) = viewModelScope.launch { repo.addLog(eventId, start, end, note) }
+    fun addLog(start: Long, end: Long?, note: String?, value: Double?) = viewModelScope.launch { repo.addLog(eventId, start, end, note, value) }
     fun updateLog(log: LogEntity) = viewModelScope.launch { repo.updateLog(log) }
     fun deleteLog(id: Long) = viewModelScope.launch { repo.deleteLog(id) }
 

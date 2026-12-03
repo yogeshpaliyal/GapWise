@@ -57,13 +57,19 @@ class GapwiseRepository(
         changed()
     }
 
-    suspend fun addLog(eventId: Long, startAt: Long, endAt: Long?, note: String?) {
-        dao.insertLog(LogEntity(eventId = eventId, startAt = startAt, endAt = endAt, note = note?.ifBlank { null }))
+    suspend fun addLog(eventId: Long, startAt: Long, endAt: Long?, note: String?, value: Double? = null) {
+        dao.insertLog(LogEntity(eventId = eventId, startAt = startAt, endAt = endAt, note = note?.ifBlank { null }, value = value))
         changed()
     }
 
     suspend fun updateLog(log: LogEntity) {
         dao.updateLog(log.copy(note = log.note?.ifBlank { null }))
+        changed()
+    }
+
+    /** The number for a log, added right after a tap. */
+    suspend fun setLogValue(logId: Long, value: Double?) {
+        dao.getLog(logId)?.let { dao.updateLog(it.copy(value = value)) }
         changed()
     }
 
@@ -159,10 +165,10 @@ class GapwiseRepository(
                     EventEntity(
                         name = b.name, emoji = b.emoji, color = b.color, category = b.category,
                         isMultiDay = b.isMultiDay, pinned = b.pinned, hidden = b.hidden, paused = b.paused,
-                        nudgesEnabled = b.nudgesEnabled, isMilestone = b.isMilestone, sortOrder = i,
+                        nudgesEnabled = b.nudgesEnabled, isMilestone = b.isMilestone, targetDays = b.targetDays, valueMode = b.valueMode, valueUnit = b.valueUnit, sortOrder = i,
                     ),
                 )
-                dao.insertLogs(b.logs.map { LogEntity(eventId = id, startAt = it.startAt, endAt = it.endAt, note = it.note) })
+                dao.insertLogs(b.logs.map { LogEntity(eventId = id, startAt = it.startAt, endAt = it.endAt, note = it.note, value = it.value) })
             }
         }
         changed()
@@ -179,10 +185,10 @@ class GapwiseRepository(
                 EventEntity(
                     name = b.name, emoji = b.emoji, color = b.color, category = b.category,
                     isMultiDay = b.isMultiDay, pinned = b.pinned, hidden = b.hidden, paused = b.paused,
-                    nudgesEnabled = b.nudgesEnabled, isMilestone = b.isMilestone, sortOrder = order,
+                    nudgesEnabled = b.nudgesEnabled, isMilestone = b.isMilestone, targetDays = b.targetDays, valueMode = b.valueMode, valueUnit = b.valueUnit, sortOrder = order,
                 ),
             )
-            dao.insertLogs(b.logs.map { LogEntity(eventId = id, startAt = it.startAt, endAt = it.endAt, note = it.note) })
+            dao.insertLogs(b.logs.map { LogEntity(eventId = id, startAt = it.startAt, endAt = it.endAt, note = it.note, value = it.value) })
         }
         changed()
         return file.events.size

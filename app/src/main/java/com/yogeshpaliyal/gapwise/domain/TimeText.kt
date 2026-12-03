@@ -93,8 +93,30 @@ object TimeText {
         else -> L10n.p(R.plurals.ms_in_days, d.toInt(), count(d))
     }
 
+    fun countdown(targetMs: Long, now: Long = System.currentTimeMillis()): CountdownInfo =
+        Milestones.countdown(localDate(targetMs), localDate(now))
+
+    /** Big number + unit for a countdown: days, or years when it's far off. */
+    fun countdownLeft(c: CountdownInfo): Pair<String, String> =
+        if (c.daysLeft < 1000) count(c.daysLeft) to L10n.p(R.plurals.cd_days_unit, c.daysLeft.toInt())
+        else "${c.years}" to L10n.p(R.plurals.cd_years_unit, c.years)
+
+    /** "6 months, 2 days" left. */
+    fun countdownBreakdown(c: CountdownInfo): String = L10n.s(
+        R.string.ms_breakdown,
+        L10n.p(R.plurals.ms_years, c.years),
+        L10n.p(R.plurals.ms_months, c.months),
+        L10n.p(R.plurals.ms_days, c.days),
+    )
+
+    /** The line under a countdown: tomorrow, or the date. */
+    fun countdownLine(c: CountdownInfo): String =
+        if (c.daysLeft == 1L) L10n.s(R.string.cd_tomorrow) else L10n.s(R.string.cd_on, date(c.target))
+
     /** The line under a milestone: a celebration today, else the next anniversary. */
     fun milestoneLine(m: MilestoneInfo): String = when {
+        // A countdown's big day, or a milestone added today.
+        m.totalDays == 0L -> L10n.s(R.string.cd_today)
         m.anniversaryToday -> L10n.p(R.plurals.ms_years_today, m.nextAnniversaryYears)
         m.roundToday -> L10n.s(R.string.ms_days_today, count(m.nextRoundDays))
         else -> L10n.s(R.string.ms_next_in, L10n.p(R.plurals.ms_years, m.nextAnniversaryYears), inDays(m.daysToAnniversary))

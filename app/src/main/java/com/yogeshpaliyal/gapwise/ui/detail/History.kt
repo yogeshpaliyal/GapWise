@@ -65,6 +65,7 @@ fun LazyListScope.historyTimeline(
     color: Color,
     usualDays: Double?,
     onClick: (LogEntity) -> Unit,
+    valueUnit: String? = null,
 ) {
     val newestFirst = logs.sortedByDescending { it.startAt }
     val gapByEnd = gaps.associateBy { it.endedAt }
@@ -81,6 +82,7 @@ fun LazyListScope.historyTimeline(
             LogNode(
                 log = log,
                 multiDay = multiDay,
+                valueUnit = valueUnit,
                 color = color,
                 isFirst = i == 0,
                 isLast = i == newestFirst.lastIndex,
@@ -103,6 +105,7 @@ fun LazyListScope.historyTimeline(
 private fun LogNode(
     log: LogEntity,
     multiDay: Boolean,
+    valueUnit: String?,
     color: Color,
     isFirst: Boolean,
     isLast: Boolean,
@@ -157,6 +160,13 @@ private fun LogNode(
                             L10n.p(R.plurals.lasted_until, d.toInt(), d.toInt(), TimeText.shortDate(end))
                         }
                         Text(span, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    log.value?.let { v ->
+                        Text(
+                            com.yogeshpaliyal.gapwise.ui.common.formatValue(v, valueUnit),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
                     }
                     val note = log.note
                     if (note != null) {

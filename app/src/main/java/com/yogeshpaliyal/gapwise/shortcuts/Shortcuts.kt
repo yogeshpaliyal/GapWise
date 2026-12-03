@@ -53,7 +53,10 @@ object ShortcutPublisher {
 class LogShortcutActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val id = intent?.getLongExtra(MainActivity.EXTRA_EVENT_ID, 0L) ?: 0L
+        // From a shortcut (extra), or an NFC tag / automation app (gapwise://log/<id>).
+        val id = intent?.getLongExtra(MainActivity.EXTRA_EVENT_ID, 0L)?.takeIf { it > 0 }
+            ?: com.yogeshpaliyal.gapwise.nfc.NfcTags.eventId(intent?.data)
+            ?: 0L
         if (id <= 0) {
             finish()
             return

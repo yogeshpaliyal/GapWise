@@ -527,4 +527,83 @@
     <string name="lock_after_now">Right away</string>
     <string name="lock_after_1m">1 min</string>
     <string name="lock_after_5m">5 min</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">All</string>
+    <string name="kind_countdowns">Countdowns</string>
+    <string name="kind_countdown">Countdown</string>
+    <string name="kind_countdown_hint">A day you\'re looking forward to, like a trip or a wedding.</string>
+    <string name="status_countdown">Countdown</string>
+    <string name="quick_pinned">Pinned</string>
+    <string name="quick_recent">Recent</string>
+    <string name="cd_tomorrow">Tomorrow</string>
+    <string name="cd_on">On %1$s</string>
+    <string name="cd_today">Today 🎉</string>
+    <string name="cd_share">%1$s to go, on %2$s</string>
+    <string name="cd_card_left">Time left</string>
+    <string name="cd_reminders_on">You\'ll get a notification the day before.</string>
+    <string name="cd_date_label">When is it?</string>
+    <string name="cd_date_hint">The day you\'re counting down to. On the day, it becomes a milestone.</string>
+    <string name="cd_reminders_toggle">Reminders</string>
+    <string name="cd_reminders_toggle_hint">A notification the day before and on the day</string>
+    <string name="unit_days">Days</string>
+    <string name="unit_weeks">Weeks</string>
+    <string name="unit_months">Months</string>
+    <string name="every_toggle">Set how often</string>
+    <string name="every_toggle_on">Due dates and reminders follow the interval you set.</string>
+    <string name="every_toggle_off">Off: GapWise learns how often from your logs.</string>
+    <string name="every_label">Every</string>
+    <string name="every_set">You set this interval.</string>
+    <string name="every_set_learned">You set this interval. Your logs say: %1$s</string>
+    <string name="value_label">Note a number each time</string>
+    <string name="value_none">None</string>
+    <string name="value_amount">Amount</string>
+    <string name="value_reading">Reading</string>
+    <string name="value_none_hint">Add a cost or a meter reading with each log, if you like.</string>
+    <string name="value_amount_hint">A cost or quantity each time, like ₹ per haircut. Adds up over the year.</string>
+    <string name="value_reading_hint">A meter reading each time, like the odometer. Shows how much it moves between logs.</string>
+    <string name="value_unit">Unit</string>
+    <string name="value_last">Last: %1$s</string>
+    <string name="value_ask_amount">How much for %1$s?</string>
+    <string name="value_ask_reading">Reading for %1$s?</string>
+    <string name="value_ask_hint">Optional. You can add or change it later in the history.</string>
+    <string name="value_card_amount">Amounts</string>
+    <string name="value_card_reading">Readings</string>
+    <string name="value_stat_last_reading">Last reading</string>
+    <string name="value_stat_per_gap">Between logs</string>
+    <string name="value_stat_per_month">Per month</string>
+    <string name="value_stat_last_year">Last 12 months</string>
+    <string name="value_stat_average">Average each time</string>
+    <string name="value_stat_total">All time</string>
+    <string name="card_year">Past year</string>
+    <string name="tile_name">Log with GapWise</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">Pick an item in the app</string>
+    <string name="tile_use">Quick Settings tile</string>
+    <string name="tile_set_manual">Done. Now add the GapWise tile from the Quick Settings edit screen.</string>
+    <string name="nfc_write">Write to NFC tag</string>
+    <string name="nfc_hold">Hold an NFC tag to the back of your phone.</string>
+    <string name="nfc_off">NFC is off. Turn it on to write a tag.</string>
+    <string name="nfc_open_settings">Open settings</string>
+    <string name="nfc_written">Done. Touch your phone to this tag to log it.</string>
+    <string name="nfc_read_only">This tag is locked and can\'t be written.</string>
+    <string name="nfc_too_small">This tag is too small. Try another one.</string>
+    <string name="nfc_failed">Couldn\'t write the tag. Hold it still and try again.</string>
+    <string name="nfc_try_again">Try again</string>
+    <plurals name="cd_days_unit">
+        <item quantity="one">day to go</item>
+        <item quantity="other">days to go</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="one">year to go</item>
+        <item quantity="other">years to go</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="one">From %d log</item>
+        <item quantity="other">From %d logs</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="one">%d day with a log in the past year</item>
+        <item quantity="other">%d days with a log in the past year</item>
+    </plurals>
 </resources>

@@ -32,7 +32,21 @@ data class EventEntity(
      */
     @ColumnInfo(defaultValue = "0")
     val isMilestone: Boolean = false,
-)
+    /** Repeats only: "every N days", set by hand. Null means learn the rhythm from the logs. */
+    val targetDays: Int? = null,
+    /** Repeats only: a number to note with each log, [VALUE_AMOUNT] or [VALUE_READING]. Null for none. */
+    val valueMode: String? = null,
+    /** What the number is in: "₹", "km", "kg"… */
+    val valueUnit: String? = null,
+) {
+    /** Milestones and countdowns: counted from or to one date. */
+    val isDated: Boolean get() = isMilestone
+}
+
+/** A cost or quantity each time; adds up (₹ per haircut). */
+const val VALUE_AMOUNT = "amount"
+/** A meter reading each time; the difference matters (odometer km). */
+const val VALUE_READING = "reading"
 
 @Entity(
     tableName = "logs",
@@ -53,6 +67,8 @@ data class LogEntity(
     /** Only used by multi-day events. Null while the event is still ongoing. */
     val endAt: Long? = null,
     val note: String? = null,
+    /** The number noted with this log, for events that track one. */
+    val value: Double? = null,
 )
 
 data class EventWithLogs(
@@ -62,8 +78,16 @@ data class EventWithLogs(
 ) {
     val sortedLogs: List<LogEntity> get() = logs.sortedBy { it.startAt }
     val lastLog: LogEntity? get() = logs.maxByOrNull { it.startAt }
-    /** Milestones only: the date it counts from. */
+    /** Milestones and countdowns: the date it counts from, or to. */
     val milestoneAt: Long? get() = if (event.isMilestone) logs.minOfOrNull { it.startAt } else null
+
+    /** A dated item whose date is still ahead (by calendar day: on the day itself it's here). */
+    fun isCountdown(now: Long = System.currentTimeMillis()): Boolean {
+        val at = milestoneAt ?: return false
+        val zone = java.time.ZoneId.systemDefault()
+        fun day(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()
+        return day(at).isAfter(day(now))
+    }
     val ongoing: LogEntity? get() = if (event.isMultiDay) lastLog?.takeIf { it.endAt == null } else null
 
     /** The last time a tap changed this event: a log, or the end of a multi-day period. */

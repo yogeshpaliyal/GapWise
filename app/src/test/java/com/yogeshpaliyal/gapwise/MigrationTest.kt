@@ -16,7 +16,7 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class MigrationTest {
     @Test
-    fun version1To2_keepsDataAndAddsMilestoneFlag() {
+    fun version1ToCurrent_keepsData() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val file = context.getDatabasePath("migration-test.db")
         file.parentFile?.mkdirs()
@@ -33,7 +33,7 @@ class MigrationTest {
         }
 
         val room = Room.databaseBuilder(context, GapwiseDatabase::class.java, file.name)
-            .addMigrations(GapwiseDatabase.MIGRATION_1_2)
+            .addMigrations(GapwiseDatabase.MIGRATION_1_2, GapwiseDatabase.MIGRATION_2_3)
             .allowMainThreadQueries()
             .build()
         try {
@@ -44,6 +44,9 @@ class MigrationTest {
             assertFalse(item.event.isMilestone)
             assertEquals(listOf(1000L), item.logs.map { it.startAt })
             assertEquals("Short", item.logs.single().note)
+            assertEquals(null, item.event.targetDays)
+            assertEquals(null, item.event.valueMode)
+            assertEquals(null, item.logs.single().value)
         } finally {
             room.close()
             file.delete()

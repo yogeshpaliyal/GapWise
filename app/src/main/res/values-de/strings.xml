@@ -520,4 +520,83 @@
     <string name="lock_after_now">Sofort</string>
     <string name="lock_after_1m">1 Min.</string>
     <string name="lock_after_5m">5 Min.</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">Alle</string>
+    <string name="kind_countdowns">Countdowns</string>
+    <string name="kind_countdown">Countdown</string>
+    <string name="kind_countdown_hint">Ein Tag, auf den du dich freust, etwa eine Reise oder eine Hochzeit.</string>
+    <string name="status_countdown">Countdown</string>
+    <string name="quick_pinned">Angeheftet</string>
+    <string name="quick_recent">Zuletzt</string>
+    <string name="cd_tomorrow">Morgen</string>
+    <string name="cd_on">Am %1$s</string>
+    <string name="cd_today">Heute 🎉</string>
+    <string name="cd_share">Noch %1$s, am %2$s</string>
+    <string name="cd_card_left">Verbleibend</string>
+    <string name="cd_reminders_on">Am Vortag bekommst du eine Benachrichtigung.</string>
+    <string name="cd_date_label">Wann ist es?</string>
+    <string name="cd_date_hint">Der Tag, auf den du zählst. An dem Tag wird daraus ein Meilenstein.</string>
+    <string name="cd_reminders_toggle">Erinnerungen</string>
+    <string name="cd_reminders_toggle_hint">Eine Benachrichtigung am Vortag und am Tag selbst</string>
+    <string name="unit_days">Tage</string>
+    <string name="unit_weeks">Wochen</string>
+    <string name="unit_months">Monate</string>
+    <string name="every_toggle">Abstand selbst festlegen</string>
+    <string name="every_toggle_on">Fälligkeit und Erinnerungen richten sich nach deinem Abstand.</string>
+    <string name="every_toggle_off">Aus: GapWise lernt es aus deinen Einträgen.</string>
+    <string name="every_label">Alle</string>
+    <string name="every_set">Diesen Abstand hast du festgelegt.</string>
+    <string name="every_set_learned">Von dir festgelegt. Laut deinen Einträgen: %1$s</string>
+    <string name="value_label">Jedes Mal eine Zahl notieren</string>
+    <string name="value_none">Keine</string>
+    <string name="value_amount">Betrag</string>
+    <string name="value_reading">Zählerstand</string>
+    <string name="value_none_hint">Wenn du magst, notiere bei jedem Eintrag Kosten oder einen Zählerstand.</string>
+    <string name="value_amount_hint">Kosten oder Menge pro Mal, etwa für den Haarschnitt. Wird pro Jahr addiert.</string>
+    <string name="value_reading_hint">Ein Zählerstand pro Mal, etwa der Kilometerstand. Zeigt, wie viel dazwischen liegt.</string>
+    <string name="value_unit">Einheit</string>
+    <string name="value_last">Zuletzt: %1$s</string>
+    <string name="value_ask_amount">Wie viel für %1$s?</string>
+    <string name="value_ask_reading">Zählerstand für %1$s?</string>
+    <string name="value_ask_hint">Optional. Du kannst es später im Verlauf ergänzen oder ändern.</string>
+    <string name="value_card_amount">Beträge</string>
+    <string name="value_card_reading">Zählerstände</string>
+    <string name="value_stat_last_reading">Letzter Stand</string>
+    <string name="value_stat_per_gap">Zwischen Einträgen</string>
+    <string name="value_stat_per_month">Pro Monat</string>
+    <string name="value_stat_last_year">Letzte 12 Monate</string>
+    <string name="value_stat_average">Durchschnitt pro Mal</string>
+    <string name="value_stat_total">Insgesamt</string>
+    <string name="card_year">Letztes Jahr</string>
+    <string name="tile_name">Mit GapWise eintragen</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">Wähle einen Eintrag in der App</string>
+    <string name="tile_use">Schnelleinstellungs-Kachel</string>
+    <string name="tile_set_manual">Fertig. Füge jetzt die GapWise-Kachel beim Bearbeiten der Schnelleinstellungen hinzu.</string>
+    <string name="nfc_write">Auf NFC-Tag schreiben</string>
+    <string name="nfc_hold">Halte einen NFC-Tag an die Rückseite deines Handys.</string>
+    <string name="nfc_off">NFC ist aus. Schalte es ein, um einen Tag zu beschreiben.</string>
+    <string name="nfc_open_settings">Einstellungen öffnen</string>
+    <string name="nfc_written">Fertig. Halte dein Handy an den Tag, um es einzutragen.</string>
+    <string name="nfc_read_only">Dieser Tag ist gesperrt.</string>
+    <string name="nfc_too_small">Dieser Tag ist zu klein. Versuch einen anderen.</string>
+    <string name="nfc_failed">Schreiben fehlgeschlagen. Halte den Tag ruhig und versuch es noch mal.</string>
+    <string name="nfc_try_again">Noch mal</string>
+    <plurals name="cd_days_unit">
+        <item quantity="one">Tag noch</item>
+        <item quantity="other">Tage noch</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="one">Jahr noch</item>
+        <item quantity="other">Jahre noch</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="one">Aus %d Eintrag</item>
+        <item quantity="other">Aus %d Einträgen</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="one">%d Tag mit Eintrag im letzten Jahr</item>
+        <item quantity="other">%d Tage mit Eintrag im letzten Jahr</item>
+    </plurals>
 </resources>

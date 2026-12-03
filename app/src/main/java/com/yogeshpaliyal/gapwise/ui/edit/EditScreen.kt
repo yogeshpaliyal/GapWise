@@ -64,6 +64,11 @@ import com.yogeshpaliyal.gapwise.data.EventEntity
 import com.yogeshpaliyal.gapwise.data.Palette
 import com.yogeshpaliyal.gapwise.domain.TimeText
 import com.yogeshpaliyal.gapwise.ui.common.PastDatePickerDialog
+import com.yogeshpaliyal.gapwise.ui.common.FutureDatePickerDialog
+import com.yogeshpaliyal.gapwise.data.VALUE_AMOUNT
+import com.yogeshpaliyal.gapwise.data.VALUE_READING
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.layout.width
 import com.yogeshpaliyal.gapwise.ui.common.PickerTile
 import com.yogeshpaliyal.gapwise.ui.common.TimePickerDialog
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -84,8 +89,26 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
     var nudges by mutableStateOf(true)
     /** A fixed date to count from, instead of something you repeat. */
     var milestone by mutableStateOf(false)
+    /** With [milestone]: the date is ahead, so it counts down. */
+    var countdown by mutableStateOf(false)
     var milestoneAt by mutableStateOf<Long?>(null)
     private var originalMilestoneAt: Long? = null
+
+    /** Repeats only: "every N units", set by hand. Blank means learn it. */
+    var everyOn by mutableStateOf(false)
+    var everyN by mutableStateOf("")
+    var everyUnit by mutableStateOf(IntervalUnit.MONTHS)
+    val targetDays: Int? get() = if (everyOn) everyN.toIntOrNull()?.takeIf { it > 0 }?.let { it * everyUnit.days } else null
+
+    /** Repeats only: a number with each log. Null for none. */
+    var valueMode by mutableStateOf<String?>(null)
+    var valueUnit by mutableStateOf("")
+
+    fun setKind(m: Boolean, c: Boolean) {
+        if (m != milestone || c != countdown) milestoneAt = null
+        milestone = m
+        countdown = c
+    }
     var firstLogAt by mutableStateOf<Long?>(null)
     /** For events with a start and an end: when the last one ended. Null means it's still going. */
     var firstEndAt by mutableStateOf<Long?>(null)
@@ -116,15 +139,25 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
                     name = e.name; emoji = e.emoji; color = e.color; category = e.category
                     multiDay = e.isMultiDay; nudges = e.nudgesEnabled
                     milestone = e.isMilestone
+                    countdown = item.isCountdown()
                     milestoneAt = item.milestoneAt
                     originalMilestoneAt = item.milestoneAt
+                    e.targetDays?.let { d ->
+                        everyOn = true
+                        everyUnit = IntervalUnit.entries.last { d % it.days == 0 }
+                        everyN = (d / everyUnit.days).toString()
+                    }
+                    valueMode = e.valueMode
+                    valueUnit = e.valueUnit.orEmpty()
                 }
             }
         }
     }
 
-    /** A milestone can't be saved without its date. */
-    val canSave: Boolean get() = name.isNotBlank() && (!milestone || milestoneAt != null)
+    /** A milestone or countdown can't be saved without its date, nor a set interval without its number. */
+    val canSave: Boolean get() = name.isNotBlank() &&
+        (!milestone || milestoneAt != null) &&
+        (milestone || !everyOn || targetDays != null)
 
     fun save(onDone: () -> Unit) = viewModelScope.launch {
         val trimmed = name.trim()
@@ -136,6 +169,9 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
                 EventEntity(
                     name = trimmed, emoji = emoji.trim(), color = color, category = category,
                     isMultiDay = multi, nudgesEnabled = nudges, isMilestone = milestone,
+                    targetDays = if (milestone) null else targetDays,
+                    valueMode = if (milestone) null else valueMode,
+                    valueUnit = if (milestone) null else valueUnit.trim().ifEmpty { null },
                 ),
                 firstLogAt = if (milestone) milestoneAt else firstLogAt,
                 firstEndAt = if (multi) firstEndAt else null,
@@ -145,6 +181,9 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
                 base.copy(
                     name = trimmed, emoji = emoji.trim(), color = color, category = category,
                     isMultiDay = multi, nudgesEnabled = nudges,
+                    targetDays = if (base.isMilestone) null else targetDays,
+                    valueMode = if (base.isMilestone) null else valueMode,
+                    valueUnit = if (base.isMilestone) null else valueUnit.trim().ifEmpty { null },
                 ),
             )
             val at = milestoneAt
@@ -153,6 +192,14 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
         onDone()
     }
 }
+
+enum class IntervalUnit(val days: Int, private val labelRes: Int) {
+    DAYS(1, R.string.unit_days), WEEKS(7, R.string.unit_weeks), MONTHS(30, R.string.unit_months);
+
+    val label: String get() = L10n.s(labelRes)
+}
+
+private val countdownEmojis = listOf("✈️", "🎉", "💍", "🎂", "🏖️", "🎓", "👶", "🛂", "🎄", "🏁")
 
 private val milestoneEmojis = listOf("💍", "🎂", "💼", "🏠", "🚭", "🐾", "👶", "🎓", "❤️", "🌱")
 
@@ -205,26 +252,41 @@ fun EditScreen(onDone: () -> Unit, vm: EditViewModel = viewModel()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                     ToggleButton(
                         checked = !vm.milestone,
-                        onCheckedChange = { vm.milestone = false },
+                        onCheckedChange = { vm.setKind(m = false, c = false) },
                         shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
                         modifier = Modifier.weight(1f),
-                    ) { Text(L10n.s(R.string.kind_repeats)) }
+                    ) { Text(L10n.s(R.string.kind_repeats), maxLines = 1) }
                     ToggleButton(
-                        checked = vm.milestone,
-                        onCheckedChange = { vm.milestone = true },
+                        checked = vm.milestone && !vm.countdown,
+                        onCheckedChange = { vm.setKind(m = true, c = false) },
+                        shapes = ButtonGroupDefaults.connectedMiddleButtonShapes(),
+                        modifier = Modifier.weight(1f),
+                    ) { Text(L10n.s(R.string.kind_milestone), maxLines = 1) }
+                    ToggleButton(
+                        checked = vm.milestone && vm.countdown,
+                        onCheckedChange = { vm.setKind(m = true, c = true) },
                         shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
                         modifier = Modifier.weight(1f),
-                    ) { Text(L10n.s(R.string.kind_milestone)) }
+                    ) { Text(L10n.s(R.string.kind_countdown), maxLines = 1) }
                 }
                 Text(
-                    if (vm.milestone) L10n.s(R.string.kind_milestone_hint) else L10n.s(R.string.kind_repeats_hint),
+                    when {
+                        vm.countdown -> L10n.s(R.string.kind_countdown_hint)
+                        vm.milestone -> L10n.s(R.string.kind_milestone_hint)
+                        else -> L10n.s(R.string.kind_repeats_hint)
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                (if (vm.milestone) milestoneEmojis + quickEmojis.filterNot { it in milestoneEmojis } else quickEmojis).forEach { e ->
+                val first = when {
+                    vm.countdown -> countdownEmojis
+                    vm.milestone -> milestoneEmojis
+                    else -> emptyList()
+                }
+                (first + quickEmojis.filterNot { it in first }).take(24).forEach { e ->
                     Box(
                         Modifier.size(40.dp).clip(CircleShape)
                             .background(if (vm.emoji == e) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
@@ -273,7 +335,7 @@ fun EditScreen(onDone: () -> Unit, vm: EditViewModel = viewModel()) {
 
             if (vm.milestone) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Label(L10n.s(R.string.ms_date_label))
+                    Label(if (vm.countdown) L10n.s(R.string.cd_date_label) else L10n.s(R.string.ms_date_label))
                     val at = vm.milestoneAt
                     if (at == null) {
                         OutlinedButton(onClick = { picker = "milestoneDate" }) {
@@ -284,17 +346,19 @@ fun EditScreen(onDone: () -> Unit, vm: EditViewModel = viewModel()) {
                         PickerTile(Icons.Outlined.CalendarMonth, L10n.s(R.string.date), TimeText.date(at), { picker = "milestoneDate" }, Modifier.fillMaxWidth())
                     }
                     Text(
-                        L10n.s(R.string.ms_date_hint),
+                        if (vm.countdown) L10n.s(R.string.cd_date_hint) else L10n.s(R.string.ms_date_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 ToggleRow(
-                    L10n.s(R.string.ms_reminders_toggle),
-                    L10n.s(R.string.ms_reminders_toggle_hint),
+                    if (vm.countdown) L10n.s(R.string.cd_reminders_toggle) else L10n.s(R.string.ms_reminders_toggle),
+                    if (vm.countdown) L10n.s(R.string.cd_reminders_toggle_hint) else L10n.s(R.string.ms_reminders_toggle_hint),
                     vm.nudges,
                 ) { vm.nudges = it }
             } else {
+            IntervalSection(vm)
+            ValueSection(vm)
             ToggleRow(
                 L10n.s(R.string.multi_day),
                 L10n.s(R.string.multi_day_hint),
@@ -361,7 +425,11 @@ fun EditScreen(onDone: () -> Unit, vm: EditViewModel = viewModel()) {
         "startTime" -> TimePickerDialog(vm.firstLogAt ?: now, { picker = null }) { setStart(it) }
         "endDate" -> PastDatePickerDialog(vm.firstEndAt ?: now, { picker = null }) { setEnd(it) }
         "endTime" -> TimePickerDialog(vm.firstEndAt ?: now, { picker = null }) { setEnd(it) }
-        "milestoneDate" -> PastDatePickerDialog(vm.milestoneAt ?: now, { picker = null }) { vm.milestoneAt = it.coerceAtMost(now) }
+        "milestoneDate" -> if (vm.countdown) {
+            FutureDatePickerDialog(vm.milestoneAt ?: (now + 7 * 86_400_000L), { picker = null }) { vm.milestoneAt = it }
+        } else {
+            PastDatePickerDialog(vm.milestoneAt ?: now, { picker = null }) { vm.milestoneAt = it.coerceAtMost(now) }
+        }
     }
 }
 
@@ -384,5 +452,90 @@ private fun ToggleRow(title: String, body: String, checked: Boolean, onChange: (
             Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+/** "Repeats every 3 months": set by hand, or left for GapWise to learn. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun IntervalSection(vm: EditViewModel) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ToggleRow(
+            L10n.s(R.string.every_toggle),
+            L10n.s(if (vm.everyOn) R.string.every_toggle_on else R.string.every_toggle_off),
+            vm.everyOn,
+        ) { vm.everyOn = it }
+        if (vm.everyOn) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(
+                    value = vm.everyN,
+                    onValueChange = { t -> vm.everyN = t.filter { it.isDigit() }.take(4) },
+                    label = { Text(L10n.s(R.string.every_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                    modifier = Modifier.width(110.dp),
+                )
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                    IntervalUnit.entries.forEachIndexed { i, u ->
+                        ToggleButton(
+                            checked = vm.everyUnit == u,
+                            onCheckedChange = { vm.everyUnit = u },
+                            shapes = when (i) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                IntervalUnit.entries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
+                            modifier = Modifier.weight(1f),
+                        ) { Text(u.label, maxLines = 1) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** An amount (₹ per haircut) or a reading (odometer km) noted with each log. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ValueSection(vm: EditViewModel) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Label(L10n.s(R.string.value_label))
+        val modes = listOf(null, VALUE_AMOUNT, VALUE_READING)
+        val labels = listOf(L10n.s(R.string.value_none), L10n.s(R.string.value_amount), L10n.s(R.string.value_reading))
+        Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+            modes.forEachIndexed { i, m ->
+                ToggleButton(
+                    checked = vm.valueMode == m,
+                    onCheckedChange = { vm.valueMode = m },
+                    shapes = when (i) {
+                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                        modes.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                    },
+                    modifier = Modifier.weight(1f),
+                ) { Text(labels[i], maxLines = 1) }
+            }
+        }
+        Text(
+            L10n.s(
+                when (vm.valueMode) {
+                    VALUE_AMOUNT -> R.string.value_amount_hint
+                    VALUE_READING -> R.string.value_reading_hint
+                    else -> R.string.value_none_hint
+                },
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (vm.valueMode != null) {
+            OutlinedTextField(
+                value = vm.valueUnit,
+                onValueChange = { vm.valueUnit = it.take(8) },
+                label = { Text(L10n.s(R.string.value_unit)) },
+                placeholder = { Text(if (vm.valueMode == VALUE_READING) "km" else "₹") },
+                singleLine = true,
+                modifier = Modifier.width(160.dp),
+            )
+        }
     }
 }

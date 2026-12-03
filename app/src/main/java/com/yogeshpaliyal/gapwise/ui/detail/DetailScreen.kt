@@ -1,5 +1,10 @@
 package com.yogeshpaliyal.gapwise.ui.detail
 
+import com.yogeshpaliyal.gapwise.nfc.NfcTags
+import com.yogeshpaliyal.gapwise.nfc.NfcWriteDialog
+import com.yogeshpaliyal.gapwise.tile.LogTileService
+import android.widget.Toast
+import com.yogeshpaliyal.gapwise.ui.common.ValueDialog
 import com.yogeshpaliyal.gapwise.L10n
 import com.yogeshpaliyal.gapwise.R
 
@@ -83,6 +88,7 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
     val ui by vm.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     var menu by remember { mutableStateOf(false) }
+    var writingTag by remember { mutableStateOf(false) }
     var addingPast by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<LogEntity?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -118,6 +124,21 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
                                     text = { Text(if (e?.paused == true) L10n.s(R.string.resume) else L10n.s(R.string.pause_menu)) },
                                     onClick = { vm.togglePaused(); menu = false },
                                 )
+                                DropdownMenuItem(
+                                    text = { Text(L10n.s(R.string.tile_use)) },
+                                    onClick = {
+                                        menu = false
+                                        LogTileService.use(context, vm.eventId) { asked ->
+                                            if (!asked) Toast.makeText(context, L10n.s(R.string.tile_set_manual), Toast.LENGTH_LONG).show()
+                                        }
+                                    },
+                                )
+                                if (NfcTags.available(context)) {
+                                    DropdownMenuItem(
+                                        text = { Text(L10n.s(R.string.nfc_write)) },
+                                        onClick = { menu = false; writingTag = true },
+                                    )
+                                }
                             }
                             DropdownMenuItem(
                                 text = { Text(if (e?.hidden == true) L10n.s(R.string.unhide) else L10n.s(R.string.hide_from_home)) },
@@ -147,6 +168,11 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
             return@Scaffold
         }
         val color = eventColor(item.event.color)
+        val countdown = item.countdown(System.currentTimeMillis())
+        if (countdown != null) {
+            CountdownDetail(item, countdown, color, Modifier.padding(padding))
+            return@Scaffold
+        }
         val milestone = item.milestone(System.currentTimeMillis())
         if (milestone != null) {
             MilestoneDetail(item, milestone, color, Modifier.padding(padding))
@@ -174,6 +200,12 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
                     }
                 }
             }
+            valueStats(item.item)?.let { stats ->
+                item { Spacer(Modifier.height(16.dp)) }
+                item { InfoCard(L10n.s(if (stats.reading) R.string.value_card_reading else R.string.value_card_amount)) { ValueStatsView(stats) } }
+            }
+            item { Spacer(Modifier.height(16.dp)) }
+            item { InfoCard(L10n.s(R.string.card_year)) { YearView(item.item.logs, color) } }
             item { Spacer(Modifier.height(16.dp)) }
             item { InfoCard(L10n.s(R.string.card_calendar)) { LogCalendar(item.item.logs, color) } }
             item {
@@ -198,9 +230,17 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
                 color = color,
                 usualDays = item.rhythm.usualDays,
                 onClick = { editing = it },
+                valueUnit = item.event.valueUnit,
             )
         }
     }
+
+    if (writingTag) {
+        NfcWriteDialog(vm.eventId, onDone = { writingTag = false })
+    }
+
+    val ask by vm.valueAsk.collectAsStateWithLifecycle()
+    ask?.let { a -> ValueDialog(a, onDismiss = { vm.saveValue(null) }, onSave = { vm.saveValue(it) }) }
 
     val confirm by vm.confirm.collectAsStateWithLifecycle()
     confirm?.let { p ->
@@ -216,7 +256,9 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
             initialEnd = if (event.isMultiDay) System.currentTimeMillis() - DAY_MS else null,
             initialNote = null,
             onDismiss = { addingPast = false },
-            onSave = { s, e, n -> vm.addLog(s, e, n); addingPast = false },
+            onSave = { s, e, n, v -> vm.addLog(s, e, n, v); addingPast = false },
+            valueMode = event.valueMode,
+            valueUnit = event.valueUnit,
         )
     }
     editing?.let { log ->
@@ -227,7 +269,10 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
             initialEnd = log.endAt,
             initialNote = log.note,
             onDismiss = { editing = null },
-            onSave = { s, e, n -> vm.updateLog(log.copy(startAt = s, endAt = e, note = n)); editing = null },
+            onSave = { s, e, n, v -> vm.updateLog(log.copy(startAt = s, endAt = e, note = n, value = v)); editing = null },
+            valueMode = event?.valueMode,
+            valueUnit = event?.valueUnit,
+            initialValue = log.value,
             onDelete = { vm.deleteLog(log.id); editing = null },
         )
     }
@@ -320,6 +365,14 @@ private fun RhythmCard(ui: EventUi) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            if (r.fixed) {
+                // Set by hand: say so, and what the logs suggest once there are enough.
+                Text(
+                    r.learnedDays?.let { L10n.s(R.string.every_set_learned, TimeText.usualText(it)) } ?: L10n.s(R.string.every_set),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.height(8.dp))
             RhythmBar(ui, ui.status(now), now, eventColor(ui.event.color))
         }
@@ -358,7 +411,11 @@ private fun InfoCard(title: String, content: @Composable () -> Unit) {
 private fun shareIntent(ui: EventUi): Intent {
     val r = ui.rhythm
     val m = ui.milestone(System.currentTimeMillis())
-    val text = if (m != null) {
+    val c = ui.countdown(System.currentTimeMillis())
+    val text = if (c != null) {
+        "${ui.event.emoji} ${ui.event.name}: " + L10n.s(R.string.cd_share, TimeText.countdownBreakdown(c), TimeText.date(c.target)) +
+            "\n" + L10n.s(R.string.share_footer)
+    } else if (m != null) {
         "${ui.event.emoji} ${ui.event.name}: ${TimeText.milestoneBreakdown(m)}\n" + L10n.s(R.string.share_footer)
     } else buildString {
         append("${ui.event.emoji} ${ui.event.name}: ${TimeText.elapsedInline(r.lastAt)}")

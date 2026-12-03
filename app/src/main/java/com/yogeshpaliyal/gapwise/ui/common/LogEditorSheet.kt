@@ -89,12 +89,17 @@ fun LogEditorSheet(
     initialEnd: Long?,
     initialNote: String?,
     onDismiss: () -> Unit,
-    onSave: (start: Long, end: Long?, note: String?) -> Unit,
+    onSave: (start: Long, end: Long?, note: String?, value: Double?) -> Unit,
+    /** For events that track a number: the mode, unit and current value. */
+    valueMode: String? = null,
+    valueUnit: String? = null,
+    initialValue: Double? = null,
     onDelete: (() -> Unit)? = null,
 ) {
     var start by remember { mutableLongStateOf(initialStart) }
     var end by remember { mutableStateOf(initialEnd) }
     var note by remember { mutableStateOf(initialNote.orEmpty()) }
+    var valueText by remember { mutableStateOf(valueText(initialValue)) }
     var picker by remember { mutableStateOf<String?>(null) }
     var confirmingDelete by remember { mutableStateOf(false) }
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -179,6 +184,10 @@ fun LogEditorSheet(
                 }
             }
 
+            if (valueMode != null) {
+                ValueField(valueMode, valueUnit, valueText, null, { valueText = it }, modifier = Modifier.fillMaxWidth())
+            }
+
             TextField(
                 value = note,
                 onValueChange = { note = it },
@@ -222,7 +231,7 @@ fun LogEditorSheet(
                         }
                         Spacer(Modifier.weight(1f))
                         Button(
-                            onClick = { onSave(start, end?.coerceAtLeast(start), note.trim().ifBlank { null }) },
+                            onClick = { onSave(start, end?.coerceAtLeast(start), note.trim().ifBlank { null }, parseNumber(valueText)) },
                             shapes = ButtonDefaults.shapes(),
                             modifier = Modifier.heightIn(min = 56.dp),
                             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 32.dp),

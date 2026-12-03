@@ -488,4 +488,79 @@
     <string name="lock_after_now">Langsung</string>
     <string name="lock_after_1m">1 menit</string>
     <string name="lock_after_5m">5 menit</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">Semua</string>
+    <string name="kind_countdowns">Hitung mundur</string>
+    <string name="kind_countdown">Hitung mundur</string>
+    <string name="kind_countdown_hint">Hari yang kamu nantikan, seperti liburan atau pernikahan.</string>
+    <string name="status_countdown">Hitung mundur</string>
+    <string name="quick_pinned">Disematkan</string>
+    <string name="quick_recent">Terbaru</string>
+    <string name="cd_tomorrow">Besok</string>
+    <string name="cd_on">Pada %1$s</string>
+    <string name="cd_today">Hari ini 🎉</string>
+    <string name="cd_share">%1$s lagi, pada %2$s</string>
+    <string name="cd_card_left">Sisa waktu</string>
+    <string name="cd_reminders_on">Kamu akan dapat notifikasi sehari sebelumnya.</string>
+    <string name="cd_date_label">Kapan?</string>
+    <string name="cd_date_hint">Hari yang kamu hitung. Pada harinya, ini jadi tonggak.</string>
+    <string name="cd_reminders_toggle">Pengingat</string>
+    <string name="cd_reminders_toggle_hint">Notifikasi sehari sebelumnya dan pada harinya</string>
+    <string name="unit_days">Hari</string>
+    <string name="unit_weeks">Minggu</string>
+    <string name="unit_months">Bulan</string>
+    <string name="every_toggle">Atur seberapa sering</string>
+    <string name="every_toggle_on">Jatuh tempo dan pengingat mengikuti interval yang kamu atur.</string>
+    <string name="every_toggle_off">Mati: GapWise mempelajarinya dari catatanmu.</string>
+    <string name="every_label">Setiap</string>
+    <string name="every_set">Interval ini kamu yang atur.</string>
+    <string name="every_set_learned">Kamu yang atur. Menurut catatanmu: %1$s</string>
+    <string name="value_label">Catat angka setiap kali</string>
+    <string name="value_none">Tidak</string>
+    <string name="value_amount">Jumlah</string>
+    <string name="value_reading">Angka meter</string>
+    <string name="value_none_hint">Kalau mau, tambahkan biaya atau angka meter di setiap catatan.</string>
+    <string name="value_amount_hint">Biaya atau jumlah setiap kali, seperti ongkos potong rambut. Dijumlah per tahun.</string>
+    <string name="value_reading_hint">Angka meter setiap kali, seperti odometer. Menunjukkan selisih antar catatan.</string>
+    <string name="value_unit">Satuan</string>
+    <string name="value_last">Terakhir: %1$s</string>
+    <string name="value_ask_amount">Berapa untuk %1$s?</string>
+    <string name="value_ask_reading">Angka meter untuk %1$s?</string>
+    <string name="value_ask_hint">Opsional. Bisa ditambah atau diubah nanti di riwayat.</string>
+    <string name="value_card_amount">Jumlah</string>
+    <string name="value_card_reading">Angka meter</string>
+    <string name="value_stat_last_reading">Terakhir</string>
+    <string name="value_stat_per_gap">Antar catatan</string>
+    <string name="value_stat_per_month">Per bulan</string>
+    <string name="value_stat_last_year">12 bulan terakhir</string>
+    <string name="value_stat_average">Rata-rata tiap kali</string>
+    <string name="value_stat_total">Sepanjang waktu</string>
+    <string name="card_year">Setahun terakhir</string>
+    <string name="tile_name">Catat dengan GapWise</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">Pilih item di aplikasi</string>
+    <string name="tile_use">Ubin Setelan Cepat</string>
+    <string name="tile_set_manual">Selesai. Sekarang tambahkan ubin GapWise dari layar edit Setelan Cepat.</string>
+    <string name="nfc_write">Tulis ke tag NFC</string>
+    <string name="nfc_hold">Tempelkan tag NFC ke bagian belakang ponsel.</string>
+    <string name="nfc_off">NFC mati. Nyalakan untuk menulis tag.</string>
+    <string name="nfc_open_settings">Buka setelan</string>
+    <string name="nfc_written">Selesai. Tempelkan ponsel ke tag ini untuk mencatat.</string>
+    <string name="nfc_read_only">Tag ini terkunci.</string>
+    <string name="nfc_too_small">Tag ini terlalu kecil. Coba yang lain.</string>
+    <string name="nfc_failed">Gagal menulis. Tahan diam dan coba lagi.</string>
+    <string name="nfc_try_again">Coba lagi</string>
+    <plurals name="cd_days_unit">
+        <item quantity="other">hari lagi</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="other">tahun lagi</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="other">Dari %d catatan</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="other">%d hari tercatat dalam setahun terakhir</item>
+    </plurals>
 </resources>

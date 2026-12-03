@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Writing and reading NFC stickers that log an item. Optional hardware. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -36,7 +39,27 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <!-- NFC stickers written from an item's details: gapwise://log/<id> -->
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="gapwise" android:host="log" />
+            </intent-filter>
+        </activity>
+
+        <!-- Quick Settings tile that logs one chosen item. -->
+        <service
+            android:name=".tile.LogTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_gapwise"
+            android:label="@string/tile_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="false" />
+        </service>
 
         <!-- Asks "Log it again?" for widget and shortcut taps within a minute of the last one. -->
         <activity

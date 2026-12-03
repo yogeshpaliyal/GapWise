@@ -79,8 +79,14 @@ object Nudges {
         val at = java.time.Instant.ofEpochMilli(now).atZone(zone)
         if (at.hour < 9) return null
         if (e.lastNudgedAt > 0 && TimeText.localDate(e.lastNudgedAt) == at.toLocalDate()) return null
+        if (item.isCountdown(now)) {
+            val c = TimeText.countdown(since, now)
+            return if (c.daysLeft == 1L) "${TimeText.countdownLine(c)}" else null
+        }
         val m = TimeText.milestone(since, now)
-        return if (m.anniversaryToday || m.roundToday) TimeText.milestoneLine(m) else null
+        // The big day of a countdown; not something added today as a milestone.
+        val bigDay = m.totalDays == 0L && TimeText.localDate(e.createdAt) != at.toLocalDate()
+        return if (bigDay || m.anniversaryToday || m.roundToday) TimeText.milestoneLine(m) else null
     }
 
     fun showCelebration(context: Context, item: EventWithLogs, text: String) {

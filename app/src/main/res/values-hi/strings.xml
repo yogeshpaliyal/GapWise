@@ -520,4 +520,83 @@
     <string name="lock_after_now">तुरंत</string>
     <string name="lock_after_1m">1 मिनट</string>
     <string name="lock_after_5m">5 मिनट</string>
+
+    <!-- 0.5: countdowns, tabs, intervals, numbers, tile, NFC, year view -->
+    <string name="kind_all">सभी</string>
+    <string name="kind_countdowns">काउंटडाउन</string>
+    <string name="kind_countdown">काउंटडाउन</string>
+    <string name="kind_countdown_hint">कोई दिन जिसका इंतज़ार है, जैसे यात्रा या शादी।</string>
+    <string name="status_countdown">काउंटडाउन</string>
+    <string name="quick_pinned">पिन किए गए</string>
+    <string name="quick_recent">हाल के</string>
+    <string name="cd_tomorrow">कल</string>
+    <string name="cd_on">%1$s को</string>
+    <string name="cd_today">आज 🎉</string>
+    <string name="cd_share">%1$s बाकी, %2$s को</string>
+    <string name="cd_card_left">बचा समय</string>
+    <string name="cd_reminders_on">एक दिन पहले सूचना मिलेगी।</string>
+    <string name="cd_date_label">यह कब है?</string>
+    <string name="cd_date_hint">जिस दिन की गिनती है। उस दिन यह माइलस्टोन बन जाएगा।</string>
+    <string name="cd_reminders_toggle">रिमाइंडर</string>
+    <string name="cd_reminders_toggle_hint">एक दिन पहले और उसी दिन सूचना</string>
+    <string name="unit_days">दिन</string>
+    <string name="unit_weeks">हफ़्ते</string>
+    <string name="unit_months">महीने</string>
+    <string name="every_toggle">कितनी बार, खुद तय करें</string>
+    <string name="every_toggle_on">तय अंतराल के हिसाब से ड्यू और रिमाइंडर।</string>
+    <string name="every_toggle_off">बंद: GapWise आपके लॉग से सीखता है।</string>
+    <string name="every_label">हर</string>
+    <string name="every_set">यह अंतराल आपने तय किया है।</string>
+    <string name="every_set_learned">यह अंतराल आपने तय किया। आपके लॉग के अनुसार: %1$s</string>
+    <string name="value_label">हर बार एक संख्या लिखें</string>
+    <string name="value_none">कुछ नहीं</string>
+    <string name="value_amount">राशि</string>
+    <string name="value_reading">रीडिंग</string>
+    <string name="value_none_hint">चाहें तो हर लॉग के साथ खर्च या मीटर रीडिंग जोड़ें।</string>
+    <string name="value_amount_hint">हर बार खर्च या मात्रा, जैसे बाल कटवाने के ₹। साल भर का जोड़ दिखेगा।</string>
+    <string name="value_reading_hint">हर बार मीटर रीडिंग, जैसे ओडोमीटर। दिखाता है कि लॉग के बीच कितना बढ़ा।</string>
+    <string name="value_unit">इकाई</string>
+    <string name="value_last">पिछली: %1$s</string>
+    <string name="value_ask_amount">%1$s में कितना?</string>
+    <string name="value_ask_reading">%1$s की रीडिंग?</string>
+    <string name="value_ask_hint">वैकल्पिक। बाद में हिस्ट्री में जोड़ या बदल सकते हैं।</string>
+    <string name="value_card_amount">राशि</string>
+    <string name="value_card_reading">रीडिंग</string>
+    <string name="value_stat_last_reading">पिछली रीडिंग</string>
+    <string name="value_stat_per_gap">लॉग के बीच</string>
+    <string name="value_stat_per_month">प्रति माह</string>
+    <string name="value_stat_last_year">पिछले 12 महीने</string>
+    <string name="value_stat_average">हर बार औसत</string>
+    <string name="value_stat_total">कुल</string>
+    <string name="card_year">पिछला साल</string>
+    <string name="tile_name">GapWise से लॉग करें</string>
+    <string name="tile_label_empty">GapWise</string>
+    <string name="tile_subtitle_empty">ऐप में कोई आइटम चुनें</string>
+    <string name="tile_use">क्विक सेटिंग्स टाइल</string>
+    <string name="tile_set_manual">हो गया। अब क्विक सेटिंग्स एडिट में GapWise टाइल जोड़ें।</string>
+    <string name="nfc_write">NFC टैग पर लिखें</string>
+    <string name="nfc_hold">फ़ोन के पीछे NFC टैग लगाएँ।</string>
+    <string name="nfc_off">NFC बंद है। टैग लिखने के लिए चालू करें।</string>
+    <string name="nfc_open_settings">सेटिंग्स खोलें</string>
+    <string name="nfc_written">हो गया। लॉग करने के लिए फ़ोन को इस टैग से छुआएँ।</string>
+    <string name="nfc_read_only">यह टैग लॉक है, इस पर लिखा नहीं जा सकता।</string>
+    <string name="nfc_too_small">यह टैग बहुत छोटा है। दूसरा आज़माएँ।</string>
+    <string name="nfc_failed">टैग नहीं लिखा जा सका। स्थिर रखकर फिर कोशिश करें।</string>
+    <string name="nfc_try_again">फिर से कोशिश करें</string>
+    <plurals name="cd_days_unit">
+        <item quantity="one">दिन बाकी</item>
+        <item quantity="other">दिन बाकी</item>
+    </plurals>
+    <plurals name="cd_years_unit">
+        <item quantity="one">साल बाकी</item>
+        <item quantity="other">साल बाकी</item>
+    </plurals>
+    <plurals name="value_stat_count">
+        <item quantity="one">%d लॉग से</item>
+        <item quantity="other">%d लॉग से</item>
+    </plurals>
+    <plurals name="year_days_logged">
+        <item quantity="one">पिछले साल %d दिन लॉग</item>
+        <item quantity="other">पिछले साल %d दिन लॉग</item>
+    </plurals>
 </resources>
