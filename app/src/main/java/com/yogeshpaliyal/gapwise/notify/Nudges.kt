@@ -80,8 +80,10 @@ object Nudges {
         if (at.hour < 9) return null
         if (e.lastNudgedAt > 0 && TimeText.localDate(e.lastNudgedAt) == at.toLocalDate()) return null
         if (item.isCountdown(now)) {
+            // The day before, and the morning of one with a time ("Today at 7:00 pm").
             val c = TimeText.countdown(since, now)
-            return if (c.daysLeft == 1L) "${TimeText.countdownLine(c)}" else null
+            val today = at.toLocalDate()
+            return if (c.target == today.plusDays(1) || c.target == today) TimeText.countdownLine(c, now) else null
         }
         val m = TimeText.milestone(since, now)
         // The big day of a countdown; not something added today as a milestone.

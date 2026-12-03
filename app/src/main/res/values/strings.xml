@@ -606,4 +606,25 @@
         <item quantity="one">%d day with a log in the past year</item>
         <item quantity="other">%d days with a log in the past year</item>
     </plurals>
+    <string name="cd_today_at">Today at %1$s</string>
+    <string name="cd_tomorrow_at">Tomorrow at %1$s</string>
+    <string name="cd_any_time">Any time</string>
+    <string name="cd_remove_time">Remove time</string>
+    <string name="cd_pick_later">That\'s already here. Pick a later time or another day.</string>
+    <plurals name="cd_hours_unit">
+        <item quantity="one">hour to go</item>
+        <item quantity="other">hours to go</item>
+    </plurals>
+    <plurals name="cd_minutes_unit">
+        <item quantity="one">minute to go</item>
+        <item quantity="other">minutes to go</item>
+    </plurals>
+    <plurals name="ms_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="ms_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
 </resources>

@@ -88,8 +88,11 @@ fun compactElapsed(from: Long?, now: Long): String {
 }
 
 /** Compact countdown: 23d, or 3y when it's far off. */
-fun countdownCount(c: CountdownInfo): String =
-    if (c.daysLeft < 1000) L10n.s(R.string.days_short, c.daysLeft.toInt()) else L10n.s(R.string.years_short, c.years.toString())
+fun countdownCount(c: CountdownInfo): String = when {
+    c.hasTime && c.daysLeft == 0L -> L10n.s(R.string.time_hours_short, c.hours.coerceAtLeast(1).toLong())
+    c.daysLeft < 1000 -> L10n.s(R.string.days_short, c.daysLeft.toInt())
+    else -> L10n.s(R.string.years_short, c.years.toString())
+}
 
 /** Compact milestone count: 4y, 7mo, 23d. */
 fun milestoneCount(m: MilestoneInfo): String = when {

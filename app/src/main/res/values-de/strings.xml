@@ -599,4 +599,25 @@
         <item quantity="one">%d Tag mit Eintrag im letzten Jahr</item>
         <item quantity="other">%d Tage mit Eintrag im letzten Jahr</item>
     </plurals>
+    <string name="cd_today_at">Heute um %1$s</string>
+    <string name="cd_tomorrow_at">Morgen um %1$s</string>
+    <string name="cd_any_time">Ganztägig</string>
+    <string name="cd_remove_time">Uhrzeit entfernen</string>
+    <string name="cd_pick_later">Das ist schon da. Wähle eine spätere Uhrzeit oder einen anderen Tag.</string>
+    <plurals name="cd_hours_unit">
+        <item quantity="one">Stunde noch</item>
+        <item quantity="other">Stunden noch</item>
+    </plurals>
+    <plurals name="cd_minutes_unit">
+        <item quantity="one">Minute noch</item>
+        <item quantity="other">Minuten noch</item>
+    </plurals>
+    <plurals name="ms_hours">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+    <plurals name="ms_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
 </resources>

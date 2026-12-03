@@ -1,5 +1,6 @@
 package com.yogeshpaliyal.gapwise.ui.detail
 
+import androidx.compose.runtime.produceState
 import com.yogeshpaliyal.gapwise.nfc.NfcTags
 import com.yogeshpaliyal.gapwise.nfc.NfcWriteDialog
 import com.yogeshpaliyal.gapwise.tile.LogTileService
@@ -168,12 +169,19 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
             return@Scaffold
         }
         val color = eventColor(item.event.color)
-        val countdown = item.countdown(System.currentTimeMillis())
+        // Ticks so a countdown's hours and minutes stay current while it's open.
+        val tick by produceState(System.currentTimeMillis()) {
+            while (true) {
+                kotlinx.coroutines.delay(15_000)
+                value = System.currentTimeMillis()
+            }
+        }
+        val countdown = item.countdown(tick)
         if (countdown != null) {
             CountdownDetail(item, countdown, color, Modifier.padding(padding))
             return@Scaffold
         }
-        val milestone = item.milestone(System.currentTimeMillis())
+        val milestone = item.milestone(tick)
         if (milestone != null) {
             MilestoneDetail(item, milestone, color, Modifier.padding(padding))
             return@Scaffold

@@ -157,6 +157,8 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
     /** A milestone or countdown can't be saved without its date, nor a set interval without its number. */
     val canSave: Boolean get() = name.isNotBlank() &&
         (!milestone || milestoneAt != null) &&
+        // A countdown has to be ahead: today only works with a time later today.
+        (!milestone || !countdown || !isNew || (milestoneAt ?: 0L) > System.currentTimeMillis()) &&
         (milestone || !everyOn || targetDays != null)
 
     fun save(onDone: () -> Unit) = viewModelScope.launch {
@@ -342,6 +344,23 @@ fun EditScreen(onDone: () -> Unit, vm: EditViewModel = viewModel()) {
                             Icon(Icons.Outlined.CalendarMonth, null, Modifier.padding(end = 8.dp))
                             Text(L10n.s(R.string.pick_date))
                         }
+                    } else if (vm.countdown) {
+                        // Optional time: without one it's the whole day.
+                        val dateOnly = TimeText.isDateOnly(at)
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            PickerTile(Icons.Outlined.CalendarMonth, L10n.s(R.string.date), TimeText.date(at), { picker = "milestoneDate" }, Modifier.weight(1f))
+                            PickerTile(
+                                Icons.Outlined.Schedule, L10n.s(R.string.time),
+                                if (dateOnly) L10n.s(R.string.cd_any_time) else TimeText.time(at),
+                                { picker = "countdownTime" }, Modifier.weight(1f),
+                            )
+                        }
+                        if (!dateOnly) {
+                            TextButton(onClick = { vm.milestoneAt = TimeText.startOfDay(at) }) { Text(L10n.s(R.string.cd_remove_time)) }
+                        }
+                        if (vm.isNew && at <= System.currentTimeMillis()) {
+                            Text(L10n.s(R.string.cd_pick_later), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                        }
                     } else {
                         PickerTile(Icons.Outlined.CalendarMonth, L10n.s(R.string.date), TimeText.date(at), { picker = "milestoneDate" }, Modifier.fillMaxWidth())
                     }
@@ -424,9 +443,15 @@ fun EditScreen(onDone: () -> Unit, vm: EditViewModel = viewModel()) {
         "startDate" -> PastDatePickerDialog(vm.firstLogAt ?: now, { picker = null }) { setStart(it) }
         "startTime" -> TimePickerDialog(vm.firstLogAt ?: now, { picker = null }) { setStart(it) }
         "endDate" -> PastDatePickerDialog(vm.firstEndAt ?: now, { picker = null }) { setEnd(it) }
+        "countdownTime" -> vm.milestoneAt?.let { at ->
+            // From "any time", start at 9 in the morning.
+            val initial = if (TimeText.isDateOnly(at)) at + 9 * 3_600_000L else at
+            TimePickerDialog(initial, { picker = null }) { vm.milestoneAt = it }
+        }
         "endTime" -> TimePickerDialog(vm.firstEndAt ?: now, { picker = null }) { setEnd(it) }
         "milestoneDate" -> if (vm.countdown) {
-            FutureDatePickerDialog(vm.milestoneAt ?: (now + 7 * 86_400_000L), { picker = null }) { vm.milestoneAt = it }
+            // No time yet: midnight, which means "the whole day".
+            FutureDatePickerDialog(vm.milestoneAt ?: TimeText.startOfDay(now + 7 * 86_400_000L), { picker = null }) { vm.milestoneAt = it }
         } else {
             PastDatePickerDialog(vm.milestoneAt ?: now, { picker = null }) { vm.milestoneAt = it.coerceAtMost(now) }
         }

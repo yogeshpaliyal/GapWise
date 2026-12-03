@@ -81,13 +81,11 @@ data class EventWithLogs(
     /** Milestones and countdowns: the date it counts from, or to. */
     val milestoneAt: Long? get() = if (event.isMilestone) logs.minOfOrNull { it.startAt } else null
 
-    /** A dated item whose date is still ahead (by calendar day: on the day itself it's here). */
-    fun isCountdown(now: Long = System.currentTimeMillis()): Boolean {
-        val at = milestoneAt ?: return false
-        val zone = java.time.ZoneId.systemDefault()
-        fun day(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()
-        return day(at).isAfter(day(now))
-    }
+    /**
+     * A dated item still ahead. Date-only countdowns are stored at midnight, so they arrive at the
+     * start of their day; ones with a time arrive at that minute.
+     */
+    fun isCountdown(now: Long = System.currentTimeMillis()): Boolean = (milestoneAt ?: return false) > now
     val ongoing: LogEntity? get() = if (event.isMultiDay) lastLog?.takeIf { it.endAt == null } else null
 
     /** The last time a tap changed this event: a log, or the end of a multi-day period. */

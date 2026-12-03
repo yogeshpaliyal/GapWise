@@ -50,9 +50,9 @@ private object PastOrToday : SelectableDates {
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-private object AfterToday : SelectableDates {
+private object TodayOrLater : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean =
-        fromUtcMidnight(utcTimeMillis).isAfter(LocalDate.now())
+        !fromUtcMidnight(utcTimeMillis).isBefore(LocalDate.now())
     override fun isSelectableYear(year: Int): Boolean = year >= LocalDate.now().year
 }
 
@@ -61,10 +61,10 @@ private object AfterToday : SelectableDates {
 fun PastDatePickerDialog(initial: Long, onDismiss: () -> Unit, onPicked: (Long) -> Unit) =
     DatePickerFor(initial, PastOrToday, onDismiss, onPicked)
 
-/** Picks a date after today, for countdowns. */
+/** Picks today or a later date, for countdowns, keeping the time-of-day of [initial]. */
 @Composable
 fun FutureDatePickerDialog(initial: Long, onDismiss: () -> Unit, onPicked: (Long) -> Unit) =
-    DatePickerFor(initial, AfterToday, onDismiss, onPicked)
+    DatePickerFor(initial, TodayOrLater, onDismiss, onPicked)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

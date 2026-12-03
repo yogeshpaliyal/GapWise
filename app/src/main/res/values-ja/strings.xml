@@ -563,4 +563,21 @@
     <plurals name="year_days_logged">
         <item quantity="other">過去1年で記録した日：%d日</item>
     </plurals>
+    <string name="cd_today_at">今日 %1$s</string>
+    <string name="cd_tomorrow_at">明日 %1$s</string>
+    <string name="cd_any_time">時刻なし</string>
+    <string name="cd_remove_time">時刻を削除</string>
+    <string name="cd_pick_later">その時刻は過ぎています。もっと後の時刻か別の日を選んでください。</string>
+    <plurals name="cd_hours_unit">
+        <item quantity="other">時間</item>
+    </plurals>
+    <plurals name="cd_minutes_unit">
+        <item quantity="other">分</item>
+    </plurals>
+    <plurals name="ms_hours">
+        <item quantity="other">%d時間</item>
+    </plurals>
+    <plurals name="ms_minutes">
+        <item quantity="other">%d分</item>
+    </plurals>
 </resources>

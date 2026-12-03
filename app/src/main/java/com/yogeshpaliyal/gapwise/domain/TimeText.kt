@@ -93,25 +93,57 @@ object TimeText {
         else -> L10n.p(R.plurals.ms_in_days, d.toInt(), count(d))
     }
 
-    fun countdown(targetMs: Long, now: Long = System.currentTimeMillis()): CountdownInfo =
-        Milestones.countdown(localDate(targetMs), localDate(now))
+    /** Midnight means "just the date": no time was picked. */
+    fun isDateOnly(ms: Long): Boolean = Instant.ofEpochMilli(ms).atZone(zone).toLocalTime() == java.time.LocalTime.MIDNIGHT
 
-    /** Big number + unit for a countdown: days, or years when it's far off. */
-    fun countdownLeft(c: CountdownInfo): Pair<String, String> =
-        if (c.daysLeft < 1000) count(c.daysLeft) to L10n.p(R.plurals.cd_days_unit, c.daysLeft.toInt())
-        else "${c.years}" to L10n.p(R.plurals.cd_years_unit, c.years)
+    fun startOfDay(ms: Long): Long = localDate(ms).atStartOfDay(zone).toInstant().toEpochMilli()
 
-    /** "6 months, 2 days" left. */
-    fun countdownBreakdown(c: CountdownInfo): String = L10n.s(
-        R.string.ms_breakdown,
-        L10n.p(R.plurals.ms_years, c.years),
-        L10n.p(R.plurals.ms_months, c.months),
-        L10n.p(R.plurals.ms_days, c.days),
-    )
+    fun countdown(targetMs: Long, now: Long = System.currentTimeMillis()): CountdownInfo {
+        val byDate = Milestones.countdown(localDate(targetMs), localDate(now))
+        if (isDateOnly(targetMs)) return byDate
+        val left = (targetMs - now).coerceAtLeast(0)
+        return byDate.copy(
+            hasTime = true,
+            daysLeft = left / DAY_MS,
+            hours = ((left % DAY_MS) / HOUR_MS).toInt(),
+            minutes = ((left % HOUR_MS) / 60_000L).toInt(),
+            targetAt = targetMs,
+        )
+    }
 
-    /** The line under a countdown: tomorrow, or the date. */
-    fun countdownLine(c: CountdownInfo): String =
-        if (c.daysLeft == 1L) L10n.s(R.string.cd_tomorrow) else L10n.s(R.string.cd_on, date(c.target))
+    /** Big number + unit for a countdown: hours or minutes on the last day, else days, or years when far off. */
+    fun countdownLeft(c: CountdownInfo): Pair<String, String> = when {
+        c.hasTime && c.daysLeft == 0L && c.hours > 0 -> "${c.hours}" to L10n.p(R.plurals.cd_hours_unit, c.hours)
+        c.hasTime && c.daysLeft == 0L -> "${c.minutes.coerceAtLeast(1)}" to L10n.p(R.plurals.cd_minutes_unit, c.minutes.coerceAtLeast(1))
+        c.daysLeft < 1000 -> count(c.daysLeft) to L10n.p(R.plurals.cd_days_unit, c.daysLeft.toInt())
+        else -> "${c.years}" to L10n.p(R.plurals.cd_years_unit, c.years)
+    }
+
+    /** "6 months, 2 days" left; within a month of a set time, "2 days, 5 hours, 12 minutes". */
+    fun countdownBreakdown(c: CountdownInfo): String =
+        if (c.hasTime && c.daysLeft < 30) L10n.s(
+            R.string.ms_breakdown,
+            L10n.p(R.plurals.ms_days, c.daysLeft.toInt()),
+            L10n.p(R.plurals.ms_hours, c.hours),
+            L10n.p(R.plurals.ms_minutes, c.minutes),
+        ) else L10n.s(
+            R.string.ms_breakdown,
+            L10n.p(R.plurals.ms_years, c.years),
+            L10n.p(R.plurals.ms_months, c.months),
+            L10n.p(R.plurals.ms_days, c.days),
+        )
+
+    /** The line under a countdown: "Today at 7:00 pm", "Tomorrow", or the date (and time). */
+    fun countdownLine(c: CountdownInfo, now: Long = System.currentTimeMillis()): String {
+        val today = localDate(now)
+        if (!c.hasTime) return if (c.target == today.plusDays(1)) L10n.s(R.string.cd_tomorrow) else L10n.s(R.string.cd_on, date(c.target))
+        val at = time(c.targetAt)
+        return when (c.target) {
+            today -> L10n.s(R.string.cd_today_at, at)
+            today.plusDays(1) -> L10n.s(R.string.cd_tomorrow_at, at)
+            else -> L10n.s(R.string.cd_on, L10n.s(R.string.date_time, date(c.target), at))
+        }
+    }
 
     /** The line under a milestone: a celebration today, else the next anniversary. */
     fun milestoneLine(m: MilestoneInfo): String = when {

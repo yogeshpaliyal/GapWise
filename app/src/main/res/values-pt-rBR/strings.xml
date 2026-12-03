@@ -635,4 +635,29 @@
         <item quantity="many">%d dias com registro no último ano</item>
         <item quantity="other">%d dias com registro no último ano</item>
     </plurals>
+    <string name="cd_today_at">Hoje às %1$s</string>
+    <string name="cd_tomorrow_at">Amanhã às %1$s</string>
+    <string name="cd_any_time">Qualquer hora</string>
+    <string name="cd_remove_time">Remover horário</string>
+    <string name="cd_pick_later">Isso já chegou. Escolha um horário mais tarde ou outro dia.</string>
+    <plurals name="cd_hours_unit">
+        <item quantity="one">hora</item>
+        <item quantity="many">horas</item>
+        <item quantity="other">horas</item>
+    </plurals>
+    <plurals name="cd_minutes_unit">
+        <item quantity="one">minuto</item>
+        <item quantity="many">minutos</item>
+        <item quantity="other">minutos</item>
+    </plurals>
+    <plurals name="ms_hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="many">%d horas</item>
+        <item quantity="other">%d horas</item>
+    </plurals>
+    <plurals name="ms_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
 </resources>

@@ -58,6 +58,23 @@ class FeaturesTest {
     }
 
     @Test
+    fun countdownsWithATime() {
+        val at = now + 5 * 3_600_000L + 30 * 60_000L
+        val c = com.yogeshpaliyal.gapwise.domain.TimeText.countdown(at, now)
+        assertTrue(c.hasTime)
+        assertEquals(0L, c.daysLeft)
+        assertEquals(5, c.hours)
+        assertEquals(30, c.minutes)
+        assertEquals("5" to "hours to go", com.yogeshpaliyal.gapwise.domain.TimeText.countdownLeft(c))
+
+        // Midnight is "just the date".
+        val tomorrow = com.yogeshpaliyal.gapwise.domain.TimeText.startOfDay(now + DAY_MS)
+        val d = com.yogeshpaliyal.gapwise.domain.TimeText.countdown(tomorrow, now)
+        assertFalse(d.hasTime)
+        assertEquals("Tomorrow", com.yogeshpaliyal.gapwise.domain.TimeText.countdownLine(d, now))
+    }
+
+    @Test
     fun numbersParse() {
         assertEquals(1200.0, parseNumber("1,200")!!, 0.0)
         assertEquals(120000.0, parseNumber("1,20,000")!!, 0.0)

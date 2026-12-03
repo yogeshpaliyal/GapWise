@@ -30,10 +30,18 @@ data class MilestoneInfo(
 /** How long until a countdown's date. */
 data class CountdownInfo(
     val target: LocalDate,
+    /** Whole days left (calendar days for a date-only countdown). */
     val daysLeft: Long,
     val years: Int,
     val months: Int,
     val days: Int,
+    /** Counting down to a time of day, not just a date. */
+    val hasTime: Boolean = false,
+    /** With a time: hours and minutes past the whole days left. */
+    val hours: Int = 0,
+    val minutes: Int = 0,
+    /** With a time: the exact moment. */
+    val targetAt: Long = 0,
 )
 
 object Milestones {
