@@ -1,0 +1,8 @@
+• Search bar on home, and app lock
+• Tests: stub screen-lock availability; search test waits for the first tile
+• Countdowns, home tabs, set intervals, numbers on logs, Quick Settings tile, NFC tags, year view
+• Widget: name clash
+• Home: search behind an icon in the top bar; kind switch as icon pills with counts
+• Kind pills: default toggle colors
+• Countdowns can count down to a time
+• Add Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjab
