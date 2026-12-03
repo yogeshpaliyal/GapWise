@@ -1,8 +1,27 @@
 package com.yogeshpaliyal.gapwise.ui.home
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Celebration
+import androidx.compose.material.icons.outlined.HourglassTop
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.yogeshpaliyal.gapwise.ui.common.ValueDialog
-import androidx.compose.material3.SecondaryScrollableTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.draw.clip
@@ -25,11 +44,9 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -75,7 +92,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -99,6 +115,7 @@ fun HomeScreen(
     vm: HomeViewModel = viewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     var options by remember { mutableStateOf(false) }
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -139,6 +156,11 @@ fun HomeScreen(
             LargeFlexibleTopAppBar(
                 title = { Text(L10n.s(R.string.brand)) },
                 subtitle = { Text(summary(statuses, state.totalCount)) },
+                actions = {
+                    if (state.totalCount > 0 && !searchOpen) {
+                        IconButton(onClick = { searchOpen = true }) { Icon(Icons.Outlined.Search, L10n.s(R.string.search)) }
+                    }
+                },
                 scrollBehavior = scroll,
             )
         },
@@ -160,12 +182,17 @@ fun HomeScreen(
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            // Always there once there's something to search.
-            if (state.totalCount > 0) {
-                SearchField(state.filters.query, vm::setQuery)
+            // Tucked behind the search icon in the top bar until it's wanted.
+            AnimatedVisibility(
+                visible = searchOpen,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                SearchField(state.filters.query, vm::setQuery, onClose = { vm.setQuery(""); searchOpen = false })
             }
+            BackHandler(enabled = searchOpen) { vm.setQuery(""); searchOpen = false }
             if (state.kinds.isNotEmpty()) {
-                KindTabs(state.kinds, state.filters.kind, vm::setKind)
+                KindSelector(state.kinds, state.kindCounts, state.filters.kind, vm::setKind)
             }
             if (state.categories.size > 1) {
                 CategoryToggles(state.categories, state.filters.category, vm::setCategory)
@@ -252,14 +279,14 @@ private fun CategoryToggles(
     onSelect: (String?) -> Unit,
 ) {
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         item {
-            ToggleButton(checked = selected == null, onCheckedChange = { onSelect(null) }) { Text(L10n.s(R.string.filter_all)) }
+            FilterChip(selected = selected == null, onClick = { onSelect(null) }, label = { Text(L10n.s(R.string.filter_all)) })
         }
         items(categories) { c ->
-            ToggleButton(checked = selected == c, onCheckedChange = { onSelect(if (selected == c) null else c) }) { Text(c) }
+            FilterChip(selected = selected == c, onClick = { onSelect(if (selected == c) null else c) }, label = { Text(c) })
         }
     }
 }
@@ -335,18 +362,18 @@ private fun EmptyState(title: String, body: String) {
 }
 
 @Composable
-private fun SearchField(query: String, onQuery: (String) -> Unit) {
+private fun SearchField(query: String, onQuery: (String) -> Unit, onClose: () -> Unit) {
     val focus = LocalFocusManager.current
+    val requester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { requester.requestFocus() } }
     TextField(
         value = query,
         onValueChange = onQuery,
         placeholder = { Text(L10n.s(R.string.search_hint)) },
         leadingIcon = { Icon(Icons.Outlined.Search, null) },
         trailingIcon = {
-            if (query.isNotEmpty()) {
-                IconButton(onClick = { onQuery(""); focus.clearFocus() }) {
-                    Icon(Icons.Filled.Close, L10n.s(R.string.close_search))
-                }
+            IconButton(onClick = { focus.clearFocus(); onClose() }) {
+                Icon(Icons.Filled.Close, L10n.s(R.string.close_search))
             }
         },
         singleLine = true,
@@ -362,28 +389,62 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .semantics { contentDescription = L10n.s(R.string.search) },
+            .focusRequester(requester),
     )
 }
 
-/** All · Repeats · Milestones · Countdowns, for the kinds that have something in them. */
+/**
+ * All · Repeats · Milestones · Countdowns, for the kinds that have something in them: big pills
+ * with an icon and a count, so they read as the main switch above the smaller category chips.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun KindTabs(kinds: List<Kind>, selected: Kind, onSelect: (Kind) -> Unit) {
-    SecondaryScrollableTabRow(
-        selectedTabIndex = kinds.indexOf(selected).coerceAtLeast(0),
-        edgePadding = 16.dp,
-        containerColor = Color.Transparent,
-        divider = {},
+private fun KindSelector(kinds: List<Kind>, counts: Map<Kind, Int>, selected: Kind, onSelect: (Kind) -> Unit) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        kinds.forEach { k ->
-            Tab(
-                selected = k == selected,
-                onClick = { onSelect(k) },
-                text = { Text(k.label, maxLines = 1) },
-            )
+        items(kinds, key = { it.name }) { k ->
+            val on = k == selected
+            ToggleButton(
+                checked = on,
+                onCheckedChange = { onSelect(k) },
+                colors = ToggleButtonDefaults.toggleButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    checkedContainerColor = MaterialTheme.colorScheme.primary,
+                    checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+                contentPadding = PaddingValues(start = 14.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
+            ) {
+                Icon(k.icon, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(k.label, maxLines = 1)
+                Spacer(Modifier.width(8.dp))
+                val n = counts[k] ?: 0
+                Box(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(
+                            if (on) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.22f)
+                            else MaterialTheme.colorScheme.secondaryContainer,
+                        )
+                        .padding(horizontal = 7.dp, vertical = 1.dp),
+                ) {
+                    Text("$n", style = MaterialTheme.typography.labelMedium)
+                }
+            }
         }
     }
 }
+
+private val Kind.icon: ImageVector
+    get() = when (this) {
+        Kind.ALL -> Icons.Outlined.Apps
+        Kind.REPEATS -> Icons.Outlined.Autorenew
+        Kind.MILESTONES -> Icons.Outlined.Celebration
+        Kind.COUNTDOWNS -> Icons.Outlined.HourglassTop
+    }
 
 /** Pinned repeats (or the latest logged) from every category, one tap to log. */
 @Composable

@@ -94,6 +94,7 @@ data class HomeState(
     val hiddenCount: Int = 0,
     /** Tabs worth showing: All plus each kind that has something in it. */
     val kinds: List<Kind> = emptyList(),
+    val kindCounts: Map<Kind, Int> = emptyMap(),
     /** One-tap row on home: pinned repeats, or the most recently logged ones. */
     val quick: List<EventUi> = emptyList(),
     val quickArePinned: Boolean = false,
@@ -146,6 +147,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             filters = f.copy(kind = kind),
             hiddenCount = all.count { it.event.hidden },
             kinds = kinds,
+            kindCounts = shown.groupingBy { it.kind(now) }.eachCount() + (Kind.ALL to shown.size),
             quick = quick,
             quickArePinned = quick.isNotEmpty() && pinned.isNotEmpty(),
             totalCount = all.size,

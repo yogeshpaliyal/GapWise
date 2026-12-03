@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -48,9 +49,13 @@ class HomeSearchTest {
     fun searchBarFiltersHome() {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitOrDump("home") { shown("Haircut") }
-            compose.onNodeWithContentDescription("Search").assertExistsAndInput("oil")
+            // Search hides behind the icon in the top bar.
+            compose.onNodeWithContentDescription("Search").performClick()
+            compose.onNode(hasSetTextAction()).performTextInput("oil")
             // Oil change can sit below the fold until the search leaves it alone on screen.
             waitOrDump("only the match") { shown("Oil change") && !shown("Haircut") }
+            compose.onNodeWithContentDescription("Close search").performClick()
+            waitOrDump("search closed, all back") { shown("Haircut") }
         }
     }
 
