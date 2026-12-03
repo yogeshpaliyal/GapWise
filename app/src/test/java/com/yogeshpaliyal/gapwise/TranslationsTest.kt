@@ -16,7 +16,7 @@ import java.util.Locale
  */
 @RunWith(RobolectricTestRunner::class)
 class TranslationsTest {
-    private val languages = listOf("hi", "es", "pt-BR", "de", "fr", "id", "ja")
+    private val languages = listOf("hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "pa", "or", "es", "pt-BR", "de", "fr", "id", "ja")
     private val app = ApplicationProvider.getApplicationContext<Context>()
 
     private fun inLocale(tag: String): Context =
@@ -65,6 +65,8 @@ class TranslationsTest {
         assertEquals("Neues Ereignis", inLocale("de").getString(R.string.new_event))
         assertEquals("新しい項目", inLocale("ja").getString(R.string.new_event))
         assertEquals("Acara baru", inLocale("id").getString(R.string.new_event))
+        assertEquals("নতুন ইভেন্ট", inLocale("bn").getString(R.string.new_event))
+        assertEquals("ಹೊಸ ಈವೆಂಟ್", inLocale("kn").getString(R.string.new_event))
         assertEquals("Novo evento", inLocale("pt-BR").getString(R.string.new_event))
     }
 }

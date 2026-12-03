@@ -22,3 +22,4 @@ Tap once when you do something. GapWise counts the days since, learns how often 
 • No account, no ads, no tracking
 • Back up to a private folder in your own Google Drive, or export to a file
 • Open source: github.com/yogeshpaliyal/Gapwise
+• In 17 languages, including Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi and Odia
