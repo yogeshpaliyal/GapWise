@@ -117,7 +117,7 @@ fun EventWithLogs.toWidgetEvent(now: Long): WidgetEvent {
     val ui = EventUi(this, RhythmCalculator.compute(this))
     val status = ui.status(now)
     val m = ui.milestone(now)
-    val c = ui.countdown(now)
+    val cd = ui.countdown(now)
     val c = Color(event.color.toInt())
     val accent = when (status) {
         GapStatus.DUE -> Rose
@@ -128,9 +128,9 @@ fun EventWithLogs.toWidgetEvent(now: Long): WidgetEvent {
         id = event.id,
         emoji = event.emoji,
         name = event.name,
-        count = if (c != null) countdownCount(c) else if (m != null) milestoneCount(m) else if (ui.ongoing) L10n.s(R.string.day_n, (TimeText.daysBetween(ui.rhythm.ongoingSince!!, now) + 1).toInt()) else compactElapsed(ui.rhythm.lastAt, now),
+        count = if (cd != null) countdownCount(cd) else if (m != null) milestoneCount(m) else if (ui.ongoing) L10n.s(R.string.day_n, (TimeText.daysBetween(ui.rhythm.ongoingSince!!, now) + 1).toInt()) else compactElapsed(ui.rhythm.lastAt, now),
         due = when {
-            c != null -> TimeText.countdownLine(c)
+            cd != null -> TimeText.countdownLine(cd)
             m != null -> TimeText.milestoneLine(m)
             event.paused -> L10n.s(R.string.status_paused)
             ui.ongoing -> L10n.s(R.string.status_ongoing)
