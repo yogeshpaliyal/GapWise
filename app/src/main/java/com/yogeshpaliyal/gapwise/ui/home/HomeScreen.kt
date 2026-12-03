@@ -16,7 +16,6 @@ import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.HourglassTop
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -409,12 +408,6 @@ private fun KindSelector(kinds: List<Kind>, counts: Map<Kind, Int>, selected: Ki
             ToggleButton(
                 checked = on,
                 onCheckedChange = { onSelect(k) },
-                colors = ToggleButtonDefaults.toggleButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    checkedContainerColor = MaterialTheme.colorScheme.primary,
-                    checkedContentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
                 contentPadding = PaddingValues(start = 14.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
             ) {
                 Icon(k.icon, null, Modifier.size(18.dp))
