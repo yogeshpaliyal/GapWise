@@ -1,0 +1,4 @@
+• Firebase Analytics in the GitHub and Play builds, never F-Droid
+• Details calendar: tap a day to log it, or open its entry
+• Home: drop the pinned/recent quick row
+• Details calendar: dim future days, which can't be tapped
