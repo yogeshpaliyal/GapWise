@@ -495,8 +495,6 @@
     <string name="kind_countdown">カウントダウン</string>
     <string name="kind_countdown_hint">旅行や結婚式など、待ち遠しい日。</string>
     <string name="status_countdown">カウントダウン</string>
-    <string name="quick_pinned">ピン留め</string>
-    <string name="quick_recent">最近</string>
     <string name="cd_tomorrow">明日</string>
     <string name="cd_on">%1$s</string>
     <string name="cd_today">今日 🎉</string>

@@ -527,8 +527,6 @@
     <string name="kind_countdown">Countdown</string>
     <string name="kind_countdown_hint">Ein Tag, auf den du dich freust, etwa eine Reise oder eine Hochzeit.</string>
     <string name="status_countdown">Countdown</string>
-    <string name="quick_pinned">Angeheftet</string>
-    <string name="quick_recent">Zuletzt</string>
     <string name="cd_tomorrow">Morgen</string>
     <string name="cd_on">Am %1$s</string>
     <string name="cd_today">Heute 🎉</string>

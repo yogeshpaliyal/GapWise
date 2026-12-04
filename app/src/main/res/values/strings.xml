@@ -534,8 +534,6 @@
     <string name="kind_countdown">Countdown</string>
     <string name="kind_countdown_hint">A day you\'re looking forward to, like a trip or a wedding.</string>
     <string name="status_countdown">Countdown</string>
-    <string name="quick_pinned">Pinned</string>
-    <string name="quick_recent">Recent</string>
     <string name="cd_tomorrow">Tomorrow</string>
     <string name="cd_on">On %1$s</string>
     <string name="cd_today">Today 🎉</string>

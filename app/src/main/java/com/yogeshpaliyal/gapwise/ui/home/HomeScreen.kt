@@ -22,10 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.yogeshpaliyal.gapwise.ui.common.ValueDialog
 import androidx.compose.material3.Surface
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.text.KeyboardActions
@@ -195,9 +192,6 @@ fun HomeScreen(
             }
             if (state.categories.size > 1) {
                 CategoryToggles(state.categories, state.filters.category, vm::setCategory)
-            }
-            if (state.quick.isNotEmpty()) {
-                QuickRow(state.quick, state.quickArePinned, onLog = vm::log, onOpen = { onOpen(it.event.id) })
             }
             when {
                 state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
@@ -438,46 +432,3 @@ private val Kind.icon: ImageVector
         Kind.MILESTONES -> Icons.Outlined.Celebration
         Kind.COUNTDOWNS -> Icons.Outlined.HourglassTop
     }
-
-/** Pinned repeats (or the latest logged) from every category, one tap to log. */
-@Composable
-private fun QuickRow(items: List<EventUi>, pinned: Boolean, onLog: (EventUi) -> Unit, onOpen: (EventUi) -> Unit) {
-    val haptics = LocalHapticFeedback.current
-    Column(Modifier.padding(top = 4.dp)) {
-        Text(
-            L10n.s(if (pinned) R.string.quick_pinned else R.string.quick_recent),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(items, key = { it.event.id }) { ui ->
-                Surface(
-                    shape = CircleShape,
-                    color = tint(eventColor(ui.event.color), 0.22f),
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .combinedClickable(
-                            onClickLabel = L10n.s(R.string.a11y_log_event, ui.event.name),
-                            onLongClickLabel = L10n.s(R.string.a11y_open_details),
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                                onLog(ui)
-                            },
-                            onLongClick = { onOpen(ui) },
-                        ),
-                ) {
-                    Text(
-                        "${ui.event.emoji}  ${ui.event.name}",
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                    )
-                }
-            }
-        }
-    }
-}

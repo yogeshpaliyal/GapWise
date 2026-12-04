@@ -527,8 +527,6 @@
     <string name="kind_countdown">काउंटडाउन</string>
     <string name="kind_countdown_hint">कोई दिन जिसका इंतज़ार है, जैसे यात्रा या शादी।</string>
     <string name="status_countdown">काउंटडाउन</string>
-    <string name="quick_pinned">पिन किए गए</string>
-    <string name="quick_recent">हाल के</string>
     <string name="cd_tomorrow">कल</string>
     <string name="cd_on">%1$s को</string>
     <string name="cd_today">आज 🎉</string>

@@ -521,8 +521,6 @@
     <string name="kind_countdown">କାଉଣ୍ଟଡାଉନ</string>
     <string name="kind_countdown_hint">ଯେଉଁ ଦିନକୁ ଅପେକ୍ଷା କରୁଛନ୍ତି, ଯେପରି ଯାତ୍ରା କିମ୍ବା ବିବାହ।</string>
     <string name="status_countdown">କାଉଣ୍ଟଡାଉନ</string>
-    <string name="quick_pinned">ପିନ କରାଯାଇଥିବା</string>
-    <string name="quick_recent">ନିକଟ</string>
     <string name="cd_tomorrow">କାଲି</string>
     <string name="cd_on">%1$s ରେ</string>
     <string name="cd_today">ଆଜି 🎉</string>

@@ -95,9 +95,6 @@ data class HomeState(
     /** Tabs worth showing: All plus each kind that has something in it. */
     val kinds: List<Kind> = emptyList(),
     val kindCounts: Map<Kind, Int> = emptyMap(),
-    /** One-tap row on home: pinned repeats, or the most recently logged ones. */
-    val quick: List<EventUi> = emptyList(),
-    val quickArePinned: Boolean = false,
     val totalCount: Int = 0,
     val now: Long = System.currentTimeMillis(),
 )
@@ -132,14 +129,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             .filter { f.category == null || it.event.category == f.category }
             .filter { q.isEmpty() || it.event.name.contains(q, ignoreCase = true) }
 
-        // The quick row ignores the category, so pinned and recent stay one tap away anywhere.
-        val repeats = shown.filter { !it.isMilestone && !it.event.paused }
-        val pinned = repeats.filter { it.event.pinned }
-        val quick = when {
-            q.isNotEmpty() || kind == Kind.MILESTONES || kind == Kind.COUNTDOWNS || repeats.size < 4 -> emptyList()
-            pinned.isNotEmpty() -> pinned.take(8)
-            else -> repeats.filter { it.item.lastActionAt != null }.sortedByDescending { it.item.lastActionAt }.take(5)
-        }
         HomeState(
             loading = false,
             events = sort(visible, f.sort, now),
@@ -148,8 +137,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             hiddenCount = all.count { it.event.hidden },
             kinds = kinds,
             kindCounts = shown.groupingBy { it.kind(now) }.eachCount() + (Kind.ALL to shown.size),
-            quick = quick,
-            quickArePinned = quick.isNotEmpty() && pinned.isNotEmpty(),
             totalCount = all.size,
             now = now,
         )

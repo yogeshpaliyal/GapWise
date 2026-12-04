@@ -559,8 +559,6 @@
     <string name="kind_countdown">Cuenta atrás</string>
     <string name="kind_countdown_hint">Un día que esperas, como un viaje o una boda.</string>
     <string name="status_countdown">Cuenta atrás</string>
-    <string name="quick_pinned">Fijados</string>
-    <string name="quick_recent">Recientes</string>
     <string name="cd_tomorrow">Mañana</string>
     <string name="cd_on">El %1$s</string>
     <string name="cd_today">Hoy 🎉</string>

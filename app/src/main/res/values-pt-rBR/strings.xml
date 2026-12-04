@@ -559,8 +559,6 @@
     <string name="kind_countdown">Contagem</string>
     <string name="kind_countdown_hint">Um dia que você espera, como uma viagem ou um casamento.</string>
     <string name="status_countdown">Contagem</string>
-    <string name="quick_pinned">Fixados</string>
-    <string name="quick_recent">Recentes</string>
     <string name="cd_tomorrow">Amanhã</string>
     <string name="cd_on">Em %1$s</string>
     <string name="cd_today">Hoje 🎉</string>

@@ -495,8 +495,6 @@
     <string name="kind_countdown">Hitung mundur</string>
     <string name="kind_countdown_hint">Hari yang kamu nantikan, seperti liburan atau pernikahan.</string>
     <string name="status_countdown">Hitung mundur</string>
-    <string name="quick_pinned">Disematkan</string>
-    <string name="quick_recent">Terbaru</string>
     <string name="cd_tomorrow">Besok</string>
     <string name="cd_on">Pada %1$s</string>
     <string name="cd_today">Hari ini 🎉</string>

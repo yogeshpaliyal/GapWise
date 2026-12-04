@@ -521,8 +521,6 @@
     <string name="kind_countdown">கவுண்ட்டவுன்</string>
     <string name="kind_countdown_hint">நீங்கள் காத்திருக்கும் ஒரு நாள், பயணம் அல்லது திருமணம் போல.</string>
     <string name="status_countdown">கவுண்ட்டவுன்</string>
-    <string name="quick_pinned">பின் செய்தவை</string>
-    <string name="quick_recent">சமீபத்தியவை</string>
     <string name="cd_tomorrow">நாளை</string>
     <string name="cd_on">%1$s அன்று</string>
     <string name="cd_today">இன்று 🎉</string>
