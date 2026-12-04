@@ -33,10 +33,12 @@ class GapwiseRepository(
     /**
      * One-tap log. For multi-day events the first tap starts a period and the next tap ends it.
      */
-    suspend fun logNow(eventId: Long, at: Long = System.currentTimeMillis(), note: String? = null): LogResult? {
+    /** [source] says where the tap came from (app, widget, notification…), for usage stats. */
+    suspend fun logNow(eventId: Long, at: Long = System.currentTimeMillis(), note: String? = null, source: String = "app"): LogResult? {
         val item = dao.get(eventId) ?: return null
         // A milestone counts from one fixed date. Widgets, shortcuts and notifications never add to it.
         if (item.event.isMilestone) return null
+        com.yogeshpaliyal.gapwise.analytics.Analytics.event("item_logged", "source" to source, "multi_day" to item.event.isMultiDay)
         val open = item.ongoing
         val result = if (open != null) {
             dao.updateLog(open.copy(endAt = at.coerceAtLeast(open.startAt)))
@@ -125,6 +127,7 @@ class GapwiseRepository(
      * approximate one (half the typical gap ago), marked as such in the note.
      */
     suspend fun addSuggestions(chosen: List<PickedSuggestion>) {
+        com.yogeshpaliyal.gapwise.analytics.Analytics.event("welcome_done", "picked" to chosen.size)
         val now = System.currentTimeMillis()
         var order = dao.maxSortOrder()
         chosen.forEach { (s, lastAt, endAt) ->

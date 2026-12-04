@@ -580,4 +580,7 @@
     <plurals name="ms_minutes">
         <item quantity="other">%d分</item>
     </plurals>
+    <string name="privacy_body_analytics">アカウント不要、広告なし。匿名の利用統計はどの機能が使われているかだけを示し、何を記録しているかは一切含みません。下でオフにできます。ご自身の Google Drive にバックアップしない限り、データはこのスマートフォンにだけ保存されます。</string>
+    <string name="analytics_setting">匿名の利用統計を送信</string>
+    <string name="analytics_setting_hint">どの機能がどれくらい使われているかを Firebase で集計します。項目名、メモ、日付、数値は一切送信しません。</string>
 </resources>

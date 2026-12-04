@@ -627,4 +627,7 @@
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
+    <string name="privacy_body_analytics">No account, no ads. Anonymous usage stats show which features get used, never what you track, and you can turn them off below. Your data stays on this phone unless you back it up to your own Google Drive.</string>
+    <string name="analytics_setting">Share anonymous usage stats</string>
+    <string name="analytics_setting_hint">Which features get used and how often, through Firebase. Never your items, notes, dates or numbers.</string>
 </resources>

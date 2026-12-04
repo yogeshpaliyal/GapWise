@@ -614,4 +614,7 @@
         <item quantity="one">%d ମିନିଟ</item>
         <item quantity="other">%d ମିନିଟ</item>
     </plurals>
+    <string name="privacy_body_analytics">ଆକାଉଣ୍ଟ ନାହିଁ, ବିଜ୍ଞାପନ ନାହିଁ। ଅଜ୍ଞାତ ବ୍ୟବହାର ପରିସଂଖ୍ୟାନ କେବଳ କେଉଁ ଫିଚର ବ୍ୟବହାର ହୁଏ ଦେଖାଏ, ଆପଣ କ\'ଣ ଟ୍ରାକ କରନ୍ତି ତାହା କେବେ ନୁହେଁ, ଓ ଆପଣ ତଳେ ଏହାକୁ ବନ୍ଦ କରିପାରିବେ। ନିଜ Google Drive ରେ ବ୍ୟାକଅପ ନନେଲେ ଆପଣଙ୍କ ଡାଟା ଏହି ଫୋନରେ ହିଁ ରହେ।</string>
+    <string name="analytics_setting">ଅଜ୍ଞାତ ବ୍ୟବହାର ପରିସଂଖ୍ୟାନ ସେୟାର କରନ୍ତୁ</string>
+    <string name="analytics_setting_hint">କେଉଁ ଫିଚର କେତେ ଥର ବ୍ୟବହାର ହୁଏ, Firebase ମାଧ୍ୟମରେ। ଆପଣଙ୍କ ଆଇଟମ, ନୋଟ, ତାରିଖ କିମ୍ବା ସଂଖ୍ୟା କେବେ ନୁହେଁ।</string>
 </resources>

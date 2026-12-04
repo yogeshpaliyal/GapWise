@@ -42,7 +42,7 @@ GapWise tracks how long it's been since you last did the things that don't run o
 - **Organize.** Categories, pin, hide, pause, search, sorting (due soon, recent, name), and grid or list view.
 - **Log from anywhere.** There's a home-screen widget (tap a row to log it) and launcher shortcuts for your top events.
 - **Welcome tour.** Over 40 starter events, each seeded with an approximate last date.
-- **Private.** No account, ads or tracking. JSON export and import for backups.
+- **Private.** No account and no ads. JSON export and import for backups. The GitHub and Play builds send anonymous usage stats through Firebase Analytics (which features get used, never your items, notes, dates or numbers, and no advertising ID), and you can turn that off in Settings. The F-Droid build has no analytics and no internet access at all.
 
 ## Design
 
@@ -109,3 +109,15 @@ Every push to `master` that touches the app builds a GitHub-flavor debug APK and
 ## License
 
 GapWise is free software under the [GNU General Public License v3.0 or later](LICENSE). The Bitter and DM Sans fonts are under the SIL Open Font License ([licenses/](licenses/)).
+
+## Firebase Analytics (GitHub and Play builds)
+
+Analytics is off unless these three repository secrets are set. Find the values in the Firebase console under Project settings → Your apps (Android app `com.yogeshpaliyal.gapwise`):
+
+| Secret | Where it comes from |
+| --- | --- |
+| `FIREBASE_APP_ID` | App ID, like `1:1234567890:android:abc123…` |
+| `FIREBASE_API_KEY` | Web API key |
+| `FIREBASE_PROJECT_ID` | Project ID |
+
+For a local build, put the same names in `~/.gradle/gradle.properties`. The F-Droid flavor never includes Firebase, and CI fails if its APK contains any Firebase or Google Play services code.

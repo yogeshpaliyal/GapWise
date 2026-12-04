@@ -167,6 +167,13 @@ class EditViewModel(application: Application, handle: SavedStateHandle) : Androi
         val base = original
         val multi = multiDay && !milestone
         if (base == null) {
+            com.yogeshpaliyal.gapwise.analytics.Analytics.event(
+                "item_added",
+                "kind" to when { !milestone -> "repeats"; countdown -> "countdown"; else -> "milestone" },
+                "multi_day" to multi,
+                "set_interval" to (!milestone && targetDays != null),
+                "number" to (if (milestone) null else valueMode),
+            )
             repo.createEvent(
                 EventEntity(
                     name = trimmed, emoji = emoji.trim(), color = color, category = category,

@@ -620,4 +620,7 @@
         <item quantity="one">%d Minute</item>
         <item quantity="other">%d Minuten</item>
     </plurals>
+    <string name="privacy_body_analytics">Kein Konto, keine Werbung. Anonyme Nutzungsstatistiken zeigen, welche Funktionen genutzt werden, nie, was du festhältst, und du kannst sie unten ausschalten. Deine Daten bleiben auf diesem Handy, außer du sicherst sie in deinem eigenen Google Drive.</string>
+    <string name="analytics_setting">Anonyme Nutzungsstatistik teilen</string>
+    <string name="analytics_setting_hint">Welche Funktionen wie oft genutzt werden, über Firebase. Nie deine Einträge, Notizen, Daten oder Zahlen.</string>
 </resources>

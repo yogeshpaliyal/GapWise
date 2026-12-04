@@ -35,6 +35,7 @@ object PinWidget {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
         )
         return runCatching {
+            com.yogeshpaliyal.gapwise.analytics.Analytics.event("feature_used", "feature" to "widget_pin")
             manager.requestPinAppWidget(ComponentName(context, kind.receiver), null, pick)
         }.getOrDefault(false)
     }

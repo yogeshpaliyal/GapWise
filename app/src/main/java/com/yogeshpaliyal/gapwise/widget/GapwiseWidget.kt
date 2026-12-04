@@ -205,7 +205,7 @@ class LogFromWidget : ActionCallback {
             runCatching { context.startActivity(ConfirmLogActivity.intent(context, id)) }
             return
         }
-        repo.logNow(id) // refreshes every widget itself
+        repo.logNow(id, source = "widget") // refreshes every widget itself
     }
 }
 

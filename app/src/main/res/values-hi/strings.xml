@@ -620,4 +620,7 @@
         <item quantity="one">%d मिनट</item>
         <item quantity="other">%d मिनट</item>
     </plurals>
+    <string name="privacy_body_analytics">कोई अकाउंट नहीं, कोई विज्ञापन नहीं। गुमनाम उपयोग आँकड़े बताते हैं कि कौन-से फ़ीचर इस्तेमाल होते हैं, कभी यह नहीं कि आप क्या ट्रैक करते हैं, और आप इन्हें नीचे बंद कर सकते हैं। जब तक आप अपने Google Drive पर बैकअप नहीं लेते, आपका डेटा इसी फ़ोन पर रहता है।</string>
+    <string name="analytics_setting">गुमनाम उपयोग आँकड़े साझा करें</string>
+    <string name="analytics_setting_hint">कौन-से फ़ीचर कितनी बार इस्तेमाल होते हैं, Firebase के ज़रिए। आपके आइटम, नोट, तारीखें या संख्याएँ कभी नहीं।</string>
 </resources>

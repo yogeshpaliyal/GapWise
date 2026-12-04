@@ -614,4 +614,7 @@
         <item quantity="one">%d মিনিট</item>
         <item quantity="other">%d মিনিট</item>
     </plurals>
+    <string name="privacy_body_analytics">কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই। বেনামি ব্যবহারের পরিসংখ্যান শুধু দেখায় কোন ফিচার ব্যবহার হয়, কখনও নয় আপনি কী ট্র্যাক করেন, আর নিচে এটি বন্ধ করতে পারেন। নিজের Google Drive-এ ব্যাকআপ না নিলে আপনার ডেটা এই ফোনেই থাকে।</string>
+    <string name="analytics_setting">বেনামি ব্যবহারের পরিসংখ্যান শেয়ার করুন</string>
+    <string name="analytics_setting_hint">কোন ফিচার কতবার ব্যবহার হয়, Firebase-এর মাধ্যমে। আপনার আইটেম, নোট, তারিখ বা সংখ্যা কখনও নয়।</string>
 </resources>

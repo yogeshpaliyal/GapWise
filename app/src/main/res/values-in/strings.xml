@@ -580,4 +580,7 @@
     <plurals name="ms_minutes">
         <item quantity="other">%d menit</item>
     </plurals>
+    <string name="privacy_body_analytics">Tanpa akun, tanpa iklan. Statistik penggunaan anonim hanya menunjukkan fitur mana yang dipakai, tidak pernah apa yang kamu catat, dan bisa dimatikan di bawah. Datamu tetap di ponsel ini, kecuali kamu mencadangkannya ke Google Drive milikmu.</string>
+    <string name="analytics_setting">Bagikan statistik penggunaan anonim</string>
+    <string name="analytics_setting_hint">Fitur mana yang dipakai dan seberapa sering, lewat Firebase. Tidak pernah item, catatan, tanggal, atau angkamu.</string>
 </resources>

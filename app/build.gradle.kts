@@ -6,6 +6,19 @@ plugins {
     alias(libs.plugins.room)
 }
 
+/**
+ * Firebase Analytics settings for the GitHub and Play builds, from Gradle properties or the
+ * environment (CI secrets). Left empty, analytics stays off. The F-Droid build has no Firebase.
+ */
+fun firebaseSetting(name: String): String =
+    (project.findProperty(name) as String?)?.takeIf { it.isNotBlank() } ?: System.getenv(name).orEmpty()
+
+fun com.android.build.api.dsl.ProductFlavor.firebaseFields() {
+    for (name in listOf("FIREBASE_APP_ID", "FIREBASE_API_KEY", "FIREBASE_PROJECT_ID")) {
+        buildConfigField("String", name, "\"${firebaseSetting(name)}\"")
+    }
+}
+
 android {
     namespace = "com.yogeshpaliyal.gapwise"
     compileSdk = 37
@@ -86,10 +99,12 @@ android {
             isDefault = true
             buildConfigField("String", "GITHUB_REPO", "\"yogeshpaliyal/Gapwise\"")
             buildConfigField("boolean", "HAS_DRIVE", "true")
+            firebaseFields()
         }
         create("play") {
             dimension = "store"
             buildConfigField("boolean", "HAS_DRIVE", "true")
+            firebaseFields()
         }
         create("fdroid") {
             dimension = "store"
@@ -167,6 +182,11 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     "githubImplementation"(libs.play.services.auth)
     "playImplementation"(libs.play.services.auth)
+    // Usage analytics: GitHub and Play builds only, never F-Droid.
+    "githubImplementation"(platform(libs.firebase.bom))
+    "githubImplementation"(libs.firebase.analytics)
+    "playImplementation"(platform(libs.firebase.bom))
+    "playImplementation"(libs.firebase.analytics)
     implementation(libs.kotlinx.serialization.json)
 
     "playImplementation"(libs.play.app.update)

@@ -614,4 +614,7 @@
         <item quantity="one">%d నిమిషం</item>
         <item quantity="other">%d నిమిషాలు</item>
     </plurals>
+    <string name="privacy_body_analytics">ఖాతా లేదు, ప్రకటనలు లేవు. అనామక వినియోగ గణాంకాలు ఏ ఫీచర్లు వాడుతున్నారో మాత్రమే చూపిస్తాయి, మీరు ఏమి ట్రాక్ చేస్తారో ఎప్పుడూ కాదు, వాటిని కింద ఆఫ్ చేయవచ్చు. మీ సొంత Google Drive కి బ్యాకప్ చేస్తే తప్ప, మీ డేటా ఈ ఫోన్‌లోనే ఉంటుంది.</string>
+    <string name="analytics_setting">అనామక వినియోగ గణాంకాలు షేర్ చేయండి</string>
+    <string name="analytics_setting_hint">ఏ ఫీచర్లు ఎంత తరచుగా వాడతారో, Firebase ద్వారా. మీ అంశాలు, నోట్స్, తేదీలు లేదా సంఖ్యలు ఎప్పుడూ కాదు.</string>
 </resources>

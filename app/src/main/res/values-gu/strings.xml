@@ -614,4 +614,7 @@
         <item quantity="one">%d મિનિટ</item>
         <item quantity="other">%d મિનિટ</item>
     </plurals>
+    <string name="privacy_body_analytics">એકાઉન્ટ નહીં, જાહેરાત નહીં. અનામી ઉપયોગના આંકડા ફક્ત કયા ફીચર વપરાય છે તે બતાવે છે, તમે શું ટ્રૅક કરો છો તે ક્યારેય નહીં, અને તમે તેને નીચે બંધ કરી શકો છો. પોતાના Google Drive પર બૅકઅપ ન લો ત્યાં સુધી તમારો ડેટા આ ફોનમાં જ રહે છે.</string>
+    <string name="analytics_setting">અનામી ઉપયોગના આંકડા શેર કરો</string>
+    <string name="analytics_setting_hint">કયા ફીચર કેટલી વાર વપરાય છે, Firebase દ્વારા. તમારી આઇટમ, નોંધ, તારીખો કે સંખ્યાઓ ક્યારેય નહીં.</string>
 </resources>

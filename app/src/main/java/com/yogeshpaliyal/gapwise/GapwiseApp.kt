@@ -19,6 +19,7 @@ class GapwiseApp : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         L10n.init(this)
+        com.yogeshpaliyal.gapwise.analytics.Analytics.init(this)
         Nudges.createChannel(this)
         Nudges.schedule(this)
         com.yogeshpaliyal.gapwise.backup.DriveBackupWorker.schedule(this)
@@ -65,6 +66,11 @@ class Prefs(context: Context) {
     var quickTileEventId: Long
         get() = sp.getLong("qs_tile_event", 0L)
         set(v) = sp.edit().putLong("qs_tile_event", v).apply()
+
+    /** Anonymous usage stats (GitHub and Play builds only). On unless turned off in Settings. */
+    var analyticsOn: Boolean
+        get() = sp.getBoolean("analytics_on", true)
+        set(v) = sp.edit().putBoolean("analytics_on", v).apply()
 
     var welcomeSeen: Boolean
         get() = sp.getBoolean("welcome_seen", false)

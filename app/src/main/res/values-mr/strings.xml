@@ -614,4 +614,7 @@
         <item quantity="one">%d मिनिट</item>
         <item quantity="other">%d मिनिटे</item>
     </plurals>
+    <string name="privacy_body_analytics">खाते नाही, जाहिराती नाहीत. निनावी वापर आकडेवारी फक्त कोणती फीचर वापरली जातात ते दाखवते, तुम्ही काय ट्रॅक करता ते कधीच नाही, आणि ती खाली बंद करता येते. स्वतःच्या Google Drive वर बॅकअप घेतल्याशिवाय तुमचा डेटा या फोनवरच राहतो.</string>
+    <string name="analytics_setting">निनावी वापर आकडेवारी शेअर करा</string>
+    <string name="analytics_setting_hint">कोणती फीचर किती वेळा वापरली जातात, Firebase द्वारे. तुमचे आयटम, नोट, तारखा किंवा संख्या कधीच नाहीत.</string>
 </resources>

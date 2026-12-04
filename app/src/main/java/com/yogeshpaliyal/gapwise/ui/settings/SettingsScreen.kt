@@ -1,5 +1,6 @@
 package com.yogeshpaliyal.gapwise.ui.settings
 
+import com.yogeshpaliyal.gapwise.analytics.Analytics
 import com.yogeshpaliyal.gapwise.BuildConfig
 import com.yogeshpaliyal.gapwise.L10n
 import com.yogeshpaliyal.gapwise.R
@@ -80,6 +81,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTour: () -> Unit) {
                     context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray()) }
                 }
             }.isSuccess
+            if (ok) Analytics.event("feature_used", "feature" to "export")
             Toast.makeText(context, if (ok) L10n.s(R.string.exported) else L10n.s(R.string.export_failed), Toast.LENGTH_SHORT).show()
         }
     }
@@ -92,6 +94,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTour: () -> Unit) {
                 } ?: error("empty")
                 repo.importJson(text)
             }
+            if (result.isSuccess) Analytics.event("feature_used", "feature" to "import")
             val msg = result.fold({ L10n.p(R.plurals.imported, it) }, { L10n.s(R.string.import_bad) })
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
         }
@@ -143,7 +146,17 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTour: () -> Unit) {
                 importer.launch(arrayOf("application/json", "text/plain", "*/*"))
             }
             HorizontalDivider()
-            Item(L10n.s(R.string.privacy), L10n.s(if (BuildConfig.HAS_DRIVE) R.string.privacy_body else R.string.privacy_body_no_drive)) {}
+            Item(
+                L10n.s(R.string.privacy),
+                L10n.s(
+                    when {
+                        Analytics.available -> R.string.privacy_body_analytics
+                        BuildConfig.HAS_DRIVE -> R.string.privacy_body
+                        else -> R.string.privacy_body_no_drive
+                    },
+                ),
+            ) {}
+            if (Analytics.available) AnalyticsToggle()
             HorizontalDivider()
             com.yogeshpaliyal.gapwise.update.UpdateSettings(BuildConfigInfo.versionName(context))
         }
@@ -161,6 +174,7 @@ private fun LockSection() {
     fun set(v: Boolean) {
         on = v
         prefs.appLock = v
+        if (v) Analytics.event("feature_used", "feature" to "app_lock")
         (context as? android.app.Activity)?.let { AppLock.enabled(it) }
     }
     Column {
@@ -208,6 +222,31 @@ private fun LockSection() {
                 }
             }
         }
+    }
+}
+
+/** GitHub and Play builds: anonymous usage stats, on unless turned off here. */
+@Composable
+private fun AnalyticsToggle() {
+    val context = LocalContext.current
+    var on by remember { mutableStateOf(context.app.prefs.analyticsOn) }
+    fun set(v: Boolean) {
+        on = v
+        Analytics.setEnabled(context, v)
+    }
+    Row(
+        Modifier.fillMaxWidth().clickable { set(!on) }.padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(L10n.s(R.string.analytics_setting), style = MaterialTheme.typography.titleMedium)
+            Text(
+                L10n.s(R.string.analytics_setting_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(checked = on, onCheckedChange = { set(it) })
     }
 }
 

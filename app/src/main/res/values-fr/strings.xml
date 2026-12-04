@@ -660,4 +660,7 @@
         <item quantity="many">%d minutes</item>
         <item quantity="other">%d minutes</item>
     </plurals>
+    <string name="privacy_body_analytics">Pas de compte, pas de pub. Des statistiques d\'usage anonymes indiquent quelles fonctions servent, jamais ce que vous suivez, et vous pouvez les désactiver ci-dessous. Vos données restent sur ce téléphone, sauf si vous les sauvegardez dans votre propre Google Drive.</string>
+    <string name="analytics_setting">Partager des statistiques d\'usage anonymes</string>
+    <string name="analytics_setting_hint">Quelles fonctions servent et à quelle fréquence, via Firebase. Jamais vos éléments, notes, dates ou nombres.</string>
 </resources>

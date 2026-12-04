@@ -70,7 +70,7 @@ class LogShortcutActivity : ComponentActivity() {
                 return@launch
             }
             val name = repo.get(id)?.event?.name
-            val result = repo.logNow(id)
+            val result = repo.logNow(id, source = if (intent?.data != null) "nfc" else "shortcut")
             val msg = when {
                 result == null || name == null -> L10n.s(R.string.event_not_found)
                 result is LogResult.Ended -> L10n.s(R.string.toast_ended, name)

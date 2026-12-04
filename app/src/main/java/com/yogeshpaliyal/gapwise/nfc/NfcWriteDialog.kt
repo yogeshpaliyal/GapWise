@@ -36,7 +36,10 @@ fun NfcWriteDialog(eventId: Long, onDone: () -> Unit) {
 
     if (on && activity != null) {
         DisposableEffect(eventId) {
-            NfcTags.startWriting(activity, eventId) { r -> activity.runOnUiThread { result = r } }
+            NfcTags.startWriting(activity, eventId) { r ->
+                if (r == NfcTags.Result.WRITTEN) com.yogeshpaliyal.gapwise.analytics.Analytics.event("feature_used", "feature" to "nfc_tag")
+                activity.runOnUiThread { result = r }
+            }
             onDispose { NfcTags.stop(activity) }
         }
     }

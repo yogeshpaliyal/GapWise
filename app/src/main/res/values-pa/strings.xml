@@ -614,4 +614,7 @@
         <item quantity="one">%d ਮਿੰਟ</item>
         <item quantity="other">%d ਮਿੰਟ</item>
     </plurals>
+    <string name="privacy_body_analytics">ਕੋਈ ਖਾਤਾ ਨਹੀਂ, ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ। ਗੁਮਨਾਮ ਵਰਤੋਂ ਅੰਕੜੇ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਹਨ ਕਿ ਕਿਹੜੇ ਫ਼ੀਚਰ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਕਦੇ ਇਹ ਨਹੀਂ ਕਿ ਤੁਸੀਂ ਕੀ ਟਰੈਕ ਕਰਦੇ ਹੋ, ਅਤੇ ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਹੇਠਾਂ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ। ਜਦ ਤੱਕ ਤੁਸੀਂ ਆਪਣੇ Google Drive \'ਤੇ ਬੈਕਅੱਪ ਨਹੀਂ ਲੈਂਦੇ, ਤੁਹਾਡਾ ਡਾਟਾ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।</string>
+    <string name="analytics_setting">ਗੁਮਨਾਮ ਵਰਤੋਂ ਅੰਕੜੇ ਸਾਂਝੇ ਕਰੋ</string>
+    <string name="analytics_setting_hint">ਕਿਹੜੇ ਫ਼ੀਚਰ ਕਿੰਨੀ ਵਾਰ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, Firebase ਰਾਹੀਂ। ਤੁਹਾਡੀਆਂ ਆਈਟਮਾਂ, ਨੋਟ, ਤਾਰੀਖ਼ਾਂ ਜਾਂ ਨੰਬਰ ਕਦੇ ਨਹੀਂ।</string>
 </resources>

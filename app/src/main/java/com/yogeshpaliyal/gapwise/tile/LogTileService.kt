@@ -49,7 +49,7 @@ class LogTileService : TileService() {
                 openApp(id)
                 return@launch
             }
-            app.repository.logNow(id)
+            app.repository.logNow(id, source = "qs_tile")
             Toast.makeText(applicationContext, L10n.s(R.string.toast_logged, item.event.name), Toast.LENGTH_SHORT).show()
             refresh()
         }
@@ -97,6 +97,7 @@ class LogTileService : TileService() {
         /** Makes [eventId] the tile's item, and on Android 13+ offers to add the tile. */
         fun use(context: Context, eventId: Long, onAsked: (Boolean) -> Unit) {
             context.app.prefs.quickTileEventId = eventId
+            com.yogeshpaliyal.gapwise.analytics.Analytics.event("feature_used", "feature" to "qs_tile")
             requestListeningState(context, ComponentName(context, LogTileService::class.java))
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 val sbm = context.getSystemService(StatusBarManager::class.java)

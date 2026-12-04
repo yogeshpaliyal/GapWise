@@ -660,4 +660,7 @@
         <item quantity="many">%d minutos</item>
         <item quantity="other">%d minutos</item>
     </plurals>
+    <string name="privacy_body_analytics">Sem conta e sem anúncios. As estatísticas de uso anônimas mostram quais recursos são usados, nunca o que você acompanha, e dá para desativá-las abaixo. Seus dados ficam neste celular, a menos que você faça backup no seu próprio Google Drive.</string>
+    <string name="analytics_setting">Compartilhar estatísticas de uso anônimas</string>
+    <string name="analytics_setting_hint">Quais recursos são usados e com que frequência, via Firebase. Nunca seus itens, notas, datas ou números.</string>
 </resources>

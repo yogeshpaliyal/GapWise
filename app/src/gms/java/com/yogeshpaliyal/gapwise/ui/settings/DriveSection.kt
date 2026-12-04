@@ -104,6 +104,7 @@ fun DriveSection() {
                 prefs.lastDriveBackupAt = remote.modifiedAt
                 last = remote.modifiedAt
                 message = L10n.s(R.string.drive_backed_up)
+                com.yogeshpaliyal.gapwise.analytics.Analytics.event("feature_used", "feature" to "drive_backup")
             }
             DriveAction.RESTORE -> guarded(L10n.s(R.string.drive_looking)) {
                 val remote = DriveBackup.latest(token)
@@ -241,6 +242,7 @@ fun DriveSection() {
                             val content = DriveBackup.download(token, remote.id)
                             val count = repo.restoreJson(content)
                             message = L10n.p(R.plurals.drive_restored, count)
+                            com.yogeshpaliyal.gapwise.analytics.Analytics.event("feature_used", "feature" to "drive_restore")
                         }
                     }
                 }) { Text(L10n.s(R.string.drive_replace)) }

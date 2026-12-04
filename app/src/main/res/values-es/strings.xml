@@ -660,4 +660,7 @@
         <item quantity="many">%d minutos</item>
         <item quantity="other">%d minutos</item>
     </plurals>
+    <string name="privacy_body_analytics">Sin cuenta ni anuncios. Las estadísticas de uso anónimas muestran qué funciones se usan, nunca lo que registras, y puedes desactivarlas abajo. Tus datos se quedan en este teléfono, salvo que hagas una copia en tu propio Google Drive.</string>
+    <string name="analytics_setting">Compartir estadísticas de uso anónimas</string>
+    <string name="analytics_setting_hint">Qué funciones se usan y con qué frecuencia, mediante Firebase. Nunca tus elementos, notas, fechas ni números.</string>
 </resources>

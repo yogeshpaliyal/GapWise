@@ -188,7 +188,7 @@ class NudgeActionReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                context.app.repository.logNow(id)
+                context.app.repository.logNow(id, source = "notification")
                 NotificationManagerCompat.from(context).cancel(Nudges.notificationId(id))
             } finally {
                 pending.finish()

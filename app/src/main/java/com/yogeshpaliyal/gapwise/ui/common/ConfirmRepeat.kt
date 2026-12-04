@@ -106,7 +106,7 @@ class ConfirmLogActivity : ComponentActivity() {
 
     private fun log(id: Long, name: String) {
         lifecycleScope.launch {
-            val result = app.repository.logNow(id)
+            val result = app.repository.logNow(id, source = "widget")
             val msg = when (result) {
                 is LogResult.Ended -> L10n.s(R.string.snack_ended, name)
                 is LogResult.Added -> L10n.s(R.string.snack_logged, name)
