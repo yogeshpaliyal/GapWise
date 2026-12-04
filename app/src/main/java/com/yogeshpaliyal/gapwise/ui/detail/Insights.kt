@@ -5,6 +5,7 @@ import com.yogeshpaliyal.gapwise.R
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -100,9 +101,9 @@ fun GapChart(gaps: List<Gap>, usual: Double?, color: Color, modifier: Modifier =
     }
 }
 
-/** Month grid with logged days (and multi-day spans) filled in. */
+/** Month grid with logged days (and multi-day spans) filled in. Tap a day to log or edit it. */
 @Composable
-fun LogCalendar(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifier) {
+fun LogCalendar(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifier, onDay: ((LocalDate) -> Unit)? = null) {
     var month by remember { mutableStateOf(YearMonth.now()) }
     val marked: Set<LocalDate> = remember(logs) {
         buildSet {
@@ -159,9 +160,16 @@ fun LogCalendar(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifi
                                 val on = date in marked
                                 Box(
                                     Modifier
-                                        .size(32.dp)
+                                        .size(36.dp)
                                         .clip(CircleShape)
-                                        .background(if (on) color else Color.Transparent),
+                                        .background(if (on) color else Color.Transparent)
+                                        .then(
+                                            if (onDay != null && !date.isAfter(today)) {
+                                                Modifier.clickable(
+                                                    onClickLabel = L10n.s(if (on) R.string.edit_log else R.string.log_past_day),
+                                                ) { onDay(date) }
+                                            } else Modifier,
+                                        ),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(

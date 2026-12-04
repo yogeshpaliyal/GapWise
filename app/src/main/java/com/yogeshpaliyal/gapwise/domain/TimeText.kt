@@ -96,6 +96,12 @@ object TimeText {
     /** Midnight means "just the date": no time was picked. */
     fun isDateOnly(ms: Long): Boolean = Instant.ofEpochMilli(ms).atZone(zone).toLocalTime() == java.time.LocalTime.MIDNIGHT
 
+    /** [day] at the time of day of [timeOf], never later than now. */
+    fun atDayKeepingTime(day: LocalDate, timeOf: Long): Long {
+        val t = Instant.ofEpochMilli(timeOf).atZone(zone).toLocalTime()
+        return day.atTime(t).atZone(zone).toInstant().toEpochMilli().coerceAtMost(System.currentTimeMillis())
+    }
+
     fun startOfDay(ms: Long): Long = localDate(ms).atStartOfDay(zone).toInstant().toEpochMilli()
 
     fun countdown(targetMs: Long, now: Long = System.currentTimeMillis()): CountdownInfo {

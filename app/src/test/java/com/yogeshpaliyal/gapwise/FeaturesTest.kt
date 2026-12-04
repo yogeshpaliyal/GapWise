@@ -75,6 +75,16 @@ class FeaturesTest {
     }
 
     @Test
+    fun calendarDayKeepsTheTimeButNeverGoesPastNow() {
+        val tt = com.yogeshpaliyal.gapwise.domain.TimeText
+        val day = tt.localDate(now).minusDays(5)
+        val at = tt.atDayKeepingTime(day, now)
+        assertEquals(day, tt.localDate(at))
+        assertTrue(at <= now)
+        assertTrue(tt.atDayKeepingTime(tt.localDate(now), now + 3_600_000L) <= System.currentTimeMillis())
+    }
+
+    @Test
     fun numbersParse() {
         assertEquals(1200.0, parseNumber("1,200")!!, 0.0)
         assertEquals(120000.0, parseNumber("1,20,000")!!, 0.0)

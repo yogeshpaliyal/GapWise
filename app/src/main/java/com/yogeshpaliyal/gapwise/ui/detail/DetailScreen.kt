@@ -90,7 +90,8 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
     val snackbar = remember { SnackbarHostState() }
     var menu by remember { mutableStateOf(false) }
     var writingTag by remember { mutableStateOf(false) }
-    var addingPast by remember { mutableStateOf(false) }
+    /** Adding a past log: when it starts (a day tapped on the calendar, or yesterday). */
+    var pastAt by remember { mutableStateOf<Long?>(null) }
     var editing by remember { mutableStateOf<LogEntity?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -191,7 +192,7 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
             Modifier.padding(padding).fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
         ) {
-            item { Header(item, color, onLog = { vm.logNow() }, onPast = { addingPast = true }) }
+            item { Header(item, color, onLog = { vm.logNow() }, onPast = { pastAt = System.currentTimeMillis() - DAY_MS }) }
             item { Spacer(Modifier.height(16.dp)) }
             item { RhythmCard(item) }
             if (item.rhythm.gaps.isNotEmpty()) {
@@ -215,7 +216,24 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
             item { Spacer(Modifier.height(16.dp)) }
             item { InfoCard(L10n.s(R.string.card_year)) { YearView(item.item.logs, color) } }
             item { Spacer(Modifier.height(16.dp)) }
-            item { InfoCard(L10n.s(R.string.card_calendar)) { LogCalendar(item.item.logs, color) } }
+            item {
+                InfoCard(L10n.s(R.string.card_calendar)) {
+                    // A logged day opens its entry; an empty one adds a log on that day.
+                    LogCalendar(item.item.logs, color, onDay = { day ->
+                        val onDay = item.item.logs.filter { log ->
+                            val start = TimeText.localDate(log.startAt)
+                            val end = log.endAt?.let { TimeText.localDate(it) } ?: start
+                            !day.isBefore(start) && !day.isAfter(end)
+                        }
+                        val existing = onDay.maxByOrNull { it.startAt }
+                        if (existing != null) {
+                            editing = existing
+                        } else {
+                            pastAt = TimeText.atDayKeepingTime(day, System.currentTimeMillis())
+                        }
+                    })
+                }
+            }
             item {
                 Column(Modifier.padding(top = 24.dp, bottom = 8.dp)) {
                     Text(L10n.s(R.string.history), style = MaterialTheme.typography.headlineSmall)
@@ -256,15 +274,16 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: DetailViewModel
     }
 
     val event = ui?.event
-    if (addingPast && event != null) {
+    val past = pastAt
+    if (past != null && event != null) {
         LogEditorSheet(
             title = L10n.s(R.string.log_past_time),
             multiDay = event.isMultiDay,
-            initialStart = System.currentTimeMillis() - DAY_MS,
+            initialStart = past,
             initialEnd = if (event.isMultiDay) System.currentTimeMillis() - DAY_MS else null,
             initialNote = null,
-            onDismiss = { addingPast = false },
-            onSave = { s, e, n, v -> vm.addLog(s, e, n, v); addingPast = false },
+            onDismiss = { pastAt = null },
+            onSave = { s, e, n, v -> vm.addLog(s, e, n, v); pastAt = null },
             valueMode = event.valueMode,
             valueUnit = event.valueUnit,
         )
