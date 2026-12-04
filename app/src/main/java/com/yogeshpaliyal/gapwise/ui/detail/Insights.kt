@@ -176,7 +176,12 @@ fun LogCalendar(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifi
                                         "$dayNum",
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = if (date == today) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (on) Color.White else MaterialTheme.colorScheme.onSurface,
+                                        // Future days can't be logged, so they read as disabled.
+                                        color = when {
+                                            on -> Color.White
+                                            date.isAfter(today) -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                            else -> MaterialTheme.colorScheme.onSurface
+                                        },
                                     )
                                 }
                             }
