@@ -66,7 +66,7 @@
     <string name="layout">मांडणी</string>
     <string name="layout_cards">कार्ड</string>
     <string name="layout_list">यादी</string>
-    <string name="show_hidden">लपवलेले इव्हेंट दाखवा</string>
+    <string name="show_hidden">संग्रहित दाखवा</string>
     <string name="snack_ended_short">संपले</string>
     <string name="snack_logged_short">लॉग केले</string>
     <string name="back">मागे</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">वर पिन करा</string>
     <string name="resume">पुन्हा सुरू करा</string>
     <string name="pause_menu">थांबवा (प्रवास, दुखापत…)</string>
-    <string name="unhide">दाखवा</string>
-    <string name="hide_from_home">होमवरून लपवा</string>
+    <string name="unhide">संग्रहातून काढा</string>
+    <string name="hide_from_home">संग्रहित करा</string>
     <string name="share">शेअर करा</string>
     <string name="delete">हटवा</string>
     <string name="card_gaps">लॉगमधील वेळ</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d नेहमीची वेळ उलटून</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d लपवलेला</item>
-        <item quantity="other">%d लपवलेले</item>
+        <item quantity="one">%d संग्रहित</item>
+        <item quantity="other">%d संग्रहित</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">हे आणखी %d वेळा लॉग करा, मग तुम्ही साधारण किती वेळा करता हे GapWise शिकेल.</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">खाते नाही, जाहिराती नाहीत. निनावी वापर आकडेवारी फक्त कोणती फीचर वापरली जातात ते दाखवते, तुम्ही काय ट्रॅक करता ते कधीच नाही, आणि ती खाली बंद करता येते. स्वतःच्या Google Drive वर बॅकअप घेतल्याशिवाय तुमचा डेटा या फोनवरच राहतो.</string>
     <string name="analytics_setting">निनावी वापर आकडेवारी शेअर करा</string>
     <string name="analytics_setting_hint">कोणती फीचर किती वेळा वापरली जातात, Firebase द्वारे. तुमचे आयटम, नोट, तारखा किंवा संख्या कधीच नाहीत.</string>
+    <string name="view_archived">संग्रहित पहा (%d)</string>
+    <string name="hide_archived">संग्रहित लपवा</string>
 </resources>

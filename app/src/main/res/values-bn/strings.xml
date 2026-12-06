@@ -66,7 +66,7 @@
     <string name="layout">লেআউট</string>
     <string name="layout_cards">কার্ড</string>
     <string name="layout_list">তালিকা</string>
-    <string name="show_hidden">লুকানো ইভেন্ট দেখান</string>
+    <string name="show_hidden">আর্কাইভ করা দেখান</string>
     <string name="snack_ended_short">শেষ হলো</string>
     <string name="snack_logged_short">লগ হলো</string>
     <string name="back">ফিরে যান</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">উপরে পিন করুন</string>
     <string name="resume">আবার চালু করুন</string>
     <string name="pause_menu">বিরতি (ভ্রমণ, চোট…)</string>
-    <string name="unhide">দেখান</string>
-    <string name="hide_from_home">হোম থেকে লুকান</string>
+    <string name="unhide">আর্কাইভ থেকে সরান</string>
+    <string name="hide_from_home">আর্কাইভ করুন</string>
     <string name="share">শেয়ার</string>
     <string name="delete">মুছুন</string>
     <string name="card_gaps">লগের মধ্যে সময়</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%dটি সাধারণ সময় পেরিয়েছে</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%dটি লুকানো</item>
-        <item quantity="other">%dটি লুকানো</item>
+        <item quantity="one">%dটি আর্কাইভ করা</item>
+        <item quantity="other">%dটি আর্কাইভ করা</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">আরও %d বার লগ করুন, GapWise শিখে নেবে আপনি সাধারণত কত ঘন ঘন এটি করেন।</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই। বেনামি ব্যবহারের পরিসংখ্যান শুধু দেখায় কোন ফিচার ব্যবহার হয়, কখনও নয় আপনি কী ট্র্যাক করেন, আর নিচে এটি বন্ধ করতে পারেন। নিজের Google Drive-এ ব্যাকআপ না নিলে আপনার ডেটা এই ফোনেই থাকে।</string>
     <string name="analytics_setting">বেনামি ব্যবহারের পরিসংখ্যান শেয়ার করুন</string>
     <string name="analytics_setting_hint">কোন ফিচার কতবার ব্যবহার হয়, Firebase-এর মাধ্যমে। আপনার আইটেম, নোট, তারিখ বা সংখ্যা কখনও নয়।</string>
+    <string name="view_archived">আর্কাইভ দেখুন (%d)</string>
+    <string name="hide_archived">আর্কাইভ লুকান</string>
 </resources>

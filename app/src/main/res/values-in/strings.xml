@@ -66,7 +66,7 @@
     <string name="layout">Tata letak</string>
     <string name="layout_cards">Kartu</string>
     <string name="layout_list">Daftar</string>
-    <string name="show_hidden">Tampilkan acara tersembunyi</string>
+    <string name="show_hidden">Tampilkan yang diarsipkan</string>
     <string name="snack_ended_short">Diakhiri</string>
     <string name="snack_logged_short">Dicatat</string>
     <string name="back">Kembali</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">Sematkan di atas</string>
     <string name="resume">Lanjutkan</string>
     <string name="pause_menu">Jeda (bepergian, cedera…)</string>
-    <string name="unhide">Tampilkan</string>
-    <string name="hide_from_home">Sembunyikan dari beranda</string>
+    <string name="unhide">Batalkan arsip</string>
+    <string name="hide_from_home">Arsipkan</string>
     <string name="share">Bagikan</string>
     <string name="delete">Hapus</string>
     <string name="card_gaps">Jarak antar catatan</string>
@@ -372,7 +372,7 @@
         <item quantity="other">%d lewat dari biasanya</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="other">%d tersembunyi</item>
+        <item quantity="other">%d diarsipkan</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="other">Catat %d kali lagi dan GapWise akan mempelajari seberapa sering Anda biasanya melakukannya.</item>
@@ -581,4 +581,6 @@
     <string name="privacy_body_analytics">Tanpa akun, tanpa iklan. Statistik penggunaan anonim hanya menunjukkan fitur mana yang dipakai, tidak pernah apa yang kamu catat, dan bisa dimatikan di bawah. Datamu tetap di ponsel ini, kecuali kamu mencadangkannya ke Google Drive milikmu.</string>
     <string name="analytics_setting">Bagikan statistik penggunaan anonim</string>
     <string name="analytics_setting_hint">Fitur mana yang dipakai dan seberapa sering, lewat Firebase. Tidak pernah item, catatan, tanggal, atau angkamu.</string>
+    <string name="view_archived">Lihat arsip (%d)</string>
+    <string name="hide_archived">Sembunyikan arsip</string>
 </resources>

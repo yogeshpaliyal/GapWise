@@ -66,7 +66,7 @@
     <string name="layout">Affichage</string>
     <string name="layout_cards">Cartes</string>
     <string name="layout_list">Liste</string>
-    <string name="show_hidden">Afficher les événements masqués</string>
+    <string name="show_hidden">Afficher les archivés</string>
     <string name="snack_ended_short">Terminé</string>
     <string name="snack_logged_short">Noté</string>
     <string name="back">Retour</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">Épingler en haut</string>
     <string name="resume">Reprendre</string>
     <string name="pause_menu">Mettre en pause (voyage, blessure…)</string>
-    <string name="unhide">Afficher</string>
-    <string name="hide_from_home">Masquer de l\'accueil</string>
+    <string name="unhide">Désarchiver</string>
+    <string name="hide_from_home">Archiver</string>
     <string name="share">Partager</string>
     <string name="delete">Supprimer</string>
     <string name="card_gaps">Temps entre les fois</string>
@@ -390,9 +390,9 @@
         <item quantity="other">%d au-delà de l\'habitude</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d masqué</item>
-        <item quantity="many">%d masqués</item>
-        <item quantity="other">%d masqués</item>
+        <item quantity="one">%d archivé</item>
+        <item quantity="many">%d archivés</item>
+        <item quantity="other">%d archivés</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Notez-le encore %d fois et GapWise apprendra à quelle fréquence vous le faites.</item>
@@ -661,4 +661,6 @@
     <string name="privacy_body_analytics">Pas de compte, pas de pub. Des statistiques d\'usage anonymes indiquent quelles fonctions servent, jamais ce que vous suivez, et vous pouvez les désactiver ci-dessous. Vos données restent sur ce téléphone, sauf si vous les sauvegardez dans votre propre Google Drive.</string>
     <string name="analytics_setting">Partager des statistiques d\'usage anonymes</string>
     <string name="analytics_setting_hint">Quelles fonctions servent et à quelle fréquence, via Firebase. Jamais vos éléments, notes, dates ou nombres.</string>
+    <string name="view_archived">Voir les archivés (%d)</string>
+    <string name="hide_archived">Masquer les archivés</string>
 </resources>

@@ -66,7 +66,7 @@
     <string name="layout">ਲੇਆਉਟ</string>
     <string name="layout_cards">ਕਾਰਡ</string>
     <string name="layout_list">ਸੂਚੀ</string>
-    <string name="show_hidden">ਲੁਕਾਏ ਇਵੈਂਟ ਦਿਖਾਓ</string>
+    <string name="show_hidden">ਆਰਕਾਈਵ ਕੀਤੇ ਦਿਖਾਓ</string>
     <string name="snack_ended_short">ਖ਼ਤਮ ਹੋਇਆ</string>
     <string name="snack_logged_short">ਲੌਗ ਹੋਇਆ</string>
     <string name="back">ਪਿੱਛੇ</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">ਉੱਪਰ ਪਿੰਨ ਕਰੋ</string>
     <string name="resume">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="pause_menu">ਰੋਕੋ (ਸਫ਼ਰ, ਸੱਟ…)</string>
-    <string name="unhide">ਦਿਖਾਓ</string>
-    <string name="hide_from_home">ਹੋਮ ਤੋਂ ਲੁਕਾਓ</string>
+    <string name="unhide">ਆਰਕਾਈਵ ਤੋਂ ਹਟਾਓ</string>
+    <string name="hide_from_home">ਆਰਕਾਈਵ ਕਰੋ</string>
     <string name="share">ਸਾਂਝਾ ਕਰੋ</string>
     <string name="delete">ਮਿਟਾਓ</string>
     <string name="card_gaps">ਲੌਗਾਂ ਵਿਚਕਾਰ ਸਮਾਂ</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d ਦਾ ਆਮ ਸਮਾਂ ਲੰਘਿਆ</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d ਲੁਕਾਇਆ</item>
-        <item quantity="other">%d ਲੁਕਾਏ</item>
+        <item quantity="one">%d ਆਰਕਾਈਵ ਕੀਤਾ</item>
+        <item quantity="other">%d ਆਰਕਾਈਵ ਕੀਤੇ</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ਇਸਨੂੰ %d ਵਾਰ ਹੋਰ ਲੌਗ ਕਰੋ, ਫਿਰ GapWise ਸਿੱਖ ਲਵੇਗਾ ਕਿ ਤੁਸੀਂ ਆਮ ਤੌਰ \'ਤੇ ਕਿੰਨੀ ਵਾਰ ਕਰਦੇ ਹੋ।</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">ਕੋਈ ਖਾਤਾ ਨਹੀਂ, ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ। ਗੁਮਨਾਮ ਵਰਤੋਂ ਅੰਕੜੇ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਹਨ ਕਿ ਕਿਹੜੇ ਫ਼ੀਚਰ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਕਦੇ ਇਹ ਨਹੀਂ ਕਿ ਤੁਸੀਂ ਕੀ ਟਰੈਕ ਕਰਦੇ ਹੋ, ਅਤੇ ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਹੇਠਾਂ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ। ਜਦ ਤੱਕ ਤੁਸੀਂ ਆਪਣੇ Google Drive \'ਤੇ ਬੈਕਅੱਪ ਨਹੀਂ ਲੈਂਦੇ, ਤੁਹਾਡਾ ਡਾਟਾ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।</string>
     <string name="analytics_setting">ਗੁਮਨਾਮ ਵਰਤੋਂ ਅੰਕੜੇ ਸਾਂਝੇ ਕਰੋ</string>
     <string name="analytics_setting_hint">ਕਿਹੜੇ ਫ਼ੀਚਰ ਕਿੰਨੀ ਵਾਰ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, Firebase ਰਾਹੀਂ। ਤੁਹਾਡੀਆਂ ਆਈਟਮਾਂ, ਨੋਟ, ਤਾਰੀਖ਼ਾਂ ਜਾਂ ਨੰਬਰ ਕਦੇ ਨਹੀਂ।</string>
+    <string name="view_archived">ਆਰਕਾਈਵ ਵੇਖੋ (%d)</string>
+    <string name="hide_archived">ਆਰਕਾਈਵ ਲੁਕਾਓ</string>
 </resources>

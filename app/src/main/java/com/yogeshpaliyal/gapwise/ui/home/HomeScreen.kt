@@ -81,6 +81,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.ui.draw.alpha
+import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -199,7 +202,12 @@ fun HomeScreen(
                     L10n.s(R.string.empty_title),
                     L10n.s(R.string.empty_body),
                 )
-                state.events.isEmpty() -> EmptyState(L10n.s(R.string.no_match_title), L10n.s(R.string.no_match_body))
+                state.events.isEmpty() -> Box(Modifier.fillMaxSize()) {
+                    EmptyState(L10n.s(R.string.no_match_title), L10n.s(R.string.no_match_body))
+                    if (state.hiddenCount > 0) {
+                        ArchivedToggle(state.hiddenCount, state.filters.showHidden, vm::toggleHidden, Modifier.align(Alignment.BottomCenter).padding(bottom = 120.dp))
+                    }
+                }
                 else -> LazyVerticalGrid(
                     columns = if (state.filters.grid) GridCells.Adaptive(minSize = 164.dp) else GridCells.Fixed(1),
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
@@ -220,10 +228,19 @@ fun HomeScreen(
                         }
                     }
                     items(rest, key = { it.event.id }) { ui ->
+                        // Archived items (shown on request) are dimmed so they stand apart.
+                        val mod = Modifier.animateItem().then(if (ui.event.hidden) Modifier.alpha(0.55f) else Modifier)
                         if (state.filters.grid) {
-                            EventTile(ui, now, onLog = { vm.log(ui) }, onOpen = { onOpen(ui.event.id) }, modifier = Modifier.animateItem())
+                            EventTile(ui, now, onLog = { vm.log(ui) }, onOpen = { onOpen(ui.event.id) }, modifier = mod)
                         } else {
-                            EventRow(ui, now, onLog = { vm.log(ui) }, onOpen = { onOpen(ui.event.id) }, modifier = Modifier.animateItem())
+                            EventRow(ui, now, onLog = { vm.log(ui) }, onOpen = { onOpen(ui.event.id) }, modifier = mod)
+                        }
+                    }
+                    if (state.hiddenCount > 0) {
+                        item(key = "archived", span = { GridItemSpan(maxLineSpan) }) {
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                ArchivedToggle(state.hiddenCount, state.filters.showHidden, vm::toggleHidden)
+                            }
                         }
                     }
                     item(key = "hint", span = { GridItemSpan(maxLineSpan) }) {
@@ -333,6 +350,16 @@ private fun ViewOptions(state: HomeState, vm: HomeViewModel) {
                 Switch(checked = state.filters.showHidden, onCheckedChange = { vm.toggleHidden() })
             }
         }
+    }
+}
+
+/** Shows or hides archived items in place. */
+@Composable
+private fun ArchivedToggle(count: Int, showing: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick = onToggle, modifier = modifier) {
+        Icon(Icons.Outlined.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(if (showing) L10n.s(R.string.hide_archived) else L10n.s(R.string.view_archived, count))
     }
 }
 

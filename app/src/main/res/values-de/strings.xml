@@ -66,7 +66,7 @@
     <string name="layout">Ansicht</string>
     <string name="layout_cards">Karten</string>
     <string name="layout_list">Liste</string>
-    <string name="show_hidden">Ausgeblendete Ereignisse zeigen</string>
+    <string name="show_hidden">Archivierte anzeigen</string>
     <string name="snack_ended_short">Beendet</string>
     <string name="snack_logged_short">Eingetragen</string>
     <string name="back">Zurück</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">Oben anheften</string>
     <string name="resume">Fortsetzen</string>
     <string name="pause_menu">Pausieren (Reise, Verletzung…)</string>
-    <string name="unhide">Einblenden</string>
-    <string name="hide_from_home">Auf der Startseite ausblenden</string>
+    <string name="unhide">Aus dem Archiv holen</string>
+    <string name="hide_from_home">Archivieren</string>
     <string name="share">Teilen</string>
     <string name="delete">Löschen</string>
     <string name="card_gaps">Zeit zwischen Einträgen</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d über dem Üblichen</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d ausgeblendet</item>
-        <item quantity="other">%d ausgeblendet</item>
+        <item quantity="one">%d archiviert</item>
+        <item quantity="other">%d archiviert</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Trag es noch %d Mal ein, dann lernt GapWise, wie oft du es normalerweise machst.</item>
@@ -621,4 +621,6 @@
     <string name="privacy_body_analytics">Kein Konto, keine Werbung. Anonyme Nutzungsstatistiken zeigen, welche Funktionen genutzt werden, nie, was du festhältst, und du kannst sie unten ausschalten. Deine Daten bleiben auf diesem Handy, außer du sicherst sie in deinem eigenen Google Drive.</string>
     <string name="analytics_setting">Anonyme Nutzungsstatistik teilen</string>
     <string name="analytics_setting_hint">Welche Funktionen wie oft genutzt werden, über Firebase. Nie deine Einträge, Notizen, Daten oder Zahlen.</string>
+    <string name="view_archived">Archiv ansehen (%d)</string>
+    <string name="hide_archived">Archivierte ausblenden</string>
 </resources>

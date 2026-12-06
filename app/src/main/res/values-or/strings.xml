@@ -66,7 +66,7 @@
     <string name="layout">ଲେଆଉଟ</string>
     <string name="layout_cards">କାର୍ଡ</string>
     <string name="layout_list">ତାଲିକା</string>
-    <string name="show_hidden">ଲୁଚା ଇଭେଣ୍ଟ ଦେଖାନ୍ତୁ</string>
+    <string name="show_hidden">ଆର୍କାଇଭ ହୋଇଥିବା ଦେଖାନ୍ତୁ</string>
     <string name="snack_ended_short">ଶେଷ ହେଲା</string>
     <string name="snack_logged_short">ଲଗ ହେଲା</string>
     <string name="back">ପଛକୁ</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">ଉପରେ ପିନ କରନ୍ତୁ</string>
     <string name="resume">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="pause_menu">ବିରତି (ଯାତ୍ରା, ଆଘାତ…)</string>
-    <string name="unhide">ଦେଖାନ୍ତୁ</string>
-    <string name="hide_from_home">ହୋମରୁ ଲୁଚାନ୍ତୁ</string>
+    <string name="unhide">ଆର୍କାଇଭରୁ ବାହାର କରନ୍ତୁ</string>
+    <string name="hide_from_home">ଆର୍କାଇଭ କରନ୍ତୁ</string>
     <string name="share">ସେୟାର କରନ୍ତୁ</string>
     <string name="delete">ଡିଲିଟ କରନ୍ତୁ</string>
     <string name="card_gaps">ଲଗ ମଧ୍ୟରେ ସମୟ</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d ସାଧାରଣ ସମୟ ଅତିକ୍ରମ</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d ଲୁଚା</item>
-        <item quantity="other">%d ଲୁଚା</item>
+        <item quantity="one">%d ଆର୍କାଇଭ ହୋଇଛି</item>
+        <item quantity="other">%d ଆର୍କାଇଭ ହୋଇଛି</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ଏହାକୁ ଆଉ %d ଥର ଲଗ କରନ୍ତୁ, ଆପଣ ସାଧାରଣତଃ କେତେ ଥର କରନ୍ତି GapWise ଶିଖିଯିବ।</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">ଆକାଉଣ୍ଟ ନାହିଁ, ବିଜ୍ଞାପନ ନାହିଁ। ଅଜ୍ଞାତ ବ୍ୟବହାର ପରିସଂଖ୍ୟାନ କେବଳ କେଉଁ ଫିଚର ବ୍ୟବହାର ହୁଏ ଦେଖାଏ, ଆପଣ କ\'ଣ ଟ୍ରାକ କରନ୍ତି ତାହା କେବେ ନୁହେଁ, ଓ ଆପଣ ତଳେ ଏହାକୁ ବନ୍ଦ କରିପାରିବେ। ନିଜ Google Drive ରେ ବ୍ୟାକଅପ ନନେଲେ ଆପଣଙ୍କ ଡାଟା ଏହି ଫୋନରେ ହିଁ ରହେ।</string>
     <string name="analytics_setting">ଅଜ୍ଞାତ ବ୍ୟବହାର ପରିସଂଖ୍ୟାନ ସେୟାର କରନ୍ତୁ</string>
     <string name="analytics_setting_hint">କେଉଁ ଫିଚର କେତେ ଥର ବ୍ୟବହାର ହୁଏ, Firebase ମାଧ୍ୟମରେ। ଆପଣଙ୍କ ଆଇଟମ, ନୋଟ, ତାରିଖ କିମ୍ବା ସଂଖ୍ୟା କେବେ ନୁହେଁ।</string>
+    <string name="view_archived">ଆର୍କାଇଭ ଦେଖନ୍ତୁ (%d)</string>
+    <string name="hide_archived">ଆର୍କାଇଭ ଲୁଚାନ୍ତୁ</string>
 </resources>

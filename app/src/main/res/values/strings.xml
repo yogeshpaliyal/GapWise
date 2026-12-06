@@ -71,7 +71,7 @@
     <string name="layout">Layout</string>
     <string name="layout_cards">Cards</string>
     <string name="layout_list">List</string>
-    <string name="show_hidden">Show hidden events</string>
+    <string name="show_hidden">Show archived</string>
     <string name="snack_ended_short">Ended</string>
     <string name="snack_logged_short">Logged</string>
     <string name="back">Back</string>
@@ -81,8 +81,8 @@
     <string name="pin_to_top">Pin to top</string>
     <string name="resume">Resume</string>
     <string name="pause_menu">Pause (travel, injury…)</string>
-    <string name="unhide">Unhide</string>
-    <string name="hide_from_home">Hide from home</string>
+    <string name="unhide">Unarchive</string>
+    <string name="hide_from_home">Archive</string>
     <string name="share">Share</string>
     <string name="delete">Delete</string>
     <string name="card_gaps">Time between logs</string>
@@ -388,8 +388,8 @@
         <item quantity="other">%d past your usual</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d hidden</item>
-        <item quantity="other">%d hidden</item>
+        <item quantity="one">%d archived</item>
+        <item quantity="other">%d archived</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Log this %d more time and GapWise will learn how often you usually do it.</item>
@@ -628,4 +628,6 @@
     <string name="privacy_body_analytics">No account, no ads. Anonymous usage stats show which features get used, never what you track, and you can turn them off below. Your data stays on this phone unless you back it up to your own Google Drive.</string>
     <string name="analytics_setting">Share anonymous usage stats</string>
     <string name="analytics_setting_hint">Which features get used and how often, through Firebase. Never your items, notes, dates or numbers.</string>
+    <string name="view_archived">View archived (%d)</string>
+    <string name="hide_archived">Hide archived</string>
 </resources>

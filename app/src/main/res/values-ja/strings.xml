@@ -66,7 +66,7 @@
     <string name="layout">表示</string>
     <string name="layout_cards">カード</string>
     <string name="layout_list">リスト</string>
-    <string name="show_hidden">非表示の項目を表示</string>
+    <string name="show_hidden">アーカイブを表示</string>
     <string name="snack_ended_short">終了しました</string>
     <string name="snack_logged_short">記録しました</string>
     <string name="back">戻る</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">上に固定</string>
     <string name="resume">再開</string>
     <string name="pause_menu">一時停止（旅行、けがなど）</string>
-    <string name="unhide">表示する</string>
-    <string name="hide_from_home">ホームで非表示</string>
+    <string name="unhide">アーカイブ解除</string>
+    <string name="hide_from_home">アーカイブ</string>
     <string name="share">共有</string>
     <string name="delete">削除</string>
     <string name="card_gaps">記録の間隔</string>
@@ -372,7 +372,7 @@
         <item quantity="other">いつもより経過 %d件</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="other">%d件を非表示</item>
+        <item quantity="other">%d件をアーカイブ済み</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="other">あと%d回記録すると、GapWiseがいつもの頻度を学習します。</item>
@@ -581,4 +581,6 @@
     <string name="privacy_body_analytics">アカウント不要、広告なし。匿名の利用統計はどの機能が使われているかだけを示し、何を記録しているかは一切含みません。下でオフにできます。ご自身の Google Drive にバックアップしない限り、データはこのスマートフォンにだけ保存されます。</string>
     <string name="analytics_setting">匿名の利用統計を送信</string>
     <string name="analytics_setting_hint">どの機能がどれくらい使われているかを Firebase で集計します。項目名、メモ、日付、数値は一切送信しません。</string>
+    <string name="view_archived">アーカイブを見る（%d）</string>
+    <string name="hide_archived">アーカイブを隠す</string>
 </resources>

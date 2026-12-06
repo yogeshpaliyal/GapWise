@@ -66,7 +66,7 @@
     <string name="layout">લેઆઉટ</string>
     <string name="layout_cards">કાર્ડ</string>
     <string name="layout_list">યાદી</string>
-    <string name="show_hidden">છુપાવેલી ઇવેન્ટ બતાવો</string>
+    <string name="show_hidden">આર્કાઇવ કરેલી બતાવો</string>
     <string name="snack_ended_short">પૂરું થયું</string>
     <string name="snack_logged_short">લૉગ થયું</string>
     <string name="back">પાછા</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">ઉપર પિન કરો</string>
     <string name="resume">ફરી શરૂ કરો</string>
     <string name="pause_menu">થોભાવો (મુસાફરી, ઈજા…)</string>
-    <string name="unhide">બતાવો</string>
-    <string name="hide_from_home">હોમમાંથી છુપાવો</string>
+    <string name="unhide">આર્કાઇવમાંથી કાઢો</string>
+    <string name="hide_from_home">આર્કાઇવ કરો</string>
     <string name="share">શેર કરો</string>
     <string name="delete">કાઢી નાખો</string>
     <string name="card_gaps">લૉગ વચ્ચેનો સમય</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d સામાન્ય સમય વીતી ગયો</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d છુપાવેલી</item>
-        <item quantity="other">%d છુપાવેલી</item>
+        <item quantity="one">%d આર્કાઇવ કરેલી</item>
+        <item quantity="other">%d આર્કાઇવ કરેલી</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">આને %d વાર વધુ લૉગ કરો, પછી તમે સામાન્ય રીતે કેટલી વાર કરો છો તે GapWise શીખી લેશે.</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">એકાઉન્ટ નહીં, જાહેરાત નહીં. અનામી ઉપયોગના આંકડા ફક્ત કયા ફીચર વપરાય છે તે બતાવે છે, તમે શું ટ્રૅક કરો છો તે ક્યારેય નહીં, અને તમે તેને નીચે બંધ કરી શકો છો. પોતાના Google Drive પર બૅકઅપ ન લો ત્યાં સુધી તમારો ડેટા આ ફોનમાં જ રહે છે.</string>
     <string name="analytics_setting">અનામી ઉપયોગના આંકડા શેર કરો</string>
     <string name="analytics_setting_hint">કયા ફીચર કેટલી વાર વપરાય છે, Firebase દ્વારા. તમારી આઇટમ, નોંધ, તારીખો કે સંખ્યાઓ ક્યારેય નહીં.</string>
+    <string name="view_archived">આર્કાઇવ જુઓ (%d)</string>
+    <string name="hide_archived">આર્કાઇવ છુપાવો</string>
 </resources>

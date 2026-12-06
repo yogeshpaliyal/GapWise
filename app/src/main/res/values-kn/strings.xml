@@ -66,7 +66,7 @@
     <string name="layout">ಲೇಔಟ್</string>
     <string name="layout_cards">ಕಾರ್ಡ್‌ಗಳು</string>
     <string name="layout_list">ಪಟ್ಟಿ</string>
-    <string name="show_hidden">ಮರೆಮಾಡಿದ ಈವೆಂಟ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="show_hidden">ಆರ್ಕೈವ್ ಮಾಡಿದವನ್ನು ತೋರಿಸಿ</string>
     <string name="snack_ended_short">ಮುಗಿಯಿತು</string>
     <string name="snack_logged_short">ಲಾಗ್ ಆಯಿತು</string>
     <string name="back">ಹಿಂದೆ</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">ಮೇಲೆ ಪಿನ್ ಮಾಡಿ</string>
     <string name="resume">ಮುಂದುವರಿಸಿ</string>
     <string name="pause_menu">ವಿರಾಮ (ಪ್ರವಾಸ, ಗಾಯ…)</string>
-    <string name="unhide">ತೋರಿಸಿ</string>
-    <string name="hide_from_home">ಹೋಮ್‌ನಿಂದ ಮರೆಮಾಡಿ</string>
+    <string name="unhide">ಆರ್ಕೈವ್‌ನಿಂದ ತೆಗೆಯಿರಿ</string>
+    <string name="hide_from_home">ಆರ್ಕೈವ್ ಮಾಡಿ</string>
     <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="delete">ಅಳಿಸಿ</string>
     <string name="card_gaps">ಲಾಗ್‌ಗಳ ನಡುವಿನ ಸಮಯ</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d ಸಾಮಾನ್ಯ ಸಮಯ ಮೀರಿವೆ</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d ಮರೆಮಾಡಲಾಗಿದೆ</item>
-        <item quantity="other">%d ಮರೆಮಾಡಲಾಗಿದೆ</item>
+        <item quantity="one">%d ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ</item>
+        <item quantity="other">%d ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ಇದನ್ನು ಇನ್ನೂ %d ಬಾರಿ ಲಾಗ್ ಮಾಡಿ, ನೀವು ಸಾಮಾನ್ಯವಾಗಿ ಎಷ್ಟು ಬಾರಿ ಮಾಡುತ್ತೀರಿ ಎಂದು GapWise ಕಲಿಯುತ್ತದೆ.</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">ಖಾತೆ ಇಲ್ಲ, ಜಾಹೀರಾತು ಇಲ್ಲ. ಅನಾಮಧೇಯ ಬಳಕೆ ಅಂಕಿಅಂಶಗಳು ಯಾವ ವೈಶಿಷ್ಟ್ಯಗಳು ಬಳಕೆಯಾಗುತ್ತವೆ ಎಂಬುದನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ, ನೀವು ಏನು ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತೀರಿ ಎಂದು ಎಂದಿಗೂ ಅಲ್ಲ, ಅವನ್ನು ಕೆಳಗೆ ಆಫ್ ಮಾಡಬಹುದು. ನಿಮ್ಮ ಸ್ವಂತ Google Drive ಗೆ ಬ್ಯಾಕಪ್ ಮಾಡದ ಹೊರತು ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
     <string name="analytics_setting">ಅನಾಮಧೇಯ ಬಳಕೆ ಅಂಕಿಅಂಶ ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="analytics_setting_hint">ಯಾವ ವೈಶಿಷ್ಟ್ಯಗಳು ಎಷ್ಟು ಬಾರಿ ಬಳಕೆಯಾಗುತ್ತವೆ, Firebase ಮೂಲಕ. ನಿಮ್ಮ ಐಟಂಗಳು, ಟಿಪ್ಪಣಿಗಳು, ದಿನಾಂಕಗಳು ಅಥವಾ ಸಂಖ್ಯೆಗಳು ಎಂದಿಗೂ ಅಲ್ಲ.</string>
+    <string name="view_archived">ಆರ್ಕೈವ್ ನೋಡಿ (%d)</string>
+    <string name="hide_archived">ಆರ್ಕೈವ್ ಮರೆಮಾಡಿ</string>
 </resources>

@@ -66,7 +66,7 @@
     <string name="layout">लेआउट</string>
     <string name="layout_cards">कार्ड</string>
     <string name="layout_list">सूची</string>
-    <string name="show_hidden">छिपे इवेंट दिखाएँ</string>
+    <string name="show_hidden">संग्रहित दिखाएँ</string>
     <string name="snack_ended_short">खत्म किया</string>
     <string name="snack_logged_short">दर्ज किया</string>
     <string name="back">वापस</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">ऊपर पिन करें</string>
     <string name="resume">फिर से शुरू करें</string>
     <string name="pause_menu">रोकें (यात्रा, चोट…)</string>
-    <string name="unhide">दिखाएँ</string>
-    <string name="hide_from_home">होम से छिपाएँ</string>
+    <string name="unhide">संग्रह से निकालें</string>
+    <string name="hide_from_home">संग्रहित करें</string>
     <string name="share">शेयर करें</string>
     <string name="delete">हटाएँ</string>
     <string name="card_gaps">दो बार के बीच का समय</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d सामान्य से ज़्यादा</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d छिपा हुआ</item>
-        <item quantity="other">%d छिपे हुए</item>
+        <item quantity="one">%d संग्रहित</item>
+        <item quantity="other">%d संग्रहित</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">इसे %d बार और दर्ज करें, फिर GapWise समझ जाएगा कि आप इसे आमतौर पर कितनी बार करते हैं।</item>
@@ -621,4 +621,6 @@
     <string name="privacy_body_analytics">कोई अकाउंट नहीं, कोई विज्ञापन नहीं। गुमनाम उपयोग आँकड़े बताते हैं कि कौन-से फ़ीचर इस्तेमाल होते हैं, कभी यह नहीं कि आप क्या ट्रैक करते हैं, और आप इन्हें नीचे बंद कर सकते हैं। जब तक आप अपने Google Drive पर बैकअप नहीं लेते, आपका डेटा इसी फ़ोन पर रहता है।</string>
     <string name="analytics_setting">गुमनाम उपयोग आँकड़े साझा करें</string>
     <string name="analytics_setting_hint">कौन-से फ़ीचर कितनी बार इस्तेमाल होते हैं, Firebase के ज़रिए। आपके आइटम, नोट, तारीखें या संख्याएँ कभी नहीं।</string>
+    <string name="view_archived">संग्रहित देखें (%d)</string>
+    <string name="hide_archived">संग्रहित छिपाएँ</string>
 </resources>

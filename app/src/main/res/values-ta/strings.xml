@@ -66,7 +66,7 @@
     <string name="layout">அமைப்பு</string>
     <string name="layout_cards">கார்டுகள்</string>
     <string name="layout_list">பட்டியல்</string>
-    <string name="show_hidden">மறைத்த நிகழ்வுகளைக் காட்டு</string>
+    <string name="show_hidden">காப்பகப்படுத்தியவற்றைக் காட்டு</string>
     <string name="snack_ended_short">முடிந்தது</string>
     <string name="snack_logged_short">பதிவானது</string>
     <string name="back">பின்செல்</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">மேலே பின் செய்</string>
     <string name="resume">மீண்டும் தொடங்கு</string>
     <string name="pause_menu">இடைநிறுத்து (பயணம், காயம்…)</string>
-    <string name="unhide">காட்டு</string>
-    <string name="hide_from_home">முகப்பிலிருந்து மறை</string>
+    <string name="unhide">காப்பகத்திலிருந்து நீக்கு</string>
+    <string name="hide_from_home">காப்பகப்படுத்து</string>
     <string name="share">பகிர்</string>
     <string name="delete">நீக்கு</string>
     <string name="card_gaps">பதிவுகளுக்கு இடையிலான நேரம்</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d வழக்கமான நேரம் கடந்தன</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d மறைக்கப்பட்டது</item>
-        <item quantity="other">%d மறைக்கப்பட்டன</item>
+        <item quantity="one">%d காப்பகப்படுத்தப்பட்டது</item>
+        <item quantity="other">%d காப்பகப்படுத்தப்பட்டன</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">இதை இன்னும் %d முறை பதிவு செய்யுங்கள், நீங்கள் வழக்கமாக எவ்வளவு அடிக்கடி செய்கிறீர்கள் என GapWise கற்கும்.</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">கணக்கு இல்லை, விளம்பரங்கள் இல்லை. அநாமதேய பயன்பாட்டுப் புள்ளிவிவரங்கள் எந்த அம்சங்கள் பயன்படுகின்றன என்பதை மட்டும் காட்டும், நீங்கள் எதைக் கண்காணிக்கிறீர்கள் என்பதை ஒருபோதும் அல்ல, அவற்றைக் கீழே அணைக்கலாம். உங்கள் சொந்த Google Drive இல் பேக்கப் எடுத்தால் தவிர, உங்கள் தரவு இந்த போனிலேயே இருக்கும்.</string>
     <string name="analytics_setting">அநாமதேய பயன்பாட்டுப் புள்ளிவிவரங்களைப் பகிர்</string>
     <string name="analytics_setting_hint">எந்த அம்சங்கள் எவ்வளவு அடிக்கடி பயன்படுகின்றன, Firebase மூலம். உங்கள் உருப்படிகள், குறிப்புகள், தேதிகள் அல்லது எண்கள் ஒருபோதும் இல்லை.</string>
+    <string name="view_archived">காப்பகத்தைப் பார் (%d)</string>
+    <string name="hide_archived">காப்பகத்தை மறை</string>
 </resources>

@@ -66,7 +66,7 @@
     <string name="layout">ലേഔട്ട്</string>
     <string name="layout_cards">കാർഡുകൾ</string>
     <string name="layout_list">ലിസ്റ്റ്</string>
-    <string name="show_hidden">മറച്ച ഇവന്റുകൾ കാണിക്കുക</string>
+    <string name="show_hidden">ആർക്കൈവ് ചെയ്തവ കാണിക്കുക</string>
     <string name="snack_ended_short">അവസാനിച്ചു</string>
     <string name="snack_logged_short">ലോഗ് ചെയ്തു</string>
     <string name="back">മടങ്ങുക</string>
@@ -76,8 +76,8 @@
     <string name="pin_to_top">മുകളിൽ പിൻ ചെയ്യുക</string>
     <string name="resume">വീണ്ടും തുടങ്ങുക</string>
     <string name="pause_menu">നിർത്തുക (യാത്ര, പരിക്ക്…)</string>
-    <string name="unhide">കാണിക്കുക</string>
-    <string name="hide_from_home">ഹോമിൽ നിന്ന് മറയ്ക്കുക</string>
+    <string name="unhide">ആർക്കൈവിൽ നിന്ന് മാറ്റുക</string>
+    <string name="hide_from_home">ആർക്കൈവ് ചെയ്യുക</string>
     <string name="share">പങ്കിടുക</string>
     <string name="delete">ഇല്ലാതാക്കുക</string>
     <string name="card_gaps">ലോഗുകൾക്കിടയിലെ സമയം</string>
@@ -381,8 +381,8 @@
         <item quantity="other">%d സാധാരണ സമയം കഴിഞ്ഞു</item>
     </plurals>
     <plurals name="hidden_count">
-        <item quantity="one">%d മറച്ചത്</item>
-        <item quantity="other">%d മറച്ചവ</item>
+        <item quantity="one">%d ആർക്കൈവ് ചെയ്തത്</item>
+        <item quantity="other">%d ആർക്കൈവ് ചെയ്തവ</item>
     </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ഇത് %d തവണ കൂടി ലോഗ് ചെയ്യുക, നിങ്ങൾ സാധാരണ എത്ര തവണ ചെയ്യുന്നുവെന്ന് GapWise പഠിക്കും.</item>
@@ -615,4 +615,6 @@
     <string name="privacy_body_analytics">അക്കൗണ്ടില്ല, പരസ്യങ്ങളില്ല. അജ്ഞാത ഉപയോഗ കണക്കുകൾ ഏതൊക്കെ ഫീച്ചറുകൾ ഉപയോഗിക്കുന്നു എന്ന് മാത്രം കാണിക്കും, നിങ്ങൾ എന്ത് ട്രാക്ക് ചെയ്യുന്നു എന്ന് ഒരിക്കലുമില്ല, അവ താഴെ ഓഫ് ചെയ്യാം. സ്വന്തം Google Drive-ൽ ബാക്കപ്പ് ചെയ്യാത്തിടത്തോളം നിങ്ങളുടെ ഡാറ്റ ഈ ഫോണിൽ തന്നെ നിൽക്കും.</string>
     <string name="analytics_setting">അജ്ഞാത ഉപയോഗ കണക്കുകൾ പങ്കിടുക</string>
     <string name="analytics_setting_hint">ഏതൊക്കെ ഫീച്ചറുകൾ എത്ര തവണ ഉപയോഗിക്കുന്നു, Firebase വഴി. നിങ്ങളുടെ ഇനങ്ങളോ കുറിപ്പുകളോ തീയതികളോ സംഖ്യകളോ ഒരിക്കലുമില്ല.</string>
+    <string name="view_archived">ആർക്കൈവ് കാണുക (%d)</string>
+    <string name="hide_archived">ആർക്കൈവ് മറയ്ക്കുക</string>
 </resources>
