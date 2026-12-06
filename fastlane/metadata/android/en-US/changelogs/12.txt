@@ -1,0 +1,2 @@
+• Archived items get their own screen
+• Fix stray brace in home options sheet
