@@ -338,7 +338,6 @@ private fun ViewOptions(state: HomeState, vm: HomeViewModel) {
                 modifier = Modifier.weight(1f),
             ) { Text(L10n.s(R.string.layout_list)) }
         }
-        }
     }
 }
 
