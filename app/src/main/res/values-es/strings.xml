@@ -66,7 +66,6 @@
     <string name="layout">Vista</string>
     <string name="layout_cards">Tarjetas</string>
     <string name="layout_list">Lista</string>
-    <string name="show_hidden">Mostrar archivados</string>
     <string name="snack_ended_short">Terminado</string>
     <string name="snack_logged_short">Registrado</string>
     <string name="back">Atrás</string>
@@ -389,11 +388,6 @@
         <item quantity="many">%d pasados de lo habitual</item>
         <item quantity="other">%d pasados de lo habitual</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d archivado</item>
-        <item quantity="many">%d archivados</item>
-        <item quantity="other">%d archivados</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Regístralo %d vez más y GapWise aprenderá cada cuánto lo sueles hacer.</item>
         <item quantity="many">Regístralo %d veces más y GapWise aprenderá cada cuánto lo sueles hacer.</item>
@@ -662,5 +656,7 @@
     <string name="analytics_setting">Compartir estadísticas de uso anónimas</string>
     <string name="analytics_setting_hint">Qué funciones se usan y con qué frecuencia, mediante Firebase. Nunca tus elementos, notas, fechas ni números.</string>
     <string name="view_archived">Ver archivados (%d)</string>
-    <string name="hide_archived">Ocultar archivados</string>
+    <string name="archived_title">Archivados</string>
+    <string name="archived_empty_title">Nada archivado</string>
+    <string name="archived_empty_body">Archiva un elemento desde su menú para quitarlo del inicio. Su historial se conserva aquí.</string>
 </resources>

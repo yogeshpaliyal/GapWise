@@ -79,9 +79,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.ui.draw.alpha
 import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material3.ToggleButton
@@ -111,6 +109,7 @@ fun HomeScreen(
     onOpen: (Long) -> Unit,
     onAdd: () -> Unit,
     onSettings: () -> Unit,
+    onArchived: () -> Unit = {},
     vm: HomeViewModel = viewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -205,7 +204,7 @@ fun HomeScreen(
                 state.events.isEmpty() -> Box(Modifier.fillMaxSize()) {
                     EmptyState(L10n.s(R.string.no_match_title), L10n.s(R.string.no_match_body))
                     if (state.hiddenCount > 0) {
-                        ArchivedToggle(state.hiddenCount, state.filters.showHidden, vm::toggleHidden, Modifier.align(Alignment.BottomCenter).padding(bottom = 120.dp))
+                        ArchivedLink(state.hiddenCount, onArchived, Modifier.align(Alignment.BottomCenter).padding(bottom = 120.dp))
                     }
                 }
                 else -> LazyVerticalGrid(
@@ -228,8 +227,7 @@ fun HomeScreen(
                         }
                     }
                     items(rest, key = { it.event.id }) { ui ->
-                        // Archived items (shown on request) are dimmed so they stand apart.
-                        val mod = Modifier.animateItem().then(if (ui.event.hidden) Modifier.alpha(0.55f) else Modifier)
+                        val mod = Modifier.animateItem()
                         if (state.filters.grid) {
                             EventTile(ui, now, onLog = { vm.log(ui) }, onOpen = { onOpen(ui.event.id) }, modifier = mod)
                         } else {
@@ -239,7 +237,7 @@ fun HomeScreen(
                     if (state.hiddenCount > 0) {
                         item(key = "archived", span = { GridItemSpan(maxLineSpan) }) {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                ArchivedToggle(state.hiddenCount, state.filters.showHidden, vm::toggleHidden)
+                                ArchivedLink(state.hiddenCount, onArchived)
                             }
                         }
                     }
@@ -340,26 +338,17 @@ private fun ViewOptions(state: HomeState, vm: HomeViewModel) {
                 modifier = Modifier.weight(1f),
             ) { Text(L10n.s(R.string.layout_list)) }
         }
-        if (state.hiddenCount > 0) {
-            Spacer(Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(L10n.s(R.string.show_hidden), style = MaterialTheme.typography.titleMedium)
-                    Text(L10n.p(R.plurals.hidden_count, state.hiddenCount), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = state.filters.showHidden, onCheckedChange = { vm.toggleHidden() })
-            }
         }
     }
 }
 
-/** Shows or hides archived items in place. */
+/** Opens the Archived screen. */
 @Composable
-private fun ArchivedToggle(count: Int, showing: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
-    TextButton(onClick = onToggle, modifier = modifier) {
+private fun ArchivedLink(count: Int, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick = onOpen, modifier = modifier) {
         Icon(Icons.Outlined.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(if (showing) L10n.s(R.string.hide_archived) else L10n.s(R.string.view_archived, count))
+        Text(L10n.s(R.string.view_archived, count))
     }
 }
 

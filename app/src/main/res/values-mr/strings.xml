@@ -66,7 +66,6 @@
     <string name="layout">मांडणी</string>
     <string name="layout_cards">कार्ड</string>
     <string name="layout_list">यादी</string>
-    <string name="show_hidden">संग्रहित दाखवा</string>
     <string name="snack_ended_short">संपले</string>
     <string name="snack_logged_short">लॉग केले</string>
     <string name="back">मागे</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d नेहमीची वेळ उलटून</item>
         <item quantity="other">%d नेहमीची वेळ उलटून</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d संग्रहित</item>
-        <item quantity="other">%d संग्रहित</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">हे आणखी %d वेळा लॉग करा, मग तुम्ही साधारण किती वेळा करता हे GapWise शिकेल.</item>
         <item quantity="other">हे आणखी %d वेळा लॉग करा, मग तुम्ही साधारण किती वेळा करता हे GapWise शिकेल.</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">निनावी वापर आकडेवारी शेअर करा</string>
     <string name="analytics_setting_hint">कोणती फीचर किती वेळा वापरली जातात, Firebase द्वारे. तुमचे आयटम, नोट, तारखा किंवा संख्या कधीच नाहीत.</string>
     <string name="view_archived">संग्रहित पहा (%d)</string>
-    <string name="hide_archived">संग्रहित लपवा</string>
+    <string name="archived_title">संग्रहित</string>
+    <string name="archived_empty_title">काहीही संग्रहित नाही</string>
+    <string name="archived_empty_body">एखादी नोंद तिच्या मेनूमधून संग्रहित करा म्हणजे ती होमवरून निघेल. तिचा इतिहास इथे राहील.</string>
 </resources>

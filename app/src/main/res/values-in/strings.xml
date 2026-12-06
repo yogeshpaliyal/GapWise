@@ -66,7 +66,6 @@
     <string name="layout">Tata letak</string>
     <string name="layout_cards">Kartu</string>
     <string name="layout_list">Daftar</string>
-    <string name="show_hidden">Tampilkan yang diarsipkan</string>
     <string name="snack_ended_short">Diakhiri</string>
     <string name="snack_logged_short">Dicatat</string>
     <string name="back">Kembali</string>
@@ -371,9 +370,6 @@
     <plurals name="summary_past">
         <item quantity="other">%d lewat dari biasanya</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="other">%d diarsipkan</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="other">Catat %d kali lagi dan GapWise akan mempelajari seberapa sering Anda biasanya melakukannya.</item>
     </plurals>
@@ -582,5 +578,7 @@
     <string name="analytics_setting">Bagikan statistik penggunaan anonim</string>
     <string name="analytics_setting_hint">Fitur mana yang dipakai dan seberapa sering, lewat Firebase. Tidak pernah item, catatan, tanggal, atau angkamu.</string>
     <string name="view_archived">Lihat arsip (%d)</string>
-    <string name="hide_archived">Sembunyikan arsip</string>
+    <string name="archived_title">Arsip</string>
+    <string name="archived_empty_title">Tidak ada arsip</string>
+    <string name="archived_empty_body">Arsipkan item dari menunya untuk menghapusnya dari beranda. Riwayatnya tetap di sini.</string>
 </resources>

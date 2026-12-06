@@ -82,7 +82,6 @@ data class Filters(
     val category: String? = null,
     val sort: SortMode = SortMode.DUE,
     val grid: Boolean = true,
-    val showHidden: Boolean = false,
     val kind: Kind = Kind.ALL,
 )
 
@@ -119,7 +118,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val state: StateFlow<HomeState> = combine(repo.observeAll(), filters, ticker) { items, f, now ->
         val all = items.map { EventUi(it, RhythmCalculator.compute(it)) }
         val q = f.query.trim()
-        val shown = all.filter { f.showHidden || !it.event.hidden }
+        val shown = all.filter { !it.event.hidden }
         val present = shown.map { it.kind(now) }.toSet()
         val kinds = if (present.size > 1) listOf(Kind.ALL) + Kind.entries.filter { it in present } else emptyList()
         // If the last item of a kind goes, its tab goes with it rather than leaving home empty.
@@ -162,7 +161,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun setQuery(q: String) = filters.update { it.copy(query = q) }
     fun setCategory(c: String?) = filters.update { it.copy(category = c) }
     fun setKind(k: Kind) = filters.update { it.copy(kind = k, category = null) }
-    fun toggleHidden() = filters.update { it.copy(showHidden = !it.showHidden) }
 
     fun setSort(s: SortMode) {
         prefs.sort = s.key

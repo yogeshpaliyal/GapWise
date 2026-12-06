@@ -66,7 +66,6 @@
     <string name="layout">Layout</string>
     <string name="layout_cards">Cartões</string>
     <string name="layout_list">Lista</string>
-    <string name="show_hidden">Mostrar arquivados</string>
     <string name="snack_ended_short">Encerrado</string>
     <string name="snack_logged_short">Registrado</string>
     <string name="back">Voltar</string>
@@ -389,11 +388,6 @@
         <item quantity="many">%d passaram do normal</item>
         <item quantity="other">%d passaram do normal</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d arquivado</item>
-        <item quantity="many">%d arquivados</item>
-        <item quantity="other">%d arquivados</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Registre mais %d vez e o GapWise vai aprender com que frequência você costuma fazer isso.</item>
         <item quantity="many">Registre mais %d vezes e o GapWise vai aprender com que frequência você costuma fazer isso.</item>
@@ -662,5 +656,7 @@
     <string name="analytics_setting">Compartilhar estatísticas de uso anônimas</string>
     <string name="analytics_setting_hint">Quais recursos são usados e com que frequência, via Firebase. Nunca seus itens, notas, datas ou números.</string>
     <string name="view_archived">Ver arquivados (%d)</string>
-    <string name="hide_archived">Ocultar arquivados</string>
+    <string name="archived_title">Arquivados</string>
+    <string name="archived_empty_title">Nada arquivado</string>
+    <string name="archived_empty_body">Arquive um item pelo menu dele para tirá-lo do início. O histórico fica aqui.</string>
 </resources>

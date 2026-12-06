@@ -66,7 +66,6 @@
     <string name="layout">ਲੇਆਉਟ</string>
     <string name="layout_cards">ਕਾਰਡ</string>
     <string name="layout_list">ਸੂਚੀ</string>
-    <string name="show_hidden">ਆਰਕਾਈਵ ਕੀਤੇ ਦਿਖਾਓ</string>
     <string name="snack_ended_short">ਖ਼ਤਮ ਹੋਇਆ</string>
     <string name="snack_logged_short">ਲੌਗ ਹੋਇਆ</string>
     <string name="back">ਪਿੱਛੇ</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d ਦਾ ਆਮ ਸਮਾਂ ਲੰਘਿਆ</item>
         <item quantity="other">%d ਦਾ ਆਮ ਸਮਾਂ ਲੰਘਿਆ</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d ਆਰਕਾਈਵ ਕੀਤਾ</item>
-        <item quantity="other">%d ਆਰਕਾਈਵ ਕੀਤੇ</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ਇਸਨੂੰ %d ਵਾਰ ਹੋਰ ਲੌਗ ਕਰੋ, ਫਿਰ GapWise ਸਿੱਖ ਲਵੇਗਾ ਕਿ ਤੁਸੀਂ ਆਮ ਤੌਰ \'ਤੇ ਕਿੰਨੀ ਵਾਰ ਕਰਦੇ ਹੋ।</item>
         <item quantity="other">ਇਸਨੂੰ %d ਵਾਰ ਹੋਰ ਲੌਗ ਕਰੋ, ਫਿਰ GapWise ਸਿੱਖ ਲਵੇਗਾ ਕਿ ਤੁਸੀਂ ਆਮ ਤੌਰ \'ਤੇ ਕਿੰਨੀ ਵਾਰ ਕਰਦੇ ਹੋ।</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">ਗੁਮਨਾਮ ਵਰਤੋਂ ਅੰਕੜੇ ਸਾਂਝੇ ਕਰੋ</string>
     <string name="analytics_setting_hint">ਕਿਹੜੇ ਫ਼ੀਚਰ ਕਿੰਨੀ ਵਾਰ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, Firebase ਰਾਹੀਂ। ਤੁਹਾਡੀਆਂ ਆਈਟਮਾਂ, ਨੋਟ, ਤਾਰੀਖ਼ਾਂ ਜਾਂ ਨੰਬਰ ਕਦੇ ਨਹੀਂ।</string>
     <string name="view_archived">ਆਰਕਾਈਵ ਵੇਖੋ (%d)</string>
-    <string name="hide_archived">ਆਰਕਾਈਵ ਲੁਕਾਓ</string>
+    <string name="archived_title">ਆਰਕਾਈਵ</string>
+    <string name="archived_empty_title">ਕੁਝ ਵੀ ਆਰਕਾਈਵ ਨਹੀਂ</string>
+    <string name="archived_empty_body">ਕਿਸੇ ਆਈਟਮ ਨੂੰ ਉਸਦੇ ਮੀਨੂ ਤੋਂ ਆਰਕਾਈਵ ਕਰੋ ਤਾਂ ਜੋ ਉਹ ਹੋਮ ਤੋਂ ਹਟ ਜਾਵੇ। ਉਸਦਾ ਇਤਿਹਾਸ ਇੱਥੇ ਰਹਿੰਦਾ ਹੈ।</string>
 </resources>

@@ -66,7 +66,6 @@
     <string name="layout">લેઆઉટ</string>
     <string name="layout_cards">કાર્ડ</string>
     <string name="layout_list">યાદી</string>
-    <string name="show_hidden">આર્કાઇવ કરેલી બતાવો</string>
     <string name="snack_ended_short">પૂરું થયું</string>
     <string name="snack_logged_short">લૉગ થયું</string>
     <string name="back">પાછા</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d સામાન્ય સમય વીતી ગયો</item>
         <item quantity="other">%d સામાન્ય સમય વીતી ગયો</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d આર્કાઇવ કરેલી</item>
-        <item quantity="other">%d આર્કાઇવ કરેલી</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">આને %d વાર વધુ લૉગ કરો, પછી તમે સામાન્ય રીતે કેટલી વાર કરો છો તે GapWise શીખી લેશે.</item>
         <item quantity="other">આને %d વાર વધુ લૉગ કરો, પછી તમે સામાન્ય રીતે કેટલી વાર કરો છો તે GapWise શીખી લેશે.</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">અનામી ઉપયોગના આંકડા શેર કરો</string>
     <string name="analytics_setting_hint">કયા ફીચર કેટલી વાર વપરાય છે, Firebase દ્વારા. તમારી આઇટમ, નોંધ, તારીખો કે સંખ્યાઓ ક્યારેય નહીં.</string>
     <string name="view_archived">આર્કાઇવ જુઓ (%d)</string>
-    <string name="hide_archived">આર્કાઇવ છુપાવો</string>
+    <string name="archived_title">આર્કાઇવ</string>
+    <string name="archived_empty_title">કંઈ આર્કાઇવ નથી</string>
+    <string name="archived_empty_body">કોઈ આઇટમને તેના મેનૂમાંથી આર્કાઇવ કરો જેથી તે હોમ પરથી હટી જાય. તેનો ઇતિહાસ અહીં રહે છે.</string>
 </resources>

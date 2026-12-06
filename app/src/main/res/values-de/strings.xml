@@ -66,7 +66,6 @@
     <string name="layout">Ansicht</string>
     <string name="layout_cards">Karten</string>
     <string name="layout_list">Liste</string>
-    <string name="show_hidden">Archivierte anzeigen</string>
     <string name="snack_ended_short">Beendet</string>
     <string name="snack_logged_short">Eingetragen</string>
     <string name="back">Zurück</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d über dem Üblichen</item>
         <item quantity="other">%d über dem Üblichen</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d archiviert</item>
-        <item quantity="other">%d archiviert</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Trag es noch %d Mal ein, dann lernt GapWise, wie oft du es normalerweise machst.</item>
         <item quantity="other">Trag es noch %d Mal ein, dann lernt GapWise, wie oft du es normalerweise machst.</item>
@@ -622,5 +617,7 @@
     <string name="analytics_setting">Anonyme Nutzungsstatistik teilen</string>
     <string name="analytics_setting_hint">Welche Funktionen wie oft genutzt werden, über Firebase. Nie deine Einträge, Notizen, Daten oder Zahlen.</string>
     <string name="view_archived">Archiv ansehen (%d)</string>
-    <string name="hide_archived">Archivierte ausblenden</string>
+    <string name="archived_title">Archiv</string>
+    <string name="archived_empty_title">Nichts archiviert</string>
+    <string name="archived_empty_body">Archiviere einen Eintrag über sein Menü, um ihn von der Startseite zu nehmen. Sein Verlauf bleibt hier.</string>
 </resources>

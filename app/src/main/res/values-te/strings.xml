@@ -66,7 +66,6 @@
     <string name="layout">లేఅవుట్</string>
     <string name="layout_cards">కార్డ్‌లు</string>
     <string name="layout_list">జాబితా</string>
-    <string name="show_hidden">ఆర్కైవ్ చేసినవి చూపు</string>
     <string name="snack_ended_short">ముగిసింది</string>
     <string name="snack_logged_short">లాగ్ అయింది</string>
     <string name="back">వెనుకకు</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d మామూలు సమయం దాటింది</item>
         <item quantity="other">%d మామూలు సమయం దాటాయి</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d ఆర్కైవ్ చేయబడింది</item>
-        <item quantity="other">%d ఆర్కైవ్ చేయబడ్డాయి</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">దీన్ని ఇంకా %d సారి లాగ్ చేయండి, మీరు సాధారణంగా ఎంత తరచుగా చేస్తారో GapWise నేర్చుకుంటుంది.</item>
         <item quantity="other">దీన్ని ఇంకా %d సార్లు లాగ్ చేయండి, మీరు సాధారణంగా ఎంత తరచుగా చేస్తారో GapWise నేర్చుకుంటుంది.</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">అనామక వినియోగ గణాంకాలు షేర్ చేయండి</string>
     <string name="analytics_setting_hint">ఏ ఫీచర్లు ఎంత తరచుగా వాడతారో, Firebase ద్వారా. మీ అంశాలు, నోట్స్, తేదీలు లేదా సంఖ్యలు ఎప్పుడూ కాదు.</string>
     <string name="view_archived">ఆర్కైవ్ చూడండి (%d)</string>
-    <string name="hide_archived">ఆర్కైవ్ దాచు</string>
+    <string name="archived_title">ఆర్కైవ్</string>
+    <string name="archived_empty_title">ఏదీ ఆర్కైవ్ చేయలేదు</string>
+    <string name="archived_empty_body">ఒక అంశాన్ని దాని మెనూ నుండి ఆర్కైవ్ చేస్తే అది హోమ్ నుండి తొలగుతుంది. దాని చరిత్ర ఇక్కడే ఉంటుంది.</string>
 </resources>

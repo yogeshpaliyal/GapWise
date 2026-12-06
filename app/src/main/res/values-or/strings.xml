@@ -66,7 +66,6 @@
     <string name="layout">ଲେଆଉଟ</string>
     <string name="layout_cards">କାର୍ଡ</string>
     <string name="layout_list">ତାଲିକା</string>
-    <string name="show_hidden">ଆର୍କାଇଭ ହୋଇଥିବା ଦେଖାନ୍ତୁ</string>
     <string name="snack_ended_short">ଶେଷ ହେଲା</string>
     <string name="snack_logged_short">ଲଗ ହେଲା</string>
     <string name="back">ପଛକୁ</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d ସାଧାରଣ ସମୟ ଅତିକ୍ରମ</item>
         <item quantity="other">%d ସାଧାରଣ ସମୟ ଅତିକ୍ରମ</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d ଆର୍କାଇଭ ହୋଇଛି</item>
-        <item quantity="other">%d ଆର୍କାଇଭ ହୋଇଛି</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ଏହାକୁ ଆଉ %d ଥର ଲଗ କରନ୍ତୁ, ଆପଣ ସାଧାରଣତଃ କେତେ ଥର କରନ୍ତି GapWise ଶିଖିଯିବ।</item>
         <item quantity="other">ଏହାକୁ ଆଉ %d ଥର ଲଗ କରନ୍ତୁ, ଆପଣ ସାଧାରଣତଃ କେତେ ଥର କରନ୍ତି GapWise ଶିଖିଯିବ।</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">ଅଜ୍ଞାତ ବ୍ୟବହାର ପରିସଂଖ୍ୟାନ ସେୟାର କରନ୍ତୁ</string>
     <string name="analytics_setting_hint">କେଉଁ ଫିଚର କେତେ ଥର ବ୍ୟବହାର ହୁଏ, Firebase ମାଧ୍ୟମରେ। ଆପଣଙ୍କ ଆଇଟମ, ନୋଟ, ତାରିଖ କିମ୍ବା ସଂଖ୍ୟା କେବେ ନୁହେଁ।</string>
     <string name="view_archived">ଆର୍କାଇଭ ଦେଖନ୍ତୁ (%d)</string>
-    <string name="hide_archived">ଆର୍କାଇଭ ଲୁଚାନ୍ତୁ</string>
+    <string name="archived_title">ଆର୍କାଇଭ</string>
+    <string name="archived_empty_title">କିଛି ଆର୍କାଇଭ ହୋଇନାହିଁ</string>
+    <string name="archived_empty_body">ଗୋଟିଏ ଆଇଟମକୁ ତାହାର ମେନୁରୁ ଆର୍କାଇଭ କଲେ ତାହା ହୋମରୁ ହଟିଯିବ। ତାହାର ଇତିହାସ ଏଠାରେ ରହିବ।</string>
 </resources>

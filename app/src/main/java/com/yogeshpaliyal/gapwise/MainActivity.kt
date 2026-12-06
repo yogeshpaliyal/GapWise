@@ -77,6 +77,13 @@ class MainActivity : FragmentActivity() {
                             onOpen = { nav.navigate(Routes.detail(it)) },
                             onAdd = { nav.navigate(Routes.edit(0)) },
                             onSettings = { nav.navigate(Routes.SETTINGS) },
+                            onArchived = { nav.navigate(Routes.ARCHIVED) },
+                        )
+                    }
+                    composable(Routes.ARCHIVED) {
+                        com.yogeshpaliyal.gapwise.ui.home.ArchivedScreen(
+                            onBack = { nav.popBackStack() },
+                            onOpen = { nav.navigate(Routes.detail(it)) },
                         )
                     }
                     composable(
@@ -154,6 +161,7 @@ object Routes {
     const val TOUR = "tour"
     const val HOME = "home"
     const val SETTINGS = "settings"
+    const val ARCHIVED = "archived"
     const val DETAIL = "detail/{id}"
     const val EDIT = "edit/{id}"
     fun detail(id: Long) = "detail/$id"

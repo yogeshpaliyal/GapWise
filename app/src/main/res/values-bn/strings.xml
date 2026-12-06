@@ -66,7 +66,6 @@
     <string name="layout">লেআউট</string>
     <string name="layout_cards">কার্ড</string>
     <string name="layout_list">তালিকা</string>
-    <string name="show_hidden">আর্কাইভ করা দেখান</string>
     <string name="snack_ended_short">শেষ হলো</string>
     <string name="snack_logged_short">লগ হলো</string>
     <string name="back">ফিরে যান</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%dটি সাধারণ সময় পেরিয়েছে</item>
         <item quantity="other">%dটি সাধারণ সময় পেরিয়েছে</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%dটি আর্কাইভ করা</item>
-        <item quantity="other">%dটি আর্কাইভ করা</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">আরও %d বার লগ করুন, GapWise শিখে নেবে আপনি সাধারণত কত ঘন ঘন এটি করেন।</item>
         <item quantity="other">আরও %d বার লগ করুন, GapWise শিখে নেবে আপনি সাধারণত কত ঘন ঘন এটি করেন।</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">বেনামি ব্যবহারের পরিসংখ্যান শেয়ার করুন</string>
     <string name="analytics_setting_hint">কোন ফিচার কতবার ব্যবহার হয়, Firebase-এর মাধ্যমে। আপনার আইটেম, নোট, তারিখ বা সংখ্যা কখনও নয়।</string>
     <string name="view_archived">আর্কাইভ দেখুন (%d)</string>
-    <string name="hide_archived">আর্কাইভ লুকান</string>
+    <string name="archived_title">আর্কাইভ</string>
+    <string name="archived_empty_title">কিছুই আর্কাইভ করা নেই</string>
+    <string name="archived_empty_body">কোনো আইটেম তার মেনু থেকে আর্কাইভ করলে সেটি হোম থেকে সরে যাবে। তার ইতিহাস এখানে থাকবে।</string>
 </resources>

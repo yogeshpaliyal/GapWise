@@ -66,7 +66,6 @@
     <string name="layout">ലേഔട്ട്</string>
     <string name="layout_cards">കാർഡുകൾ</string>
     <string name="layout_list">ലിസ്റ്റ്</string>
-    <string name="show_hidden">ആർക്കൈവ് ചെയ്തവ കാണിക്കുക</string>
     <string name="snack_ended_short">അവസാനിച്ചു</string>
     <string name="snack_logged_short">ലോഗ് ചെയ്തു</string>
     <string name="back">മടങ്ങുക</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d സാധാരണ സമയം കഴിഞ്ഞു</item>
         <item quantity="other">%d സാധാരണ സമയം കഴിഞ്ഞു</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d ആർക്കൈവ് ചെയ്തത്</item>
-        <item quantity="other">%d ആർക്കൈവ് ചെയ്തവ</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">ഇത് %d തവണ കൂടി ലോഗ് ചെയ്യുക, നിങ്ങൾ സാധാരണ എത്ര തവണ ചെയ്യുന്നുവെന്ന് GapWise പഠിക്കും.</item>
         <item quantity="other">ഇത് %d തവണ കൂടി ലോഗ് ചെയ്യുക, നിങ്ങൾ സാധാരണ എത്ര തവണ ചെയ്യുന്നുവെന്ന് GapWise പഠിക്കും.</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">അജ്ഞാത ഉപയോഗ കണക്കുകൾ പങ്കിടുക</string>
     <string name="analytics_setting_hint">ഏതൊക്കെ ഫീച്ചറുകൾ എത്ര തവണ ഉപയോഗിക്കുന്നു, Firebase വഴി. നിങ്ങളുടെ ഇനങ്ങളോ കുറിപ്പുകളോ തീയതികളോ സംഖ്യകളോ ഒരിക്കലുമില്ല.</string>
     <string name="view_archived">ആർക്കൈവ് കാണുക (%d)</string>
-    <string name="hide_archived">ആർക്കൈവ് മറയ്ക്കുക</string>
+    <string name="archived_title">ആർക്കൈവ്</string>
+    <string name="archived_empty_title">ഒന്നും ആർക്കൈവ് ചെയ്തിട്ടില്ല</string>
+    <string name="archived_empty_body">ഒരു ഇനം അതിന്റെ മെനുവിൽ നിന്ന് ആർക്കൈവ് ചെയ്താൽ അത് ഹോമിൽ നിന്ന് മാറും. അതിന്റെ ചരിത്രം ഇവിടെ നിലനിൽക്കും.</string>
 </resources>

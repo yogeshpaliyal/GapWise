@@ -66,7 +66,6 @@
     <string name="layout">அமைப்பு</string>
     <string name="layout_cards">கார்டுகள்</string>
     <string name="layout_list">பட்டியல்</string>
-    <string name="show_hidden">காப்பகப்படுத்தியவற்றைக் காட்டு</string>
     <string name="snack_ended_short">முடிந்தது</string>
     <string name="snack_logged_short">பதிவானது</string>
     <string name="back">பின்செல்</string>
@@ -380,10 +379,6 @@
         <item quantity="one">%d வழக்கமான நேரம் கடந்தது</item>
         <item quantity="other">%d வழக்கமான நேரம் கடந்தன</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d காப்பகப்படுத்தப்பட்டது</item>
-        <item quantity="other">%d காப்பகப்படுத்தப்பட்டன</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">இதை இன்னும் %d முறை பதிவு செய்யுங்கள், நீங்கள் வழக்கமாக எவ்வளவு அடிக்கடி செய்கிறீர்கள் என GapWise கற்கும்.</item>
         <item quantity="other">இதை இன்னும் %d முறை பதிவு செய்யுங்கள், நீங்கள் வழக்கமாக எவ்வளவு அடிக்கடி செய்கிறீர்கள் என GapWise கற்கும்.</item>
@@ -616,5 +611,7 @@
     <string name="analytics_setting">அநாமதேய பயன்பாட்டுப் புள்ளிவிவரங்களைப் பகிர்</string>
     <string name="analytics_setting_hint">எந்த அம்சங்கள் எவ்வளவு அடிக்கடி பயன்படுகின்றன, Firebase மூலம். உங்கள் உருப்படிகள், குறிப்புகள், தேதிகள் அல்லது எண்கள் ஒருபோதும் இல்லை.</string>
     <string name="view_archived">காப்பகத்தைப் பார் (%d)</string>
-    <string name="hide_archived">காப்பகத்தை மறை</string>
+    <string name="archived_title">காப்பகம்</string>
+    <string name="archived_empty_title">எதுவும் காப்பகப்படுத்தப்படவில்லை</string>
+    <string name="archived_empty_body">ஒரு உருப்படியை அதன் மெனுவிலிருந்து காப்பகப்படுத்தினால் அது முகப்பிலிருந்து நீங்கும். அதன் வரலாறு இங்கே இருக்கும்.</string>
 </resources>

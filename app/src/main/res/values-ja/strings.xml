@@ -66,7 +66,6 @@
     <string name="layout">表示</string>
     <string name="layout_cards">カード</string>
     <string name="layout_list">リスト</string>
-    <string name="show_hidden">アーカイブを表示</string>
     <string name="snack_ended_short">終了しました</string>
     <string name="snack_logged_short">記録しました</string>
     <string name="back">戻る</string>
@@ -371,9 +370,6 @@
     <plurals name="summary_past">
         <item quantity="other">いつもより経過 %d件</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="other">%d件をアーカイブ済み</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="other">あと%d回記録すると、GapWiseがいつもの頻度を学習します。</item>
     </plurals>
@@ -582,5 +578,7 @@
     <string name="analytics_setting">匿名の利用統計を送信</string>
     <string name="analytics_setting_hint">どの機能がどれくらい使われているかを Firebase で集計します。項目名、メモ、日付、数値は一切送信しません。</string>
     <string name="view_archived">アーカイブを見る（%d）</string>
-    <string name="hide_archived">アーカイブを隠す</string>
+    <string name="archived_title">アーカイブ</string>
+    <string name="archived_empty_title">アーカイブはありません</string>
+    <string name="archived_empty_body">項目のメニューからアーカイブするとホームから外れます。履歴はここに残ります。</string>
 </resources>

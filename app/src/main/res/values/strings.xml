@@ -71,7 +71,6 @@
     <string name="layout">Layout</string>
     <string name="layout_cards">Cards</string>
     <string name="layout_list">List</string>
-    <string name="show_hidden">Show archived</string>
     <string name="snack_ended_short">Ended</string>
     <string name="snack_logged_short">Logged</string>
     <string name="back">Back</string>
@@ -387,10 +386,6 @@
         <item quantity="one">%d past your usual</item>
         <item quantity="other">%d past your usual</item>
     </plurals>
-    <plurals name="hidden_count">
-        <item quantity="one">%d archived</item>
-        <item quantity="other">%d archived</item>
-    </plurals>
     <plurals name="rhythm_learning">
         <item quantity="one">Log this %d more time and GapWise will learn how often you usually do it.</item>
         <item quantity="other">Log this %d more times and GapWise will learn how often you usually do it.</item>
@@ -629,5 +624,7 @@
     <string name="analytics_setting">Share anonymous usage stats</string>
     <string name="analytics_setting_hint">Which features get used and how often, through Firebase. Never your items, notes, dates or numbers.</string>
     <string name="view_archived">View archived (%d)</string>
-    <string name="hide_archived">Hide archived</string>
+    <string name="archived_title">Archived</string>
+    <string name="archived_empty_title">Nothing archived</string>
+    <string name="archived_empty_body">Archive an item from its menu to take it off home. Its history stays here.</string>
 </resources>
