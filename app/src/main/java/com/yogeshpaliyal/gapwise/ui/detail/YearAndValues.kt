@@ -1,5 +1,8 @@
 package com.yogeshpaliyal.gapwise.ui.detail
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -62,6 +65,7 @@ fun YearView(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifier)
     val inYear = marked.count { !it.isBefore(start) && !it.isAfter(today) }
     val empty = MaterialTheme.colorScheme.surfaceContainerHighest
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val separator = MaterialTheme.colorScheme.outline
     val measurer = rememberTextMeasurer()
     val scroll = rememberScrollState()
     // Start at the right edge: this week.
@@ -76,7 +80,20 @@ fun YearView(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifier)
             color = labelColor,
         )
         Spacer(Modifier.height(10.dp))
-        Row(Modifier.horizontalScroll(scroll)) {
+        Row {
+            // Weekday initials, fixed while the weeks scroll.
+            Column(Modifier.padding(top = 18.dp, end = 6.dp)) {
+                for (d in 0 until 7) {
+                    Box(Modifier.height(cell + gap), contentAlignment = Alignment.CenterStart) {
+                        Text(
+                            firstDay.plus(d.toLong()).getDisplayName(TextStyle.NARROW, Locale.getDefault()),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 10.sp),
+                            color = labelColor,
+                        )
+                    }
+                }
+            }
+          Row(Modifier.horizontalScroll(scroll)) {
             Canvas(
                 Modifier
                     .size(width = (cell + gap) * WEEKS, height = (cell + gap) * 7 + 18.dp)
@@ -102,15 +119,29 @@ fun YearView(logs: List<LogEntity>, color: Color, modifier: Modifier = Modifier)
                     for (d in 0 until 7) {
                         val day = weekStart.plusDays(d.toLong())
                         if (day.isAfter(today)) continue
+                        val x = w * (c + g)
+                        val y = top + d * (c + g)
                         drawRoundRect(
                             color = if (day in marked) color else empty,
-                            topLeft = Offset(w * (c + g), top + d * (c + g)),
+                            topLeft = Offset(x, y),
                             size = Size(c, c),
                             cornerRadius = CornerRadius(c / 3.5f),
                         )
+                        // Month boundaries: a thin line in the gap where the next day over
+                        // (right: same weekday next week; below: tomorrow) is a new month.
+                        val stroke = 1.dp.toPx()
+                        val right = day.plusWeeks(1)
+                        if (w < WEEKS - 1 && right.monthValue != day.monthValue && !right.isAfter(today)) {
+                            drawLine(separator, Offset(x + c + g / 2, y - g / 2), Offset(x + c + g / 2, y + c + g / 2), stroke)
+                        }
+                        val below = day.plusDays(1)
+                        if (d < 6 && below.monthValue != day.monthValue && !below.isAfter(today)) {
+                            drawLine(separator, Offset(x - g / 2, y + c + g / 2), Offset(x + c + g / 2, y + c + g / 2), stroke)
+                        }
                     }
                 }
             }
+          }
         }
     }
 }
